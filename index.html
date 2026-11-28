@@ -31,7 +31,7 @@ label{display:block;font-size:.85rem;color:var(--mu);margin-top:8px}
 <header><h1>Minha carteira</h1><span>By Rogério Moraes - investimentos</span></header>
 
 <div id="home" class="v on">
-<div class="card"><h2>Resumo da carteira</h2><div class="g3" id="res"></div></div><div class="card"><h2>Dividendos</h2><div class="g3 g3b" id="dm"></div><div id="sim" class="mu" style="font-size:.8rem;margin-top:8px"></div></div><div style="display:flex;gap:10px;margin-bottom:10px"><button onclick="go('bh')" style="flex:1">📊 Buy and Hold</button><div id="nq" style="display:none;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 12px;text-align:center;font-size:.8rem;line-height:1.25;min-width:118px"></div></div>
+<div class="card"><h2>Resumo da carteira</h2><div class="g3" id="res"></div></div><div class="card"><h2>Dividendos</h2><div class="g3 g3b" id="dm"></div></div><div class="card"><h2>Qualidade da carteira</h2><div style="display:flex;gap:10px"><button onclick="go('bh')" style="flex:1">📊 Buy and Hold</button><div id="nq" style="display:none;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 12px;text-align:center;font-size:.8rem;line-height:1.25;min-width:118px"></div></div></div>
 <div id="al"></div>
 <button class="s" onclick="go('ge')" style="width:100%;margin-bottom:12px">⚙️ Dados e sincronização</button>
 <div id="inf" class="mu" style="font-size:.85rem;line-height:1.55"></div>
@@ -97,7 +97,7 @@ function pull(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then
  if((R.upd||"")>(S.upd||"")){S=R;S.d=mg(L0,R);S.ops=mgl(L0.ops,R.ops,kop);S.inv=mgl(L0.inv,R.inv,kiv);lj=sj();sav();if(M.fundos)aplica();home();syst("Dados atualizados a partir do outro aparelho.");if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}}
  else if((R.upd||"")<(S.upd||"")){S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();return push()}
  else{S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}syst("Sincronizado.")}})}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-var VER="22/11-m";
+var VER="22/11-n";
 function est(){$("sy").textContent="Sincronizando...";pull().then(est2)}
 function est2(){var L=function(o,n){var d=o.d||[];return "<b>"+n+"</b>: vers\u00e3o "+VER+" \u00b7 ativos "+(o.a||[]).length+" \u00b7 proventos "+d.length+" (com valor por cota: "+d.filter(function(e){return e.pc!=null}).length+") \u00b7 a receber: "+d.filter(function(e){return e.tr}).length+" \u00b7 extrato importado em "+((o.imp&&o.imp.p)||"nunca")+" \u00b7 alterado em "+(o.upd||"\u2014")},t=L(S,"Este aparelho");$("sy").innerHTML=t;
  if(!CF.tk||!CF.rp)return;gh("GET").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,"")))));$("sy").innerHTML=t+"<br><br>"+L(R,"Nuvem")}).catch(function(e){$("sy").innerHTML=t+"<br><br>Nuvem: "+e.message})}
@@ -126,7 +126,7 @@ function home(){dyp();S.f=S.f||{ate:[],opp:0,rel:0};S.imp=S.imp||{p:null,d:null}
  var pat=0,q=0;S.a.forEach(function(x){pat+=x.q*pr(x);q+=x.q});
  var m12=0,tr=0,ul=0,pm=new Date(t.getFullYear(),t.getMonth()-1,1).toISOString().slice(0,7);
  S.d.forEach(function(d){if(d.dt>hj)tr+=d.v;else{if(d.dt>iso(a1))m12+=d.v;if(d.dt.slice(0,7)===pm)ul+=d.v}});
- $("res").innerHTML='<div class="m"><small>Patrimônio</small><b>'+R(pat)+'</b></div><div class="m" style="cursor:pointer" onclick="go(\'ma\')"><small>Qtde ativos ›</small><b>'+S.a.length+'</b></div><div class="m" style="cursor:pointer" onclick="go(\'ma\')"><small>Total de cotas ›</small><b>'+q+'</b></div>';$("dm").innerHTML='<div class="m"><small>Média mensal (12 meses)</small><b>'+R(m12/12)+'</b></div><div class="m"><small>Último mês</small><b>'+R(ul)+'</b></div><button class="s" onclick="go(\'dv\')">📊 Mês a mês</button>';var sm=$("sim");if(sm)sm.innerHTML=m12>0?'Cenário conservador: se os proventos caírem 20%, a média mensal vai a <b>'+R(m12/12*.8)+'</b>; se caírem 30%, <b>'+R(m12/12*.7)+'</b>.':''}
+ $("res").innerHTML='<div class="m"><small>Patrimônio</small><b>'+R(pat)+'</b></div><div class="m" style="cursor:pointer" onclick="go(\'ma\')"><small>Qtde ativos ›</small><b>'+S.a.length+'</b></div><div class="m" style="cursor:pointer" onclick="go(\'ma\')"><small>Total de cotas ›</small><b>'+q+'</b></div>';$("dm").innerHTML='<div class="m"><small>Média mensal (12 meses)</small><b>'+R(m12/12)+'</b>'+(m12>0?'<small style="display:block;margin-top:4px;font-size:.72rem">Se cair 20%: <b style="display:inline;font-size:.72rem">'+R(m12/12*.8)+'</b><br>Se cair 30%: <b style="display:inline;font-size:.72rem">'+R(m12/12*.7)+'</b></small>':'')+'</div><div class="m"><small>Último mês</small><b>'+R(ul)+'</b></div><button class="s" onclick="go(\'dv\')">📊 Mês a mês</button>';}
 function rt12(d,x){return d!=null&&x.var12!=null?d+x.var12:null}
 function sc(x){
  var s=0,nt=[],p=x.pvp,d=x.dy2!=null?x.dy2:x.dy,v=x.vac,l=x.liq;
