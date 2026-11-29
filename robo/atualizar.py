@@ -175,20 +175,11 @@ def vcol(r, *nomes):
 FAM = ["cri", "cra", "lci", "lig", "letrashipotecarias", "letrasimobiliariasgarantidas", "certificadosrecebiveisimobiliarios"]
 
 def rec_val(r):
-    """Soma de recebiveis (CRI, CRA, LCI, LIG, letras). Usa a coluna de total da familia se existir,
-    senao soma as colunas que comecam com o prefixo. Devolve (achou_alguma_coluna, valor)."""
-    ks = {kn(k): k for k in r}
-    tot, achou = 0.0, False
-    for f in FAM:
-        if f in ks:
-            achou = True
-            tot += num(r[ks[f]]) or 0
-        else:
-            sub = [k for kk, k in ks.items() if kk.startswith(f)]
-            if sub:
-                achou = True
-                tot += sum((num(r[k]) or 0) for k in sub)
-    return achou, tot
+    """Soma de recebiveis: todas as colunas cujo nome comeca com CRI, CRA, LCI, LIG ou letras
+    (na CVM atual: CRI, CRI_CRA, Letras_Hipotecarias, LCI, LCI_LCA, LIG). Sao colunas distintas, entao soma todas.
+    Devolve (achou_alguma_coluna, valor)."""
+    cols = [k for k in r if any(kn(k).startswith(f) for f in FAM)]
+    return bool(cols), sum((num(r[k]) or 0) for k in cols)
 
 def seg_row(r):
     """Classifica o fundo pela composicao da carteira (informe mensal da CVM, arquivo ativo_passivo).
