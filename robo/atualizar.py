@@ -209,6 +209,70 @@ def seg_row(r):
         sg = "hib"
     return sg, round(pi, 1), round(pr, 1), round(pf, 1)
 
+def trimestral():
+    """Informe trimestral de FII (CVM): vacancia e inadimplencia por imovel. As colunas sao achadas pelo nome
+    (vacancia, inadimpl, area, receita). Devolve {cnpj_digitos: (vacancia %, inadimplencia %, data, n_imoveis)}."""
+    linhas = {}
+    for ano in (HOJE.year - 1, HOJE.year):
+        try:
+            z = zipfile.ZipFile(io.BytesIO(baixar(
+                "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_%d.zip" % ano)))
+        except Exception as e:
+            ST.setdefault("trim_erros", []).append("%d: %s" % (ano, str(e)[:60]))
+            continue
+        for n in z.namelist():
+            if not n.lower().endswith(".csv"):
+                continue
+            try:
+                rows = list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin-1"), delimiter=";"))
+            except Exception:
+                continue
+            if rows:
+                ST.setdefault("trim_arquivos", {})[re.sub(r"\d{4}", "AAAA", n)] = list(rows[0].keys())[:50]
+            if "_imovel" not in n.lower() or not rows:
+                continue
+            for r in rows:
+                cn = col(r, "cnpj")
+                rf = col(r, "data_ref") or ""
+                if not cn or not rf:
+                    continue
+                vac, ina = None, None
+                for k, v in r.items():
+                    kl = k.lower()
+                    if "vacancia" in kl and vac is None:
+                        vac = num(v)
+                    if "inadimpl" in kl and ina is None:
+                        ina = num(v)
+                ar = None
+                for k, v in r.items():
+                    kl = k.lower()
+                    if "area" in kl and "vag" not in kl and ar is None:
+                        ar = num(v)
+                rc = None
+                for k, v in r.items():
+                    if "receita" in k.lower() and rc is None:
+                        rc = num(v)
+                linhas.setdefault(re.sub(r"\D", "", cn), []).append((rf, vac, ina, ar, rc))
+    todos = [x[1] for ls in linhas.values() for x in ls if x[1] is not None]
+    esc = 100 if todos and max(todos) <= 1.0 else 1
+    ST["trim_vac_escala"] = esc
+    res = {}
+    for cn, ls in linhas.items():
+        ult = max(x[0] for x in ls)
+        at = [x for x in ls if x[0] == ult]
+        def pond(i, j):
+            v = [(x[i], x[j]) for x in at if x[i] is not None]
+            if not v:
+                return None
+            pw = [(a, b) for a, b in v if b]
+            if pw and sum(b for a, b in pw) > 0:
+                return sum(a * b for a, b in pw) / sum(b for a, b in pw)
+            return sum(a for a, b in v) / len(v)
+        vv, ii = pond(1, 3), pond(2, 4)
+        res[cn] = (round(vv * esc, 1) if vv is not None else None, round(ii * esc, 1) if ii is not None else None, ult, len(at))
+    ST["trim_cnpjs"] = len(res)
+    return res
+
 def pct_mes(x, vp):
     """O campo de yield mensal da CVM vem em fracao (0,0089), em percentual (0,89) ou em R$ por cota (0,09),
     conforme o administrador. Devolve % ao mes sobre o valor patrimonial (faixa plausivel: 0,25 a 3,5)."""
@@ -227,7 +291,7 @@ def main():
         ST["b3"] = "erro: %s" % e
     # 2) Informe mensal (CVM): este ano e o anterior
     tick, hist = {}, {}
-    AP = {}
+    AP, GER = {}, {}
     for ano in (HOJE.year - 1, HOJE.year):
         try:
             d = cvm(ano)
@@ -251,6 +315,21 @@ def main():
                 kd = re.sub(r"\D", "", cn)
                 if kd not in AP or (rf, vr) >= AP[kd][0]:
                     AP[kd] = ((rf, vr), r)
+            for r in d.get("geral", []):
+                try:
+                    cn = col(r, "cnpj")
+                    rf = col(r, "data_ref") or ""
+                    vr = int(col(r, "versao") or 0)
+                    if cn:
+                        kd = re.sub(r"\D", "", cn)
+                        if kd not in GER or (rf, vr) >= GER[kd][0]:
+                            GER[kd] = ((rf, vr), {"sub": (col(r, "segmento") or "").strip(),
+                                                   "mand": (col(r, "mandato") or "").strip(),
+                                                   "adm": (col(r, "nome", "administrador") or "").strip()})
+                except Exception:
+                    pass
+            if d.get("geral"):
+                ST["colunas_geral"] = list(d["geral"][0].keys())[:60]
             if d.get("ap"):
                 ST["colunas_ativo_passivo"] = list(d["ap"][0].keys())[:120]
                 ST["colunas_recebiveis"] = [k for k in d["ap"][0].keys() if any(kn(k).startswith(f) for f in FAM)]
@@ -288,6 +367,11 @@ def main():
                 SEGX[kd] = sr
     except Exception as e:
         ST["seg_erro"] = str(e)[:80]
+    try:
+        VAC = trimestral()
+    except Exception as e:
+        VAC = {}
+        ST["trim_erro"] = str(e)[:80]
     try:
         P12 = preco_12m()
     except Exception as e:
@@ -341,7 +425,12 @@ def main():
                         "liq": round(sum(s[2] for s in sess) / len(sess) / 1000), "ref": refs[-1],
                         "var12": round((preco / P12[t] - 1) * 100, 1) if P12.get(t) else None,
                         "vp6": vp6, "rtd": rtd, "cnpj": re.sub(r"\D", "", cnpj),
-                        "seg": (None if cnpj in agro else SEGD.get(re.sub(r"\D", "", cnpj)))}
+                        "seg": (None if cnpj in agro else SEGD.get(re.sub(r"\D", "", cnpj))),
+                        "sub": GER.get(re.sub(r"\D", "", cnpj), (0, {}))[1].get("sub") or None,
+                        "mand": GER.get(re.sub(r"\D", "", cnpj), (0, {}))[1].get("mand") or None,
+                        "adm": GER.get(re.sub(r"\D", "", cnpj), (0, {}))[1].get("adm") or None,
+                        "vac": VAC.get(re.sub(r"\D", "", cnpj), (None, None, None, 0))[0],
+                        "inad": VAC.get(re.sub(r"\D", "", cnpj), (None, None, None, 0))[1]}
         if t in MEUS:
             diag[t] = ("ok " if t in F else (motivo or "fora da faixa de P/VP")) + " | ref=" + ref[:10] + " vp=" + str(vp) + " dy_mensal_%=" + str([round(p, 2) for p in pcts]) + " bruto_cvm=" + str(dys[-3:]) + (" | " + json.dumps(F[t]) if t in F else "")
     for t in MEUS:
@@ -368,6 +457,14 @@ def main():
                 if kd in AP:
                     rw = AP[kd][1]
                     bruto["%s|%s" % (t, kd)] = {k: v for k, v in rw.items() if v not in (None, "", "0", "0.0", "0,0", "0.00")}
+        sub_n, meus = {}, {}
+        for tk_, f_ in F.items():
+            sub_n[str(f_.get("sub"))] = sub_n.get(str(f_.get("sub")), 0) + 1
+            if tk_ in MEUS or tk_ in ("ALZR11", "CPUR11", "MXRF11", "KNCR11", "HGLG11", "XPML11", "VISC11"):
+                meus[tk_] = {"sub": f_.get("sub"), "mand": f_.get("mand"), "adm": f_.get("adm"),
+                              "vac": f_.get("vac"), "inad": f_.get("inad")}
+        ST["novos_diag"] = {"por_subtipo": sub_n, "com_vac": len([1 for f_ in F.values() if f_.get("vac") is not None]),
+                            "com_inad": len([1 for f_ in F.values() if f_.get("inad") is not None]), "amostra": meus}
         ST["seg_diag"] = {"cnpjs_ativo_passivo": len(AP), "classificados": len(SEGD), "por_segmento": cont,
                           "meus_fiis_imov_rec_fii_pct": ex, "bruto": bruto}
     except Exception as e:
