@@ -97,7 +97,7 @@ function pull(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then
  if((R.upd||"")>(S.upd||"")){S=R;S.d=mg(L0,R);S.ops=mgl(L0.ops,R.ops,kop);S.inv=mgl(L0.inv,R.inv,kiv);lj=sj();sav();if(M.fundos)aplica();home();syst("Dados atualizados a partir do outro aparelho.");if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}}
  else if((R.upd||"")<(S.upd||"")){S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();return push()}
  else{S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}syst("Sincronizado.")}})}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-var VER="22/11-x";
+var VER="22/11-y";
 function est(){$("sy").textContent="Sincronizando...";pull().then(est2)}
 function est2(){var L=function(o,n){var d=o.d||[];return "<b>"+n+"</b>: vers\u00e3o "+VER+" \u00b7 ativos "+(o.a||[]).length+" \u00b7 proventos "+d.length+" (com valor por cota: "+d.filter(function(e){return e.pc!=null}).length+") \u00b7 a receber: "+d.filter(function(e){return e.tr}).length+" \u00b7 extrato importado em "+((o.imp&&o.imp.p)||"nunca")+" \u00b7 alterado em "+(o.upd||"\u2014")},t=L(S,"Este aparelho");$("sy").innerHTML=t;
  if(!CF.tk||!CF.rp)return;gh("GET").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,"")))));$("sy").innerHTML=t+"<br><br>"+L(R,"Nuvem")}).catch(function(e){$("sy").innerHTML=t+"<br><br>Nuvem: "+e.message})}
@@ -208,17 +208,23 @@ function atn(x,w,pb){var r=[],s=sc(x).s,g=sinais(x);
  if(g.r=="nok")r.push("proventos por cota em queda ("+Math.abs(g.tr).toFixed(0)+"% em 3 meses)");
  if(g.v=="nok")r.push("valor patrimonial da cota em queda ("+Math.abs(g.vp).toFixed(1).replace(".",",")+"% em 6 meses)");
  return r}
+function rkPenC(w){var g=rkW(w),t={},m=0;S.a.forEach(function(x,i){t[x.tp]=(t[x.tp]||0)+w[i]});Object.keys(g).forEach(function(k){if(k!="na"&&g[k]-50>m)m=g[k]-50});Object.keys(t).forEach(function(k){if(t[k]-50>m)m=t[k]-50});var cr=(g.agro||0)+(g.papel||0)+(g.hib||0);return Math.max(0,m)/2+Math.max(0,cr-60)/3}
+function simGain(x){if(!S.a.length||!x.price)return 0;var vs=S.a.map(function(a){return a.q*pr(a)}),T=vs.reduce(function(p,q){return p+q},0);if(!(T>0))return 0;var A=T*.05,T2=T+A,sa=S.a,g=0;
+ try{var cx={t:x.t,tp:x.tp,q:A/x.price,price:x.price,pvp:x.pvp,dy:x.dy,liq:x.liq,rtd:x.rtd,vp6:x.vp6,var12:x.var12,seg:x.seg,rk:x.rk};
+  var w0=vs.map(function(v){return v/T*100}),r0=0;sa.forEach(function(a,i){r0+=sc(a).s*w0[i]/100});var f0=r0-rkPenC(w0);
+  S.a=sa.concat([cx]);var w1=vs.map(function(v){return v/T2*100}).concat([A/T2*100]),r1=0;S.a.forEach(function(a,i){r1+=sc(a).s*w1[i]/100});g=(r1-rkPenC(w1))-f0}catch(e){g=0}finally{S.a=sa}
+ return g}
 function cand(x){var d=dyv(x),r=rt12(d,x),nd=rkNeed(),k=rkOf(x);
- if(sc(x).s<75)return false;
+ if(sc(x).s<70)return false;
  if(x.pvp==null||x.pvp<ID.pvp[0]||x.pvp>ID.pvp[1])return false;
- if(d==null||d<ID.dy[0]||d>ID.dy[1])return false;
+ if(d!=null&&d>ID.dy[1])return false;
  if(x.liq==null||x.liq<ID.liq)return false;
  if(r!=null&&r<0)return false;
  if(nd&&nd.n>0&&(k=="na"||k=="agro"||k=="papel"||k=="hib"))return false;
- return true}
+ return simGain(x)>0}
 function rank(all){dyp();var w=pesos(),wt={},md=0;S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i];md+=sc(x).s*w[i]/100});
- return S.c.filter(function(x){var g=sinais(x);return g.r!="nok"&&g.v!="nok"&&!(x.pvp!=null&&x.pvp<ID.pvp[0])&&!(x.dy!=null&&x.dy>ID.dy[1])&&(!S.a.length||sc(x).s>=md)&&(all||cand(x))}).map(function(x){var s=sc(x).s,v=wt[x.tp]||0,aj=v>50?-12:(v<35?6:0);return{x:x,i:S.c.indexOf(x),s:s,r:s+aj,aj:aj,v:v}}).sort(function(a,b){return b.r-a.r})}
-function motN(o){var x=o.x,g=sinais(x),c1=function(z){return z.toFixed(1).replace(".",",")},m=["nota "+o.s+", acima da média da sua carteira"];
+ return S.c.filter(function(x){var g=sinais(x);return g.r!="nok"&&g.v!="nok"&&!(x.pvp!=null&&x.pvp<ID.pvp[0])&&!(x.dy!=null&&x.dy>ID.dy[1])&&(!S.a.length||sc(x).s>=70)&&(all||cand(x))}).map(function(x){var s=sc(x).s,v=wt[x.tp]||0,aj=v>50?-12:(v<35?6:0);var gg=simGain(x);return{x:x,i:S.c.indexOf(x),s:s,r:s+aj+Math.round(gg*3),aj:aj,v:v,g:gg}}).sort(function(a,b){return b.r-a.r})}
+function motN(o){var x=o.x,g=sinais(x),c1=function(z){return z.toFixed(1).replace(".",",")},m=["nota "+o.s+(o.g>0?", a compra melhora a nota da carteira em cerca de +"+c1(o.g)+" ponto(s)":"")];
  if(o.aj>0)m.push(x.tp+" pesa só "+c1(o.v)+"% da sua carteira, então ajuda a equilibrar");
  if(x.pvp!=null)m.push("P/VP "+x.pvp.toFixed(2).replace(".",",")+(x.pvp<=1?" (abaixo do valor patrimonial)":""));
  if(x.dy!=null)m.push("DY 12m "+c1(x.dy)+"%");
@@ -241,7 +247,7 @@ function reinv(){dyp();
  $("rer").innerHTML=h}
 function op(){var on=$("opn"),nd0=rkNeed();if(on)var oc=rank(true).length-rank().length;if(on)on.innerHTML=(nd0&&nd0.n>0?'<p class="mu">Sua carteira está acima dos limites de crédito: o app procura no mercado e só mostra fundos <b>fora de crédito</b> (tijolo, energia) com segmento conhecido. Fundos de segmento desconhecido ficam ocultos.</p>':'')+(oc>0?'<p class="mu">'+oc+' fundo(s) ocultos por não ajudarem a qualidade da carteira.</p>':'');
  var L=rank();
- $("opr").innerHTML=L.length?L.map(function(o,k){var own=S.a.some(function(a){return a.t===o.x.t});return '<div class="r"><div><b>'+(k+1)+'º '+o.x.t+'</b> '+(own?'<small class="mu">(já na carteira)</small>':'')+'<br><small class="mu">'+o.x.tp+' \u00b7 '+R(o.x.price)+'</small><br><small class="mu">'+motN(o).join(' \u00b7 ')+'</small></div><div>'+tg(o.s)+'<button class="d" onclick="S.c.splice('+o.i+',1);sv();op()">✕</button></div></div>'}).join("")+(L.length>=3?"":'<p class="mu">Poucos fundos do mercado passam nos filtros agora. O app procura sozinho e só mostra o que atende a todos os critérios.</p>'):'<p class="mu">Nenhum fundo passou nos filtros de qualidade da carteira: nota 75 ou mais, P/VP de 0,80 a 1,05, DY de 10% a 20%, liquidez de R$ 500 mil ou mais, retorno 12m não negativo e fora de crédito enquanto o limite estiver estourado. '+(S.cd?'Base: '+S.cd.n+' fundos; com liquidez ok: '+S.cd.l+'; com DY: '+S.cd.d+'.':'Dados de mercado não carregados (confira data/mercado.json e recarregue com Ctrl+F5).')+'</p>';
+ $("opr").innerHTML=L.length?L.map(function(o,k){var own=S.a.some(function(a){return a.t===o.x.t});return '<div class="r"><div><b>'+(k+1)+'º '+o.x.t+'</b> '+(own?'<small class="mu">(já na carteira)</small>':'')+'<br><small class="mu">'+o.x.tp+' \u00b7 '+R(o.x.price)+'</small><br><small class="mu">'+motN(o).join(' \u00b7 ')+'</small></div><div>'+tg(o.s)+'<button class="d" onclick="S.c.splice('+o.i+',1);sv();op()">✕</button></div></div>'}).join("")+(L.length>=3?"":'<p class="mu">Poucos fundos do mercado passam nos filtros agora. O app procura sozinho e só mostra o que atende a todos os critérios.</p>'):'<p class="mu">Nenhum fundo passou nos filtros de qualidade da carteira: nota 70 ou mais, P/VP de 0,80 a 1,05, DY até 20%, liquidez de R$ 500 mil ou mais, retorno 12m não negativo, fora de crédito enquanto o limite estiver estourado e compra que melhore a nota da carteira. '+(S.cd?'Base: '+S.cd.n+' fundos; com liquidez ok: '+S.cd.l+'; com DY: '+S.cd.d+'.':'Dados de mercado não carregados (confira data/mercado.json e recarregue com Ctrl+F5).')+'</p>';
  S.f.opp=L.length&&L[0].s>=75?1:0;sv();fresh()}
 function form(m,x){x=x||{};var sel=function(i,l,v){return '<div><label>'+l+'</label><select id="'+m+i+'"><option value="">—</option><option value="ok"'+(v=="ok"?" selected":"")+'>OK</option><option value="nok"'+(v=="nok"?" selected":"")+'>NÃO OK</option></select></div>'};var f=function(i,l,v){return '<div><label>'+l+'</label><input id="'+m+i+'" value="'+(v==null?"":v)+'" inputmode="decimal"></div>'};
  return '<div class="g"><div><label>Código</label><input id="'+m+'t" value="'+(x.t||"")+'" placeholder="MXRF11"></div><div><label>Tipo</label><select id="'+m+'tp"><option'+(x.tp=="Agro"?"":" selected")+'>FII</option><option'+(x.tp=="Agro"?" selected":"")+'>Agro</option></select></div>'+(m=="a"?f("q","Quantidade de cotas",x.q)+f("pm","Preço médio (R$)",x.pm):"")+f("price","Cotação atual (R$)",x.price)+f("pvp","P/VP",x.pvp)+f("dy","DY 12 meses (%)",x.dy)+f("vac","Vacância (%) opcional",x.vac)+f("liq","Liquidez diária (R$ mil)",x.liq)+'</div><button style="width:100%;margin-top:10px" onclick="sf(\''+m+'\')">Salvar</button>'}
