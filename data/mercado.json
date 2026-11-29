@@ -57,6 +57,14 @@
    "Outros_Valores_Pagar",
    "Total_Passivo"
   ],
+  "colunas_recebiveis": [
+   "CRI",
+   "CRI_CRA",
+   "Letras_Hipotecarias",
+   "LCI",
+   "LCI_LCA",
+   "LIG"
+  ],
   "colunas": [
    "CNPJ_Fundo_Classe",
    "Data_Referencia",
