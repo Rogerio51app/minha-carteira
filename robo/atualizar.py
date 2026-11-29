@@ -36,7 +36,7 @@ def cvm(ano):
         "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_%d.zip" % ano)))
     out = {}
     for n in z.namelist():
-        k = "geral" if "_geral_" in n else "compl" if "_complemento_" in n else None
+        k = "geral" if "_geral_" in n else "compl" if "_complemento_" in n else "ap" if "_ativo_passivo_" in n else None
         if k:
             out[k] = list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin-1"), delimiter=";"))
         elif n.lower().endswith(".csv"):
@@ -159,6 +159,45 @@ def preco_12m():
             return {t: v[1] for t, v in P.items()}
     return {}
 
+def kn(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+def vcol(r, *nomes):
+    """Soma dos valores das colunas cujo nome normalizado esta em nomes."""
+    t = 0.0
+    for k, v in r.items():
+        if kn(k) in nomes and v not in (None, ""):
+            x = num(v)
+            if x:
+                t += x
+    return t
+
+def seg_row(r):
+    """Classifica o fundo pela composicao da carteira (informe mensal da CVM, arquivo ativo_passivo).
+    Devolve (segmento, % imoveis, % recebiveis, % cotas de FII) ou None se nao der para calcular.
+    segmento: tij (imoveis), papel (CRI/LCI/LH/LIG), fof (cotas de FII), hib (misto)."""
+    imov = vcol(r, "direitosbensimoveis")
+    if not imov:
+        imov = vcol(r, "terrenos", "imoveisrendaacabados", "imoveisrendaconstrucao",
+                    "imoveisvendaacabados", "imoveisvendaconstrucao", "outrosdireitosreais")
+    rec = vcol(r, "cri", "lci", "letrashipotecarias", "lh", "lig")
+    fii = vcol(r, "fii", "cotasfii", "cotasdefii")
+    tot = vcol(r, "totalinvestido")
+    if tot <= 0:
+        tot = imov + rec + fii
+    if tot <= 0:
+        return None
+    pi, pr, pf = imov / tot * 100, rec / tot * 100, fii / tot * 100
+    if pr >= 60:
+        sg = "papel"
+    elif pi >= 60 and pr <= 25:
+        sg = "tij"
+    elif pf >= 60:
+        sg = "fof"
+    else:
+        sg = "hib"
+    return sg, round(pi, 1), round(pr, 1), round(pf, 1)
+
 def pct_mes(x, vp):
     """O campo de yield mensal da CVM vem em fracao (0,0089), em percentual (0,89) ou em R$ por cota (0,09),
     conforme o administrador. Devolve % ao mes sobre o valor patrimonial (faixa plausivel: 0,25 a 3,5)."""
@@ -177,6 +216,7 @@ def main():
         ST["b3"] = "erro: %s" % e
     # 2) Informe mensal (CVM): este ano e o anterior
     tick, hist = {}, {}
+    AP = {}
     for ano in (HOJE.year - 1, HOJE.year):
         try:
             d = cvm(ano)
@@ -192,6 +232,16 @@ def main():
                 a = hist.setdefault(cnpj, {})
                 if ref not in a or ver >= a[ref][0]:
                     a[ref] = (ver, num(col(r, "valor_patrimonial")), num(col(r, "dividend_yield")), num(col(r, "amortizacao")))
+            for r in d.get("ap", []):
+                cn, rf = col(r, "cnpj"), col(r, "data_ref")
+                if not cn or not rf:
+                    continue
+                vr = int(col(r, "versao") or 0)
+                kd = re.sub(r"\D", "", cn)
+                if kd not in AP or (rf, vr) >= AP[kd][0]:
+                    AP[kd] = ((rf, vr), r)
+            if d.get("ap"):
+                ST["colunas_ativo_passivo"] = list(d["ap"][0].keys())[:60]
             if d.get("compl"):
                 ST["colunas"] = list(d["compl"][0].keys())
             ST["cvm%d" % ano] = "ok"
@@ -217,6 +267,15 @@ def main():
                 agro.add(k)
         else:
             ST.setdefault("cnpj_manual_sem_dados", []).append(t)
+    SEGD, SEGX = {}, {}
+    try:
+        for kd, (kv, rw) in AP.items():
+            sr = seg_row(rw)
+            if sr:
+                SEGD[kd] = sr[0]
+                SEGX[kd] = sr
+    except Exception as e:
+        ST["seg_erro"] = str(e)[:80]
     try:
         P12 = preco_12m()
     except Exception as e:
@@ -269,13 +328,29 @@ def main():
                 F[t] = {"tp": "Agro" if cnpj in agro else "FII", "preco": round(preco, 2), "pvp": round(pvp, 2), "dy": dy,
                         "liq": round(sum(s[2] for s in sess) / len(sess) / 1000), "ref": refs[-1],
                         "var12": round((preco / P12[t] - 1) * 100, 1) if P12.get(t) else None,
-                        "vp6": vp6, "rtd": rtd, "cnpj": re.sub(r"\D", "", cnpj)}
+                        "vp6": vp6, "rtd": rtd, "cnpj": re.sub(r"\D", "", cnpj),
+                        "seg": (None if cnpj in agro else SEGD.get(re.sub(r"\D", "", cnpj)))}
         if t in MEUS:
             diag[t] = ("ok " if t in F else (motivo or "fora da faixa de P/VP")) + " | ref=" + ref[:10] + " vp=" + str(vp) + " dy_mensal_%=" + str([round(p, 2) for p in pcts]) + " bruto_cvm=" + str(dys[-3:]) + (" | " + json.dumps(F[t]) if t in F else "")
     for t in MEUS:
         if t not in diag:
             diag[t] = "sem cotacao na B3" if t not in C else "sem historico na CVM"
     ST["diag"] = diag
+    try:
+        cont = {}
+        for f in F.values():
+            cont[str(f.get("seg"))] = cont.get(str(f.get("seg")), 0) + 1
+        ex = {}
+        for t in MEUS:
+            c = [k for k, v in tick.items() if v == t]
+            for cn in c:
+                kd = re.sub(r"\D", "", cn)
+                if kd in SEGX:
+                    ex[t] = SEGX[kd]
+        ST["seg_diag"] = {"cnpjs_ativo_passivo": len(AP), "classificados": len(SEGD), "por_segmento": cont,
+                          "meus_fiis_imov_rec_fii_pct": ex}
+    except Exception as e:
+        ST["seg_diag_erro"] = str(e)[:80]
     ST["n_defasados"] = len(defas)
     ST["defasados"] = sorted(defas)[:40]
     ST["fundos"] = len(F)
