@@ -172,6 +172,24 @@ def vcol(r, *nomes):
                 t += x
     return t
 
+FAM = ["cri", "cra", "lci", "lig", "letrashipotecarias", "letrasimobiliariasgarantidas", "certificadosrecebiveisimobiliarios"]
+
+def rec_val(r):
+    """Soma de recebiveis (CRI, CRA, LCI, LIG, letras). Usa a coluna de total da familia se existir,
+    senao soma as colunas que comecam com o prefixo. Devolve (achou_alguma_coluna, valor)."""
+    ks = {kn(k): k for k in r}
+    tot, achou = 0.0, False
+    for f in FAM:
+        if f in ks:
+            achou = True
+            tot += num(r[ks[f]]) or 0
+        else:
+            sub = [k for kk, k in ks.items() if kk.startswith(f)]
+            if sub:
+                achou = True
+                tot += sum((num(r[k]) or 0) for k in sub)
+    return achou, tot
+
 def seg_row(r):
     """Classifica o fundo pela composicao da carteira (informe mensal da CVM, arquivo ativo_passivo).
     Devolve (segmento, % imoveis, % recebiveis, % cotas de FII) ou None se nao der para calcular.
@@ -180,7 +198,9 @@ def seg_row(r):
     if not imov:
         imov = vcol(r, "terrenos", "imoveisrendaacabados", "imoveisrendaconstrucao",
                     "imoveisvendaacabados", "imoveisvendaconstrucao", "outrosdireitosreais")
-    rec = vcol(r, "cri", "lci", "letrashipotecarias", "lh", "lig")
+    achou, rec = rec_val(r)
+    if not achou:
+        return None  # sem coluna de recebiveis: nao classifica (o app oculta o fundo)
     fii = vcol(r, "fii", "cotasfii", "cotasdefii")
     tot = vcol(r, "totalinvestido")
     if tot <= 0:
@@ -241,7 +261,8 @@ def main():
                 if kd not in AP or (rf, vr) >= AP[kd][0]:
                     AP[kd] = ((rf, vr), r)
             if d.get("ap"):
-                ST["colunas_ativo_passivo"] = list(d["ap"][0].keys())[:60]
+                ST["colunas_ativo_passivo"] = list(d["ap"][0].keys())[:120]
+                ST["colunas_recebiveis"] = [k for k in d["ap"][0].keys() if any(kn(k).startswith(f) for f in FAM)]
             if d.get("compl"):
                 ST["colunas"] = list(d["compl"][0].keys())
             ST["cvm%d" % ano] = "ok"
