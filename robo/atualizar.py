@@ -368,8 +368,17 @@ def main():
                 kd = re.sub(r"\D", "", cn)
                 if kd in SEGX:
                     ex[t] = SEGX[kd]
+        bruto = {}
+        for t in ["MANA11", "MCRE11", "GARE11", "GGRC11", "WHGR11", "LIFE11", "SNEL11", "MXRF11", "KNCR11"]:
+            for cn, tt in tick.items():
+                if tt != t:
+                    continue
+                kd = re.sub(r"\D", "", cn)
+                if kd in AP:
+                    rw = AP[kd][1]
+                    bruto["%s|%s" % (t, kd)] = {k: v for k, v in rw.items() if v not in (None, "", "0", "0.0", "0,0", "0.00")}
         ST["seg_diag"] = {"cnpjs_ativo_passivo": len(AP), "classificados": len(SEGD), "por_segmento": cont,
-                          "meus_fiis_imov_rec_fii_pct": ex}
+                          "meus_fiis_imov_rec_fii_pct": ex, "bruto": bruto}
     except Exception as e:
         ST["seg_diag_erro"] = str(e)[:80]
     ST["n_defasados"] = len(defas)
