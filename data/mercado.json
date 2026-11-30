@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-11-29",
+ "atualizado": "2026-11-30",
  "status": {
   "b3_arquivos": "1 ok (ex.: A2026)",
   "b3": "ok: 726 codigos",
@@ -505,7 +505,7 @@
   },
   "trim_vac_escala": 100,
   "trim_cnpjs": 842,
-  "p12": "M112025 ok: 558 fundos",
+  "p12": "M112025 ok: 556 fundos",
   "dy_escala": 100,
   "dy_mes_mediana": 0.007817,
   "diag": {
@@ -534,7 +534,7 @@
     "Residencial": 22,
     "Outros": 85,
     "Hotel": 2,
-    "Multicategoria": 128,
+    "Multicategoria": 127,
     "Varejo": 4,
     "Títulos e Val. Mob.": 8,
     "None": 2
@@ -706,7 +706,7 @@
     "None": 38,
     "papel": 66,
     "hib": 51,
-    "fof": 46
+    "fof": 45
    },
    "meus_fiis_imov_rec_fii_pct": {
     "AAZQ11": [
@@ -991,16 +991,17 @@
     }
    }
   },
-  "n_defasados": 5,
+  "n_defasados": 6,
   "defasados": [
    "BRIM11",
    "GLOG11",
    "HCHG11",
    "HGPO11",
-   "IAGR11"
+   "IAGR11",
+   "RELG11"
   ],
-  "fundos": 343,
-  "com_dy": 212
+  "fundos": 342,
+  "com_dy": 211
  },
  "fundos": {
   "FVPQ11": {
@@ -4243,24 +4244,6 @@
    "vac": null,
    "inad": null
   },
-  "RELG11": {
-   "tp": "FII",
-   "preco": 69.95,
-   "pvp": 0.89,
-   "dy": 12.4,
-   "liq": 93,
-   "ref": "2026-08-01",
-   "var12": 6.0,
-   "vp6": -9.6,
-   "rtd": -4.9,
-   "cnpj": "37112770000136",
-   "seg": "fof",
-   "sub": "Multicategoria",
-   "mand": null,
-   "adm": "BRL TRUST DTVM S.A.",
-   "vac": null,
-   "inad": null
-  },
   "BBFO11": {
    "tp": "FII",
    "preco": 62.59,
@@ -5582,7 +5565,7 @@
    "dy": null,
    "liq": 27,
    "ref": "2026-10-01",
-   "var12": -27.8,
+   "var12": null,
    "vp6": 32.7,
    "rtd": null,
    "cnpj": "59680687000104",
