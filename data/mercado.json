@@ -216,314 +216,28 @@
    "cnpjs": 327,
    "com_ticker": 205
   },
-  "trim_arquivos": {
-   "inf_trimestral_fii_alienacao_imovel_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Nome_Imovel",
-    "Endereco",
-    "Data_Alienacao",
-    "Area",
-    "Numero_Unidades",
-    "Outras_Caracteristicas_Relevantes",
-    "Percentual_Imovel_Total_Investido",
-    "Percentual_Imovel_PL"
-   ],
-   "inf_trimestral_fii_alienacao_terreno_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Endereco",
-    "Data_Alienacao",
-    "Area",
-    "Outras_Caracteristicas_Relevantes",
-    "Percentual_Terreno_Total_Investido",
-    "Percentual_Terreno_PL"
-   ],
-   "inf_trimestral_fii_aquisicao_imovel_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Nome_Imovel",
-    "Endereco",
-    "Area",
-    "Numero_Unidades",
-    "Outras_Caracteristicas_Relevantes",
-    "Percentual_Imovel_Total_Investido",
-    "Categoria"
-   ],
-   "inf_trimestral_fii_aquisicao_terreno_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Endereco",
-    "Area",
-    "Outras_Caracteristicas_Relevantes",
-    "Percentual_Terreno_Total_Investido",
-    "Percentual_Terreno_PL"
-   ],
-   "inf_trimestral_fii_ativo_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Tipo",
-    "Emissor",
-    "CNPJ_Emissor",
-    "Emissao",
-    "Serie",
-    "Codigo_Acao",
-    "Nome_Ativo",
-    "Data_Vencimento",
-    "Quantidade",
-    "Valor"
-   ],
-   "inf_trimestral_fii_ativo_garantia_rentabilidade_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Nome_Ativo",
-    "Percentual_Garantido_Relativo",
-    "Garantidor",
-    "Principais_Caracteristicas_Garantia"
-   ],
-   "inf_trimestral_fii_complemento_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Percentual_Vencimento_Valor_Total_Faixa_Ate_3Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_Ate_3Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_3a6Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_3a6Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_6a9Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_6a9Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_9a12Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_9a12Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_12a15Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_12a15Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_15a18Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_15a18Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_18a21Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_18a21Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_21a24Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_21a24Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_24a27Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_24a27Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_27a30Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_27a30Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_30a33Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_30a33Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_33a36Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_33a36Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_Acima_36Meses",
-    "Percentual_Vencimento_Receita_FII_Faixa_Acima_36Meses",
-    "Percentual_Vencimento_Valor_Total_Faixa_Indeterminado",
-    "Percentual_Vencimento_Receita_FII_Faixa_Indeterminado",
-    "Percentual_Indexador_Valor_Total_IGPM",
-    "Percentual_Indexador_Receita_FII_IGPM",
-    "Percentual_Indexador_Valor_Total_INPC",
-    "Percentual_Indexador_Receita_FII_INPC",
-    "Percentual_Indexador_Valor_Total_IPCA",
-    "Percentual_Indexador_Receita_FII_IPCA",
-    "Percentual_Indexador_Valor_Total_INCC",
-    "Percentual_Indexador_Receita_FII_INCC",
-    "Caracteristicas_Contratuais",
-    "Politica_Contratacao_Seguro_Imovel_Renda_Acabado",
-    "Politica_Contratacao_Seguro_Imovel_Renda_Construcao",
-    "Politica_Contratacao_Seguro_Imovel_Venda_Acabado",
-    "Politica_Contratacao_Seguro_Imovel_Venda_Construcao",
-    "Ativo_Liquidez_Valor_Disponibilidades",
-    "Ativo_Liquidez_Valor_Titulos_Publicos",
-    "Ativo_Liquidez_Valor_Titulos_Privados",
-    "Ativo_Liquidez_Valor_Fundos_Renda_Fixa"
-   ],
-   "inf_trimestral_fii_direito_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Nome_Ativo",
-    "Principais_Caracteristicas",
-    "Valor"
-   ],
-   "inf_trimestral_fii_geral_AAAA.csv": [
-    "Tipo_Fundo_Classe",
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Data_Entrega",
-    "Nome_Fundo_Classe",
-    "Data_Funcionamento",
-    "Publico_Alvo",
-    "Codigo_ISIN",
-    "Quantidade_Cotas_Emitidas",
-    "Fundo_Exclusivo",
-    "Fundo_Nao_Listado_Exclusivo",
-    "Cotistas_Vinculo_Familiar",
-    "Mandato",
-    "Segmento_Atuacao",
-    "Tipo_Gestao",
-    "Prazo_Duracao",
-    "Data_Prazo_Duracao",
-    "Encerramento_Exercicio_Social",
-    "Mercado_Negociacao_Bolsa",
-    "Mercado_Negociacao_MBO",
-    "Mercado_Negociacao_MB",
-    "Entidade_Administradora_BVMF",
-    "Entidade_Administradora_CETIP",
-    "Nome_Administrador",
-    "CNPJ_Administrador",
-    "Logradouro",
-    "Numero",
-    "Complemento",
-    "Bairro",
-    "Cidade",
-    "Estado",
-    "CEP",
-    "Telefone1",
-    "Telefone2",
-    "Telefone3",
-    "Site",
-    "Email",
-    "Data_Encerramento_Trimestre"
-   ],
-   "inf_trimestral_fii_imovel_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Classe",
-    "Nome_Imovel",
-    "Endereco",
-    "Area",
-    "Numero_Unidades",
-    "Outras_Caracteristicas_Relevantes",
-    "Percentual_Vacancia",
-    "Percentual_Inadimplencia",
-    "Percentual_Receitas_FII",
-    "Percentual_Locado",
-    "Percentual_Vendido",
-    "Percentual_Conclusao_Obras_Realizado",
-    "Percentual_Conclusao_Obras_Previsto",
-    "Custo_Construcao_Realizado",
-    "Custo_Construcao_Previsto",
-    "Percentual_Imovel_Total_Investido"
-   ],
-   "inf_trimestral_fii_imovel_desempenho_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Classe",
-    "Nome_Endereco_Imovel",
-    "Justificativa_Evolucao_Inferior_Previsto",
-    "Justificativa_Custo_Superior_Previsto"
-   ],
-   "inf_trimestral_fii_imovel_renda_acabado_contrato_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Nome_Endereco_Imovel",
-    "Caracteristicas_Contratuais"
-   ],
-   "inf_trimestral_fii_imovel_renda_acabado_inquilino_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Nome_Imovel",
-    "Setor_Atuacao",
-    "Percentual_Receita_Imovel",
-    "Percentual_Receitas_FII"
-   ],
-   "inf_trimestral_fii_rentabilidade_efetiva_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Mes_Referencia",
-    "Percentual_Rentabilidade_Efetiva_Mes",
-    "Percentual_Rentabilidade_Auferida_Ausencia_Garantia"
-   ],
-   "inf_trimestral_fii_resultado_contabil_financeiro_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Receita_Venda_Estoque_Contabil",
-    "Receita_Venda_Estoque_Financeiro",
-    "Custo_Estoque_Contabil",
-    "Custo_Estoque_Financeiro",
-    "Ajuste_Realizacao_Estoque_Contabil",
-    "Ajuste_Realizacao_Estoque_Financeiro",
-    "Outras_Receitas_Despesas_Estoque_Contabil",
-    "Outras_Receitas_Despesas_Estoque_Financeiro",
-    "Resultado_Liquido_Estoque_Contabil",
-    "Resultado_Liquido_Estoque_Financeiro",
-    "Receita_Aluguel_Investimento_Contabil",
-    "Receita_Aluguel_Investimento_Financeiro",
-    "Despesa_Manutencao_Investimento_Contabil",
-    "Despesa_Manutencao_Investimento_Financeiro",
-    "Receita_Venda_Investimento_Contabil",
-    "Receita_Venda_Investimento_Financeiro",
-    "Custo_Investimento_Contabil",
-    "Custo_Investimento_Financeiro",
-    "Ajuste_Justo_Investimento_Contabil",
-    "Ajuste_Justo_Investimento_Financeiro",
-    "Outras_Receitas_Despesas_Investimento_Contabil",
-    "Outras_Receitas_Despesas_Investimento_Financeiro",
-    "Resultado_Liquido_Renda_Contabil",
-    "Resultado_Liquido_Renda_Investimento_Financeiro",
-    "Receita_Juros_TVM_Contabil",
-    "Receita_Juros_TVM_Financeiro",
-    "Ajuste_Justo_TVM_Contabil",
-    "Ajuste_Justo_TVM_Financeiro",
-    "Resultado_Venda_TVM_Contabil",
-    "Resultado_Venda_TVM_Financeiro",
-    "Outras_Receitas_Despesas_TVM_Contabil",
-    "Outras_Receitas_Despesas_TVM_Financeiro",
-    "Resultado_Liquido_TVM_Contabil",
-    "Resultado_Liquido_TVM_Financeiro",
-    "Resultado_Liquido_Total_Contabil",
-    "Resultado_Liquido_Total_Financeiro",
-    "Receita_Juros_Aplicacao_Contabil",
-    "Receita_Juros_Aplicacao_Financeiro",
-    "Ajuste_Justo_Aplicacao_Contabil",
-    "Ajuste_Justo_Aplicacao_Financeiro",
-    "Resultado_Venda_Aplicacao_Contabil",
-    "Resultado_Venda_Aplicacao_Financeiro",
-    "Outras_Receitas_Despesas_Aplicacao_Contabil",
-    "Outras_Receitas_Despesas_Aplicacao_Financeiro",
-    "Resultado_Liquido_Recurso_Liquidez_Contabil",
-    "Resultado_Liquido_Recurso_Liquidez_Financeiro",
-    "Resultado_Liquido_Derivativos_Contabil"
-   ],
-   "inf_trimestral_fii_terreno_AAAA.csv": [
-    "CNPJ_Fundo_Classe",
-    "Data_Referencia",
-    "Versao",
-    "Endereco",
-    "Outras_Caracteristicas_Relevantes",
-    "Area",
-    "Percentual_Terreno_Total_Investido",
-    "Percentual_Terreno_PL"
-   ]
-  },
   "trim_vac_escala": 100,
-  "trim_cnpjs": 842,
+  "trim_compl_escala": 100,
+  "trim_cnpjs": 1529,
   "p12": "M112025 ok: 556 fundos",
   "dy_escala": 100,
   "dy_mes_mediana": 0.007817,
   "diag": {
-   "GGRC11": "ok  | ref=2026-10-01 vp=11.32851396 dy_mensal_%=[0.89, 0.9, 0.91, 1.1, 1.35, 0.9, 0.92, 0.91] bruto_cvm=[0.00900766, 0.00915153, 0.00906743] | {\"tp\": \"FII\", \"preco\": 8.58, \"pvp\": 0.76, \"dy\": 15.6, \"liq\": 11687, \"ref\": \"2026-10-01\", \"var12\": -13.5, \"vp6\": 2.3, \"rtd\": -19.1, \"cnpj\": \"26614291000100\", \"seg\": \"tij\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"V\\u00d3RTX DTVM LTDA\", \"vac\": 0.0, \"inad\": 0.0}",
-   "MCRE11": "ok  | ref=2026-10-01 vp=9.737371 dy_mensal_%=[1.08, 1.32] bruto_cvm=[0.010829, 0.01318] | {\"tp\": \"FII\", \"preco\": 6.97, \"pvp\": 0.72, \"dy\": null, \"liq\": 4222, \"ref\": \"2026-10-01\", \"var12\": -20.3, \"vp6\": -4.3, \"rtd\": null, \"cnpj\": \"36655973000106\", \"seg\": \"hib\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR\", \"vac\": 11.6, \"inad\": 0.0}",
-   "GARE11": "ok  | ref=2026-10-01 vp=9.00249757 dy_mensal_%=[0.88, 0.89, 0.87, 0.88, 0.88, 0.88, 0.9, 0.9, 0.91, 0.91, 0.92] bruto_cvm=[0.0091131, 0.00914695, 0.00922184] | {\"tp\": \"FII\", \"preco\": 8.29, \"pvp\": 0.92, \"dy\": 11.6, \"liq\": 6101, \"ref\": \"2026-10-01\", \"var12\": -10.3, \"vp6\": -4.2, \"rtd\": 2.5, \"cnpj\": \"37295919000160\", \"seg\": \"fof\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \".BANCO DAYCOVAL S/A\", \"vac\": 0.0, \"inad\": 0.0}",
-   "LIFE11": "ok  | ref=2026-10-01 vp=9.48844791 dy_mensal_%=[1.2, 1.21, 1.19, 1.2, 1.26, 1.3, 1.33, 1.24, 1.15, 1.18, 1.17, 1.18] bruto_cvm=[0.01177121, 0.01174354, 0.01182333] | {\"tp\": \"FII\", \"preco\": 6.39, \"pvp\": 0.67, \"dy\": 21.7, \"liq\": 640, \"ref\": \"2026-10-01\", \"var12\": -21.2, \"vp6\": 5.4, \"rtd\": -5.2, \"cnpj\": \"39753295000102\", \"seg\": \"hib\", \"sub\": \"Residencial\", \"mand\": null, \"adm\": \"V\\u00d3RTX DTVM LTDA\", \"vac\": null, \"inad\": null}",
-   "RZAG11": "ok  | ref=2026-10-01 vp=9.51 dy_mensal_%=[1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] bruto_cvm=[0.01, 0.01, 0.01] | {\"tp\": \"Agro\", \"preco\": 7.78, \"pvp\": 0.82, \"dy\": 16.0, \"liq\": 1375, \"ref\": \"2026-10-01\", \"var12\": -15.8, \"vp6\": -2.9, \"rtd\": 0.0, \"cnpj\": \"40413979000144\", \"seg\": null, \"sub\": \"T\\u00edtulos e Val. Mob.\", \"mand\": \"H\\u00edbrido\", \"adm\": \"BANCO GENIAL S.A\", \"vac\": null, \"inad\": null}",
-   "VGIA11": "ok  | ref=2026-10-01 vp=9.64 dy_mensal_%=[1.45, 1.45, 1.35, 1.35, 1.35, 1.35, 1.24, 1.24] bruto_cvm=[0.13, 0.12, 0.12] | {\"tp\": \"Agro\", \"preco\": 8.3, \"pvp\": 0.86, \"dy\": 18.8, \"liq\": 1569, \"ref\": \"2026-10-01\", \"var12\": -14.5, \"vp6\": 1.2, \"rtd\": -5.1, \"cnpj\": \"41081088000109\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM\", \"vac\": null, \"inad\": null}",
-   "WHGR11": "ok  | ref=2026-10-01 vp=8.93050026615733 dy_mensal_%=[1.03, 1.03, 1.02, 1.11, 1.0, 1.01, 1.01, 1.02, 1.04, 1.05, 1.1, 1.09] bruto_cvm=[0.010468, 0.010998, 0.010877] | {\"tp\": \"FII\", \"preco\": 8.15, \"pvp\": 0.91, \"dy\": 13.7, \"liq\": 372, \"ref\": \"2026-10-01\", \"var12\": -6.5, \"vp6\": -9.8, \"rtd\": 5.2, \"cnpj\": \"41256643000188\", \"seg\": \"papel\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null}",
-   "XPCA11": "ok  | ref=2026-10-01 vp=9.62 dy_mensal_%=[1.14, 1.14, 1.14, 1.24, 1.13, 1.03, 1.03, 1.02, 1.02, 1.02, 1.04, 0.93] bruto_cvm=[1.02, 1.04, 0.93] | {\"tp\": \"Agro\", \"preco\": 6.81, \"pvp\": 0.71, \"dy\": 18.2, \"liq\": 661, \"ref\": \"2026-10-01\", \"var12\": -16.4, \"vp6\": -1.3, \"rtd\": -2.6, \"cnpj\": \"41269527000101\", \"seg\": null, \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null}",
-   "FGAA11": "ok  | ref=2026-10-01 vp=9.45 dy_mensal_%=[1.27, 1.28, 1.27, 1.22, 1.16, 1.16, 1.16, 1.16, 1.16, 1.16, 1.15] bruto_cvm=[1.16, 1.16, 1.15] | {\"tp\": \"Agro\", \"preco\": 7.95, \"pvp\": 0.84, \"dy\": 17.1, \"liq\": 833, \"ref\": \"2026-10-01\", \"var12\": -10.4, \"vp6\": -0.1, \"rtd\": -0.3, \"cnpj\": \"42405905000191\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BRL TRUST DTVM S.A.\", \"vac\": null, \"inad\": null}",
-   "CPTR11": "ok  | ref=2026-10-01 vp=9.97 dy_mensal_%=[1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.0, 1.0] bruto_cvm=[0.11, 0.1, 0.1] | {\"tp\": \"Agro\", \"preco\": 6.69, \"pvp\": 0.67, \"dy\": 19.3, \"liq\": 200, \"ref\": \"2026-10-01\", \"var12\": -10.3, \"vp6\": -0.6, \"rtd\": -6.1, \"cnpj\": \"42537579000176\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM\", \"vac\": null, \"inad\": null}",
-   "MANA11": "ok  | ref=2026-10-01 vp=9.043711 dy_mensal_%=[1.18, 1.17, 1.17, 1.16, 1.16, 1.17, 1.27, 1.34, 1.29, 1.3, 1.3, 1.19] bruto_cvm=[0.0129608, 0.01298151, 0.01192694] | {\"tp\": \"FII\", \"preco\": 8.64, \"pvp\": 0.96, \"dy\": 15.4, \"liq\": 1396, \"ref\": \"2026-10-01\", \"var12\": -2.0, \"vp6\": -4.0, \"rtd\": -3.0, \"cnpj\": \"42888583000189\", \"seg\": \"papel\", \"sub\": \"Outros\", \"mand\": null, \"adm\": \".BANCO DAYCOVAL S/A\", \"vac\": null, \"inad\": null}",
-   "SNEL11": "ok  | ref=2026-10-01 vp=8.06636654193874 dy_mensal_%=[1.22, 1.22, 1.22, 1.24, 1.27, 1.2, 0.61, 0.61, 1.26] bruto_cvm=[0.006108, 0.006127, 0.012588] | {\"tp\": \"FII\", \"preco\": 7.64, \"pvp\": 0.95, \"dy\": 13.9, \"liq\": 9484, \"ref\": \"2026-10-01\", \"var12\": -9.9, \"vp6\": 0.3, \"rtd\": -33.1, \"cnpj\": \"43741171000184\", \"seg\": \"hib\", \"sub\": \"Outros\", \"mand\": null, \"adm\": \"QI CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A\", \"vac\": null, \"inad\": null}",
-   "AGRX11": "ok  | ref=2026-10-01 vp=10.47 dy_mensal_%=[] bruto_cvm=[] | {\"tp\": \"Agro\", \"preco\": 7.55, \"pvp\": 0.72, \"dy\": null, \"liq\": 187, \"ref\": \"2026-10-01\", \"var12\": -6.7, \"vp6\": 0.9, \"rtd\": null, \"cnpj\": \"43951911000107\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BANCO GENIAL S.A.\", \"vac\": null, \"inad\": null}",
-   "AAZQ11": "ok  | ref=2026-10-01 vp=8.67 dy_mensal_%=[1.38, 1.53, 1.22, 1.21, 1.27, 1.21, 1.08, 0.96, 2.03, 1.07] bruto_cvm=[0.96, 2.03, 1.07] | {\"tp\": \"Agro\", \"preco\": 5.5, \"pvp\": 0.63, \"dy\": 24.5, \"liq\": 496, \"ref\": \"2026-10-01\", \"var12\": -32.5, \"vp6\": 0.8, \"rtd\": 14.0, \"cnpj\": \"44625826000111\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null}",
-   "RURA11": "ok  | ref=2026-10-01 vp=10.23 dy_mensal_%=[1.07, 1.07, 1.16, 1.16, 1.1, 1.07, 1.07, 1.07, 1.02, 0.87, 0.97] bruto_cvm=[1.02, 0.87, 0.97] | {\"tp\": \"Agro\", \"preco\": 7.61, \"pvp\": 0.74, \"dy\": 17.1, \"liq\": 2876, \"ref\": \"2026-10-01\", \"var12\": -8.3, \"vp6\": -0.4, \"rtd\": -10.9, \"cnpj\": \"42479593000160\", \"seg\": null, \"sub\": \"T\\u00edtulos e Val. Mob.\", \"mand\": \"T\\u00edtulos e Valores Mobili\\u00e1rios\", \"adm\": \"INTRAG DISTRIBUIDORA DE T\\u00cdTULOS E VALORES MOBILI\\u00c1RIOS LTDA\", \"vac\": null, \"inad\": null}"
+   "GGRC11": "ok  | ref=2026-10-01 vp=11.32851396 dy_mensal_%=[0.89, 0.9, 0.91, 1.1, 1.35, 0.9, 0.92, 0.91] bruto_cvm=[0.00900766, 0.00915153, 0.00906743] | {\"tp\": \"FII\", \"preco\": 8.58, \"pvp\": 0.76, \"dy\": 15.6, \"liq\": 11687, \"ref\": \"2026-10-01\", \"var12\": -13.5, \"vp6\": 2.3, \"rtd\": -19.1, \"cnpj\": \"26614291000100\", \"seg\": \"tij\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"V\\u00d3RTX DTVM LTDA\", \"vac\": 0.0, \"inad\": 0.0, \"inq1\": 0, \"setor1\": \"Setor3\", \"setor1p\": 0, \"ativo1\": 100.0, \"emis1\": 29.7}",
+   "MCRE11": "ok  | ref=2026-10-01 vp=9.737371 dy_mensal_%=[1.08, 1.32] bruto_cvm=[0.010829, 0.01318] | {\"tp\": \"FII\", \"preco\": 6.97, \"pvp\": 0.72, \"dy\": null, \"liq\": 4222, \"ref\": \"2026-10-01\", \"var12\": -20.3, \"vp6\": -4.3, \"rtd\": null, \"cnpj\": \"36655973000106\", \"seg\": \"hib\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR\", \"vac\": 11.6, \"inad\": 0.0, \"ix_igpm\": 2.4, \"ix_ipca\": 1.4, \"ix_inpc\": 0.0, \"ix_incc\": 0.0, \"venc12\": 1.4, \"inq1\": 3.8, \"setor1\": \"Transporte\", \"setor1p\": 3.8, \"ativo1\": 100.0, \"emis1\": 51.1}",
+   "GARE11": "ok  | ref=2026-10-01 vp=9.00249757 dy_mensal_%=[0.88, 0.89, 0.87, 0.88, 0.88, 0.88, 0.9, 0.9, 0.91, 0.91, 0.92] bruto_cvm=[0.0091131, 0.00914695, 0.00922184] | {\"tp\": \"FII\", \"preco\": 8.29, \"pvp\": 0.92, \"dy\": 11.6, \"liq\": 6101, \"ref\": \"2026-10-01\", \"var12\": -10.3, \"vp6\": -4.2, \"rtd\": 2.5, \"cnpj\": \"37295919000160\", \"seg\": \"fof\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \".BANCO DAYCOVAL S/A\", \"vac\": 0.0, \"inad\": 0.0, \"ix_ipca\": 100.0, \"inq1\": 0.2, \"setor1\": \"Log\\u00edstico\", \"setor1p\": 0.3, \"ativo1\": 100.0, \"emis1\": 23.9}",
+   "LIFE11": "ok  | ref=2026-10-01 vp=9.48844791 dy_mensal_%=[1.2, 1.21, 1.19, 1.2, 1.26, 1.3, 1.33, 1.24, 1.15, 1.18, 1.17, 1.18] bruto_cvm=[0.01177121, 0.01174354, 0.01182333] | {\"tp\": \"FII\", \"preco\": 6.39, \"pvp\": 0.67, \"dy\": 21.7, \"liq\": 640, \"ref\": \"2026-10-01\", \"var12\": -21.2, \"vp6\": 5.4, \"rtd\": -5.2, \"cnpj\": \"39753295000102\", \"seg\": \"hib\", \"sub\": \"Residencial\", \"mand\": null, \"adm\": \"V\\u00d3RTX DTVM LTDA\", \"vac\": null, \"inad\": null, \"ativo1\": 100.0, \"emis1\": 20.1}",
+   "RZAG11": "ok  | ref=2026-10-01 vp=9.51 dy_mensal_%=[1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] bruto_cvm=[0.01, 0.01, 0.01] | {\"tp\": \"Agro\", \"preco\": 7.78, \"pvp\": 0.82, \"dy\": 16.0, \"liq\": 1375, \"ref\": \"2026-10-01\", \"var12\": -15.8, \"vp6\": -2.9, \"rtd\": 0.0, \"cnpj\": \"40413979000144\", \"seg\": null, \"sub\": \"T\\u00edtulos e Val. Mob.\", \"mand\": \"H\\u00edbrido\", \"adm\": \"BANCO GENIAL S.A\", \"vac\": null, \"inad\": null, \"ativo1\": 100.0, \"emis1\": 7.5}",
+   "VGIA11": "ok  | ref=2026-10-01 vp=9.64 dy_mensal_%=[1.45, 1.45, 1.35, 1.35, 1.35, 1.35, 1.24, 1.24] bruto_cvm=[0.13, 0.12, 0.12] | {\"tp\": \"Agro\", \"preco\": 8.3, \"pvp\": 0.86, \"dy\": 18.8, \"liq\": 1569, \"ref\": \"2026-10-01\", \"var12\": -14.5, \"vp6\": 1.2, \"rtd\": -5.1, \"cnpj\": \"41081088000109\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM\", \"vac\": null, \"inad\": null, \"ix_igpm\": 0.0, \"ix_ipca\": 0.0, \"ix_inpc\": 0.0, \"ix_incc\": 0.0, \"venc12\": 0.0, \"ativo1\": 96.2, \"emis1\": 34.9}",
+   "WHGR11": "ok  | ref=2026-10-01 vp=8.93050026615733 dy_mensal_%=[1.03, 1.03, 1.02, 1.11, 1.0, 1.01, 1.01, 1.02, 1.04, 1.05, 1.1, 1.09] bruto_cvm=[0.010468, 0.010998, 0.010877] | {\"tp\": \"FII\", \"preco\": 8.15, \"pvp\": 0.91, \"dy\": 13.7, \"liq\": 372, \"ref\": \"2026-10-01\", \"var12\": -6.5, \"vp6\": -9.8, \"rtd\": 5.2, \"cnpj\": \"41256643000188\", \"seg\": \"papel\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null, \"ativo1\": 93.8, \"emis1\": 7.8}",
+   "XPCA11": "ok  | ref=2026-10-01 vp=9.62 dy_mensal_%=[1.14, 1.14, 1.14, 1.24, 1.13, 1.03, 1.03, 1.02, 1.02, 1.02, 1.04, 0.93] bruto_cvm=[1.02, 1.04, 0.93] | {\"tp\": \"Agro\", \"preco\": 6.81, \"pvp\": 0.71, \"dy\": 18.2, \"liq\": 661, \"ref\": \"2026-10-01\", \"var12\": -16.4, \"vp6\": -1.3, \"rtd\": -2.6, \"cnpj\": \"41269527000101\", \"seg\": null, \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null, \"ativo1\": 100.0, \"emis1\": 27.9}",
+   "FGAA11": "ok  | ref=2026-10-01 vp=9.45 dy_mensal_%=[1.27, 1.28, 1.27, 1.22, 1.16, 1.16, 1.16, 1.16, 1.16, 1.16, 1.15] bruto_cvm=[1.16, 1.16, 1.15] | {\"tp\": \"Agro\", \"preco\": 7.95, \"pvp\": 0.84, \"dy\": 17.1, \"liq\": 833, \"ref\": \"2026-10-01\", \"var12\": -10.4, \"vp6\": -0.1, \"rtd\": -0.3, \"cnpj\": \"42405905000191\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BRL TRUST DTVM S.A.\", \"vac\": null, \"inad\": null, \"ativo1\": 100.0, \"emis1\": 9.3}",
+   "CPTR11": "ok  | ref=2026-10-01 vp=9.97 dy_mensal_%=[1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.0, 1.0] bruto_cvm=[0.11, 0.1, 0.1] | {\"tp\": \"Agro\", \"preco\": 6.69, \"pvp\": 0.67, \"dy\": 19.3, \"liq\": 200, \"ref\": \"2026-10-01\", \"var12\": -10.3, \"vp6\": -0.6, \"rtd\": -6.1, \"cnpj\": \"42537579000176\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM\", \"vac\": null, \"inad\": null, \"ix_igpm\": 0.0, \"ix_ipca\": 0.0, \"ix_inpc\": 0.0, \"ix_incc\": 0.0, \"venc12\": 0.0, \"ativo1\": 98.7, \"emis1\": 22.6}",
+   "MANA11": "ok  | ref=2026-10-01 vp=9.043711 dy_mensal_%=[1.18, 1.17, 1.17, 1.16, 1.16, 1.17, 1.27, 1.34, 1.29, 1.3, 1.3, 1.19] bruto_cvm=[0.0129608, 0.01298151, 0.01192694] | {\"tp\": \"FII\", \"preco\": 8.64, \"pvp\": 0.96, \"dy\": 15.4, \"liq\": 1396, \"ref\": \"2026-10-01\", \"var12\": -2.0, \"vp6\": -4.0, \"rtd\": -3.0, \"cnpj\": \"42888583000189\", \"seg\": \"papel\", \"sub\": \"Outros\", \"mand\": null, \"adm\": \".BANCO DAYCOVAL S/A\", \"vac\": null, \"inad\": null, \"ativo1\": 100.0, \"emis1\": 10.6}",
+   "SNEL11": "ok  | ref=2026-10-01 vp=8.06636654193874 dy_mensal_%=[1.22, 1.22, 1.22, 1.24, 1.27, 1.2, 0.61, 0.61, 1.26] bruto_cvm=[0.006108, 0.006127, 0.012588] | {\"tp\": \"FII\", \"preco\": 7.64, \"pvp\": 0.95, \"dy\": 13.9, \"liq\": 9484, \"ref\": \"2026-10-01\", \"var12\": -9.9, \"vp6\": 0.3, \"rtd\": -33.1, \"cnpj\": \"43741171000184\", \"seg\": \"hib\", \"sub\": \"Outros\", \"mand\": null, \"adm\": \"QI CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A\", \"vac\": null, \"inad\": null, \"ativo1\": 100.0, \"emis1\": 21.0}",
+   "AGRX11": "ok  | ref=2026-10-01 vp=10.47 dy_mensal_%=[] bruto_cvm=[] | {\"tp\": \"Agro\", \"preco\": 7.55, \"pvp\": 0.72, \"dy\": null, \"liq\": 187, \"ref\": \"2026-10-01\", \"var12\": -6.7, \"vp6\": 0.9, \"rtd\": null, \"cnpj\": \"43951911000107\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BANCO GENIAL S.A.\", \"vac\": null, \"inad\": null, \"ativo1\": 100.0, \"emis1\": 10.4}",
+   "AAZQ11": "ok  | ref=2026-10-01 vp=8.67 dy_mensal_%=[1.38, 1.53, 1.22, 1.21, 1.27, 1.21, 1.08, 0.96, 2.03, 1.07] bruto_cvm=[0.96, 2.03, 1.07] | {\"tp\": \"Agro\", \"preco\": 5.5, \"pvp\": 0.63, \"dy\": 24.5, \"liq\": 496, \"ref\": \"2026-10-01\", \"var12\": -32.5, \"vp6\": 0.8, \"rtd\": 14.0, \"cnpj\": \"44625826000111\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null, \"ativo1\": 100.0, \"emis1\": 25.3}",
+   "RURA11": "ok  | ref=2026-10-01 vp=10.23 dy_mensal_%=[1.07, 1.07, 1.16, 1.16, 1.1, 1.07, 1.07, 1.07, 1.02, 0.87, 0.97] bruto_cvm=[1.02, 0.87, 0.97] | {\"tp\": \"Agro\", \"preco\": 7.61, \"pvp\": 0.74, \"dy\": 17.1, \"liq\": 2876, \"ref\": \"2026-10-01\", \"var12\": -8.3, \"vp6\": -0.4, \"rtd\": -10.9, \"cnpj\": \"42479593000160\", \"seg\": null, \"sub\": \"T\\u00edtulos e Val. Mob.\", \"mand\": \"T\\u00edtulos e Valores Mobili\\u00e1rios\", \"adm\": \"INTRAG DISTRIBUIDORA DE T\\u00cdTULOS E VALORES MOBILI\\u00c1RIOS LTDA\", \"vac\": null, \"inad\": null, \"ativo1\": 100.0, \"emis1\": 28.8}"
   },
   "novos_diag": {
    "por_subtipo": {
@@ -539,162 +253,426 @@
     "Títulos e Val. Mob.": 8,
     "None": 2
    },
-   "com_vac": 166,
-   "com_inad": 166,
+   "com_vac": 168,
+   "com_inad": 168,
    "amostra": {
     "HGLG11": {
      "sub": "Multicategoria",
      "mand": null,
      "adm": "GENIAL INVESTIMENTOS CORRETORA DE MOBILIARIOS S.A.",
-     "vac": 2.5,
-     "inad": 0.0
+     "vac": 2.4,
+     "inad": 0.0,
+     "ix": [
+      62.0,
+      10.0,
+      0.0,
+      0.0
+     ],
+     "venc12": 23.7,
+     "inq1": 4.7,
+     "setor1": "E-commerce",
+     "setor1p": 20.7,
+     "ativo1": 100.0,
+     "emis1": 21.4
     },
     "KNCR11": {
      "sub": "Multicategoria",
      "mand": null,
      "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 6.7
     },
     "VISC11": {
      "sub": "Shoppings",
      "mand": null,
      "adm": "BRL TRUST DTVM S.A.",
-     "vac": 5.8,
-     "inad": 2.3
+     "vac": 5.1,
+     "inad": 2.3,
+     "ix": [
+      1.9,
+      59.7,
+      0.7,
+      0.0
+     ],
+     "venc12": 12.8,
+     "inq1": 0,
+     "setor1": "Setor2",
+     "setor1p": 0,
+     "ativo1": 100.0,
+     "emis1": 43.7
     },
     "GGRC11": {
      "sub": "Multicategoria",
      "mand": null,
      "adm": "VÓRTX DTVM LTDA",
      "vac": 0.0,
-     "inad": 0.0
+     "inad": 0.0,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": 0,
+     "setor1": "Setor3",
+     "setor1p": 0,
+     "ativo1": 100.0,
+     "emis1": 29.7
     },
     "ALZR11": {
      "sub": "Multicategoria",
      "mand": null,
      "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
      "vac": 0.0,
-     "inad": 0.0
+     "inad": 0.0,
+     "ix": [
+      52.6,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "venc12": 0.0,
+     "inq1": 5.1,
+     "setor1": "Comércio e Distribuição",
+     "setor1p": 15.2,
+     "ativo1": 82.3,
+     "emis1": 34.8
     },
     "XPML11": {
      "sub": "Shoppings",
      "mand": null,
      "adm": "XP INVESTIMENTOS CCTVM S.A.",
-     "vac": 91.8,
-     "inad": 0.0
+     "vac": 97.1,
+     "inad": 0.0,
+     "ix": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "venc12": 0.0,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 45.5
     },
     "CPUR11": {
      "sub": "Multicategoria",
      "mand": null,
      "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-     "vac": 0.4,
-     "inad": 0.0
+     "vac": 0.7,
+     "inad": 0.0,
+     "ix": [
+      56.1,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "venc12": 3.3,
+     "inq1": 7.5,
+     "setor1": "Comércio",
+     "setor1p": 36.3,
+     "ativo1": 100.0,
+     "emis1": 98.2
     },
     "MCRE11": {
      "sub": "Multicategoria",
      "mand": null,
      "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
      "vac": 11.6,
-     "inad": 0.0
+     "inad": 0.0,
+     "ix": [
+      1.4,
+      2.4,
+      0.0,
+      0.0
+     ],
+     "venc12": 1.4,
+     "inq1": 3.8,
+     "setor1": "Transporte",
+     "setor1p": 3.8,
+     "ativo1": 100.0,
+     "emis1": 51.1
     },
     "GARE11": {
      "sub": "Multicategoria",
      "mand": null,
      "adm": ".BANCO DAYCOVAL S/A",
      "vac": 0.0,
-     "inad": 0.0
+     "inad": 0.0,
+     "ix": [
+      100.0,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": 0.2,
+     "setor1": "Logístico",
+     "setor1p": 0.3,
+     "ativo1": 100.0,
+     "emis1": 23.9
     },
     "LIFE11": {
      "sub": "Residencial",
      "mand": null,
      "adm": "VÓRTX DTVM LTDA",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 20.1
     },
     "RZAG11": {
      "sub": "Títulos e Val. Mob.",
      "mand": "Híbrido",
      "adm": "BANCO GENIAL S.A",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 7.5
     },
     "VGIA11": {
      "sub": "Outros",
      "mand": null,
      "adm": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "venc12": 0.0,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 96.2,
+     "emis1": 34.9
     },
     "WHGR11": {
      "sub": "Multicategoria",
      "mand": null,
      "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 93.8,
+     "emis1": 7.8
     },
     "XPCA11": {
      "sub": "Multicategoria",
      "mand": null,
      "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 27.9
     },
     "FGAA11": {
      "sub": "Outros",
      "mand": null,
      "adm": "BRL TRUST DTVM S.A.",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 9.3
     },
     "CPTR11": {
      "sub": "Outros",
      "mand": null,
      "adm": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "venc12": 0.0,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 98.7,
+     "emis1": 22.6
     },
     "MANA11": {
      "sub": "Outros",
      "mand": null,
      "adm": ".BANCO DAYCOVAL S/A",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 10.6
     },
     "SNEL11": {
      "sub": "Outros",
      "mand": null,
      "adm": "QI CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 21.0
     },
     "AGRX11": {
      "sub": "Outros",
      "mand": null,
      "adm": "BANCO GENIAL S.A.",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 10.4
     },
     "AAZQ11": {
      "sub": "Outros",
      "mand": null,
      "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 25.3
     },
     "MXRF11": {
      "sub": "Logística",
      "mand": null,
      "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "venc12": 0.0,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 26.7
     },
     "RURA11": {
      "sub": "Títulos e Val. Mob.",
      "mand": "Títulos e Valores Mobiliários",
      "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
      "vac": null,
-     "inad": null
+     "inad": null,
+     "ix": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "venc12": null,
+     "inq1": null,
+     "setor1": null,
+     "setor1p": null,
+     "ativo1": 100.0,
+     "emis1": 28.8
     }
    }
   },
@@ -1020,7 +998,17 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 13.6,
-   "inad": 1.5
+   "inad": 1.5,
+   "ix_igpm": 0.0,
+   "ix_ipca": 20.3,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 17.7,
+   "inq1": 0,
+   "setor1": "Setor2",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "CTXT11": {
    "tp": "FII",
@@ -1038,7 +1026,12 @@
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS - DTVM LTDA",
    "vac": 100.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 20.2,
+   "setor1": "Serviço",
+   "setor1p": 20.2,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "ABCP11": {
    "tp": "FII",
@@ -1056,7 +1049,15 @@
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
    "vac": 4.0,
-   "inad": 3.1
+   "inad": 3.1,
+   "ix_igpm": 5.9,
+   "ix_ipca": 10.2,
+   "venc12": 18.5,
+   "inq1": 67.6,
+   "setor1": "Comércio",
+   "setor1p": 67.6,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "FMOF11": {
    "tp": "FII",
@@ -1074,7 +1075,12 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 4.2,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 1.6,
+   "setor1": "Serviços",
+   "setor1p": 1.6,
+   "ativo1": 53.9,
+   "emis1": 100.0
   },
   "FPAB11": {
    "tp": "FII",
@@ -1091,8 +1097,18 @@
    "sub": "Escritórios",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 19.2,
-   "inad": 8.2
+   "vac": 18.5,
+   "inad": 8.2,
+   "ix_igpm": 65.9,
+   "ix_ipca": 21.1,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 14.2,
+   "inq1": 14.5,
+   "setor1": "Serviços Diversos",
+   "setor1p": 26.1,
+   "ativo1": 88.4,
+   "emis1": 88.4
   },
   "SHPH11": {
    "tp": "FII",
@@ -1110,7 +1126,15 @@
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
    "vac": 2.4,
-   "inad": 4.7
+   "inad": 4.7,
+   "ix_igpm": 96.6,
+   "ix_ipca": 0.0,
+   "venc12": 15.7,
+   "inq1": 95.4,
+   "setor1": "Comércio",
+   "setor1p": 95.4,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "RCRB11": {
    "tp": "FII",
@@ -1128,7 +1152,16 @@
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS - DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 20.3,
+   "ix_ipca": 47.3,
+   "ix_inpc": 1.6,
+   "venc12": 11.0,
+   "inq1": 17.4,
+   "setor1": "Serviço",
+   "setor1p": 49.4,
+   "ativo1": 100.0,
+   "emis1": 88.0
   },
   "HCRI11": {
    "tp": "FII",
@@ -1146,7 +1179,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 100.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 100.0,
+   "setor1": "Serviços Médico - Hospitalares",
+   "setor1p": 135.3,
+   "ativo1": 100.0,
+   "emis1": 52.5
   },
   "FLMA11": {
    "tp": "FII",
@@ -1164,7 +1207,15 @@
    "mand": null,
    "adm": "BR-CAPITAL DIST. DE TÍTULOS E VALORES MOBILIÁRIOS S/A",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 29.4,
+   "ix_ipca": 26.4,
+   "venc12": 7.3,
+   "inq1": 40.6,
+   "setor1": "Hotelaria",
+   "setor1p": 40.6,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "TRNT11": {
    "tp": "FII",
@@ -1182,7 +1233,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 18.6,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 11.0,
+   "ix_ipca": 71.4,
+   "ix_inpc": 0.7,
+   "ix_incc": 0.0,
+   "venc12": 17.7,
+   "inq1": 16.8,
+   "setor1": "Comércio e Distribuição",
+   "setor1p": 16.8,
+   "ativo1": 89.6,
+   "emis1": 89.6
   },
   "EURO11": {
    "tp": "FII",
@@ -1200,7 +1261,15 @@
    "mand": null,
    "adm": "COINVALORES CCVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 80.8,
+   "ix_ipca": 5.1,
+   "venc12": 0.0,
+   "inq1": 76.2,
+   "setor1": "Logistica",
+   "setor1p": 85.9,
+   "ativo1": 84.9,
+   "emis1": 79.0
   },
   "FAMB11": {
    "tp": "FII",
@@ -1218,7 +1287,14 @@
    "mand": null,
    "adm": "ACTUAL DISTRIBUIDORA DE TITULOS E VALORES MOBILIARIOS S.A.",
    "vac": 98.0,
-   "inad": 11.8
+   "inad": 11.8,
+   "ix_igpm": 10.6,
+   "venc12": 10.6,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "EDFO11": {
    "tp": "FII",
@@ -1235,8 +1311,15 @@
    "sub": "Residencial",
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
-   "vac": 36.2,
-   "inad": 0.0
+   "vac": 99.9,
+   "inad": 0.0,
+   "ix_ipca": 100.0,
+   "venc12": 100.0,
+   "inq1": 0,
+   "setor1": "Holding de instituição não financeira",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "ALMI11": {
    "tp": "FII",
@@ -1254,7 +1337,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 91.9,
-   "inad": 36.6
+   "inad": 36.6,
+   "ix_igpm": 17.2,
+   "ix_ipca": 51.5,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 4.5,
+   "inq1": 17.1,
+   "setor1": "Fundos",
+   "setor1p": 17.1,
+   "ativo1": 100.0,
+   "emis1": 53.0
   },
   "ANCR11": {
    "tp": "FII",
@@ -1271,8 +1364,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "GENIAL INVESTIMENTOS CORRETORA DE VALORES MOBILIÁRIOS S.A.",
-   "vac": 5.4,
-   "inad": 94.4
+   "vac": 5.5,
+   "inad": 94.4,
+   "ix_igpm": 20.6,
+   "ix_ipca": 5.6,
+   "ix_inpc": 0.2,
+   "ix_incc": 0.0,
+   "venc12": 1.9,
+   "inq1": 5.1,
+   "setor1": "Alimentação",
+   "setor1p": 7.6,
+   "ativo1": 100.0,
+   "emis1": 38.3
   },
   "NSLU11": {
    "tp": "FII",
@@ -1290,7 +1393,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": -26.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 89.6,
+   "setor1": "Serviços Médico - Hospitalares",
+   "setor1p": 99.4,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "BTRU11": {
    "tp": "FII",
@@ -1308,7 +1421,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 4.8,
+   "ix_ipca": 79.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 72.4,
+   "inq1": 7.8,
+   "setor1": "Outros",
+   "setor1p": 80.1,
+   "ativo1": 100.0,
+   "emis1": 65.1
   },
   "HGBS11": {
    "tp": "FII",
@@ -1325,8 +1448,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
-   "vac": 5.1,
-   "inad": 0.7
+   "vac": 17.0,
+   "inad": 26.0,
+   "ix_igpm": 18.6,
+   "ix_ipca": 14.6,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 6.8,
+   "inq1": 0,
+   "setor1": "Setor2",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 45.9
   },
   "HUSC11": {
    "tp": "FII",
@@ -1344,7 +1477,13 @@
    "mand": null,
    "adm": "INTER DTVM LTDA.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 97.1,
+   "inq1": 99.1,
+   "setor1": "SaúdeSetor2",
+   "setor1p": 99.1,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "HTMX11": {
    "tp": "FII",
@@ -1362,7 +1501,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 100.0,
+   "setor1": "Hoteleiro",
+   "setor1p": 152.8,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "BRCR11": {
    "tp": "FII",
@@ -1379,8 +1528,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 0.3,
-   "inad": 1.0
+   "vac": 0.9,
+   "inad": 1.0,
+   "ix_igpm": 4.1,
+   "ix_ipca": 37.3,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 5.3,
+   "inq1": 7.8,
+   "setor1": "Outros",
+   "setor1p": 20.4,
+   "ativo1": 100.0,
+   "emis1": 53.0
   },
   "RBRD11": {
    "tp": "FII",
@@ -1397,8 +1556,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
-   "vac": 14.0,
-   "inad": 0.0
+   "vac": 100.0,
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 95.8,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 0.6,
+   "setor1": "Energia",
+   "setor1p": 0.6,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "HGRE11": {
    "tp": "FII",
@@ -1415,8 +1584,18 @@
    "sub": "Escritórios",
    "mand": null,
    "adm": "GENIAL INVESTIMENTOS CORRETORA DE MOBILIARIOS S.A.",
-   "vac": 5.8,
-   "inad": 0.0
+   "vac": 50.0,
+   "inad": 0.0,
+   "ix_igpm": 30.9,
+   "ix_ipca": 37.5,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 14.4,
+   "inq1": 15.5,
+   "setor1": "Telecomunicação",
+   "setor1p": 17.8,
+   "ativo1": 100.0,
+   "emis1": 99.4
   },
   "WPLZ11": {
    "tp": "FII",
@@ -1434,7 +1613,15 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 8.7,
-   "inad": 7.8
+   "inad": 7.8,
+   "ix_igpm": 83.6,
+   "ix_ipca": 10.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 15.8,
+   "inq1": 0,
+   "setor1": "SetorN",
+   "setor1p": 0
   },
   "SEQR11": {
    "tp": "FII",
@@ -1452,7 +1639,14 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 14.4,
+   "ix_ipca": 85.6,
+   "inq1": 0.3,
+   "setor1": "Contact Center",
+   "setor1p": 0.3,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "BTCI11": {
    "tp": "FII",
@@ -1470,7 +1664,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 56.6
   },
   "CJCT11": {
    "tp": "FII",
@@ -1488,7 +1684,17 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 26.5,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 1.3,
+   "ix_ipca": 86.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 9.4,
+   "inq1": 9.3,
+   "setor1": "Industria",
+   "setor1p": 9.3,
+   "ativo1": 100.0,
+   "emis1": 59.6
   },
   "FLRP11": {
    "tp": "FII",
@@ -1506,7 +1712,15 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 6.6,
-   "inad": -0.4
+   "inad": -0.4,
+   "ix_igpm": 11.2,
+   "ix_ipca": 22.8,
+   "ix_inpc": 5.4,
+   "ix_incc": 0.0,
+   "venc12": 5.7,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0
   },
   "PQDP11": {
    "tp": "FII",
@@ -1524,7 +1738,12 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.7,
-   "inad": 0.2
+   "inad": 0.2,
+   "inq1": 0,
+   "setor1": "SetorN",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 91.1
   },
   "CXCE11": {
    "tp": "FII",
@@ -1542,7 +1761,11 @@
    "mand": null,
    "adm": "CAIXA ECONOMICA FEDERAL",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 92.5,
+   "inq1": 92.5,
+   "setor1": "Água e saneamento",
+   "setor1p": 92.5
   },
   "HGCR11": {
    "tp": "FII",
@@ -1560,7 +1783,9 @@
    "mand": null,
    "adm": "BANCO GENIAL S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 6.7
   },
   "FAED11": {
    "tp": "FII",
@@ -1578,7 +1803,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 6.5,
+   "ix_ipca": 93.5,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 51.8,
+   "setor1": "Outros",
+   "setor1p": 100.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "MAXR11": {
    "tp": "FII",
@@ -1595,8 +1830,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 34.1,
-   "inad": 32.8
+   "vac": 100.0,
+   "inad": 0.0,
+   "ix_igpm": 54.1,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 21.6,
+   "setor1": "Comércio",
+   "setor1p": 32.7,
+   "ativo1": 100.0,
+   "emis1": 97.0
   },
   "PRSV11": {
    "tp": "FII",
@@ -1614,7 +1859,15 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 100.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 0,
+   "setor1": "0,0000%",
+   "setor1p": 0
   },
   "FCFL11": {
    "tp": "FII",
@@ -1632,7 +1885,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 38.3
+   "inad": 38.3,
+   "ix_igpm": 80.5,
+   "ix_ipca": 3.8,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 3.8,
+   "inq1": 80.5,
+   "setor1": "Outros",
+   "setor1p": 80.5,
+   "ativo1": 100.0,
+   "emis1": 97.8
   },
   "VRTA11": {
    "tp": "FII",
@@ -1650,7 +1913,9 @@
    "mand": null,
    "adm": "BANCO FATOR S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 6.0
   },
   "HGLG11": {
    "tp": "FII",
@@ -1667,8 +1932,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "GENIAL INVESTIMENTOS CORRETORA DE MOBILIARIOS S.A.",
-   "vac": 2.5,
-   "inad": 0.0
+   "vac": 2.4,
+   "inad": 0.0,
+   "ix_igpm": 10.0,
+   "ix_ipca": 62.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 23.7,
+   "inq1": 4.7,
+   "setor1": "E-commerce",
+   "setor1p": 20.7,
+   "ativo1": 100.0,
+   "emis1": 21.4
   },
   "GSFI11": {
    "tp": "FII",
@@ -1685,8 +1960,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "PLANNER CORRETORA DE VALORES S.A.",
-   "vac": 7.5,
-   "inad": 4.0
+   "vac": 0.0,
+   "inad": 0.0,
+   "ix_igpm": 3.6,
+   "ix_ipca": 3.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 11.1,
+   "inq1": 0.9,
+   "setor1": "Varejo",
+   "setor1p": 3.4,
+   "ativo1": 100.0,
+   "emis1": 58.8
   },
   "BTLG11": {
    "tp": "FII",
@@ -1703,8 +1988,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 10.1,
-   "inad": 0.0
+   "vac": 57.6,
+   "inad": 0.0,
+   "ix_igpm": 1.8,
+   "ix_ipca": 55.3,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 5.1,
+   "inq1": 5.1,
+   "setor1": "Comércio e Distribuição",
+   "setor1p": 15.8,
+   "ativo1": 60.2,
+   "emis1": 26.1
   },
   "KNRI11": {
    "tp": "FII",
@@ -1721,8 +2016,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
-   "vac": 0.1,
-   "inad": 0.5
+   "vac": 0.2,
+   "inad": 0.5,
+   "ix_igpm": 15.4,
+   "ix_ipca": 58.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 26.3,
+   "inq1": 7.5,
+   "setor1": "Indústria",
+   "setor1p": 27.3,
+   "ativo1": 100.0,
+   "emis1": 55.8
   },
   "VINO11": {
    "tp": "FII",
@@ -1739,8 +2044,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
-   "vac": 8.6,
-   "inad": 0.0
+   "vac": 4.1,
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 100.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 2.4,
+   "inq1": 56.8,
+   "setor1": "Comunicação e Mídia",
+   "setor1p": 60.2,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "BBRC11": {
    "tp": "FII",
@@ -1757,8 +2072,15 @@
    "sub": "Outros",
    "mand": null,
    "adm": "BEM DTVM LTDA",
-   "vac": 10.9,
-   "inad": 0.0
+   "vac": 45.9,
+   "inad": 0.0,
+   "ix_ipca": 54.5,
+   "venc12": 0.5,
+   "inq1": 10.6,
+   "setor1": "Instituição financeira",
+   "setor1p": 95.2,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "FISC11": {
    "tp": "FII",
@@ -1775,8 +2097,16 @@
    "sub": "Escritórios",
    "mand": null,
    "adm": "BR-CAPITAL DIST. DE TÍTULOS E VALORES MOBILIÁRIOS S/A",
-   "vac": 1.1,
-   "inad": 0.0
+   "vac": 1.4,
+   "inad": 0.0,
+   "ix_igpm": 26.3,
+   "ix_ipca": 17.1,
+   "venc12": 9.6,
+   "inq1": 20.0,
+   "setor1": "Móveis e decoração",
+   "setor1p": 20.0,
+   "ativo1": 100.0,
+   "emis1": 88.9
   },
   "ATSA11": {
    "tp": "FII",
@@ -1794,7 +2124,15 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 15.6,
-   "inad": 2.5
+   "inad": 2.5,
+   "ix_igpm": 90.5,
+   "ix_ipca": 1.6,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 4.7,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0
   },
   "CXTL11": {
    "tp": "FII",
@@ -1812,7 +2150,11 @@
    "mand": null,
    "adm": "CAIXA ECONÔMICA FEDERAL",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 96.8,
+   "inq1": 1.0,
+   "setor1": "Lavanderia industrial",
+   "setor1p": 1.0
   },
   "PQAG11": {
    "tp": "FII",
@@ -1830,7 +2172,14 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 94.3,
+   "venc12": 4.3,
+   "inq1": 94.3,
+   "setor1": "Cosméticos",
+   "setor1p": 94.3,
+   "ativo1": 100.0,
+   "emis1": 53.5
   },
   "JSRE11": {
    "tp": "FII",
@@ -1847,8 +2196,16 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BANCO J SAFRA S.A",
-   "vac": 2.4,
-   "inad": 0.0
+   "vac": 1.6,
+   "inad": 0.0,
+   "ix_igpm": 14.1,
+   "ix_ipca": 55.0,
+   "venc12": 6.6,
+   "inq1": 14.5,
+   "setor1": "Seguros",
+   "setor1p": 17.6,
+   "ativo1": 82.4,
+   "emis1": 79.7
   },
   "RBOP11": {
    "tp": "FII",
@@ -1865,8 +2222,14 @@
    "sub": "Outros",
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
-   "vac": 69.6,
-   "inad": 0.0
+   "vac": 43.1,
+   "inad": 0.0,
+   "ix_ipca": 47.2,
+   "inq1": 27.9,
+   "setor1": "Serviços",
+   "setor1p": 47.2,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "CNES11": {
    "tp": "FII",
@@ -1884,7 +2247,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 54.6,
-   "inad": 41.9
+   "inad": 41.9,
+   "ix_igpm": 34.5,
+   "ix_ipca": 5.6,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 2.7,
+   "inq1": 48.5,
+   "setor1": "Outros",
+   "setor1p": 48.5,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "PLRI11": {
    "tp": "FII",
@@ -1902,7 +2275,9 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 21.8
   },
   "FIIB11": {
    "tp": "FII",
@@ -1920,7 +2295,15 @@
    "mand": null,
    "adm": "COINVALORES C. C. V. M. LTDA.",
    "vac": 3.6,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 95.0,
+   "ix_ipca": 1.5,
+   "venc12": 16.6,
+   "inq1": 22.7,
+   "setor1": "Metalurgia",
+   "setor1p": 22.7,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "BMLC11": {
    "tp": "FII",
@@ -1938,7 +2321,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 99.9,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 8.8,
+   "inq1": 33.8,
+   "setor1": "Outros",
+   "setor1p": 33.8,
+   "ativo1": 100.0,
+   "emis1": 47.9
   },
   "KNRE11": {
    "tp": "FII",
@@ -1956,7 +2349,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 65.6
   },
   "NEWU11": {
    "tp": "FII",
@@ -1973,8 +2368,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BGENIAL INVESTIMENTOS CORRETORA DE VALORES MOBILIÁRIOS S.A.",
-   "vac": 45.4,
-   "inad": 0.0
+   "vac": 42.9,
+   "inad": 0.0,
+   "ix_igpm": 51.4,
+   "ix_ipca": 42.9,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 19.9,
+   "setor1": "Saneamento",
+   "setor1p": 19.9,
+   "ativo1": 100.0,
+   "emis1": 64.4
   },
   "VVCO11": {
    "tp": "FII",
@@ -1992,7 +2397,12 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 5.1,
+   "setor1": "Outros",
+   "setor1p": 12.8,
+   "ativo1": 100.0,
+   "emis1": 97.3
   },
   "RNGO11": {
    "tp": "FII",
@@ -2009,8 +2419,16 @@
    "sub": "Escritórios",
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
-   "vac": 12.2,
-   "inad": 0.0
+   "vac": 16.1,
+   "inad": 0.0,
+   "ix_igpm": 7.9,
+   "ix_ipca": 90.0,
+   "venc12": 17.0,
+   "inq1": 45.9,
+   "setor1": "Serviço:",
+   "setor1p": 80.4,
+   "ativo1": 100.0,
+   "emis1": 72.5
   },
   "EDGA11": {
    "tp": "FII",
@@ -2028,7 +2446,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 23.0,
-   "inad": 2.1
+   "inad": 2.1,
+   "ix_igpm": 0.1,
+   "ix_ipca": 13.5,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 2.1,
+   "inq1": 46.0,
+   "setor1": "Construção e Engenharia",
+   "setor1p": 46.0,
+   "ativo1": 100.0,
+   "emis1": 73.7
   },
   "GZIT11": {
    "tp": "FII",
@@ -2045,8 +2473,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 2.7,
-   "inad": 3.4
+   "vac": 2.0,
+   "inad": 3.4,
+   "ix_igpm": 18.5,
+   "ix_ipca": 1.3,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 15.5,
+   "inq1": 32.4,
+   "setor1": "Varejo",
+   "setor1p": 41.4,
+   "ativo1": 87.5,
+   "emis1": 87.5
   },
   "BNFS11": {
    "tp": "FII",
@@ -2063,8 +2501,16 @@
    "sub": "Varejo",
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
-   "vac": 1.4,
-   "inad": 0.0
+   "vac": 6.6,
+   "inad": 0.0,
+   "ix_igpm": 39.7,
+   "ix_ipca": 57.2,
+   "venc12": 39.7,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0,
+   "ativo1": 79.2,
+   "emis1": 79.2
   },
   "RBVA11": {
    "tp": "FII",
@@ -2081,8 +2527,17 @@
    "sub": "Varejo",
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
-   "vac": 6.9,
-   "inad": 13321.5
+   "vac": 53.2,
+   "inad": 511032.1,
+   "ix_igpm": 21.9,
+   "ix_ipca": 73.3,
+   "ix_inpc": 0.3,
+   "venc12": 5.5,
+   "inq1": 6.9,
+   "setor1": "Educacional",
+   "setor1p": 31.4,
+   "ativo1": 100.0,
+   "emis1": 84.5
   },
   "CEOC11": {
    "tp": "FII",
@@ -2100,7 +2555,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 100.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 92.9,
+   "setor1": "Telecomunicações",
+   "setor1p": 92.9,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "TRBL11": {
    "tp": "FII",
@@ -2118,7 +2583,15 @@
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 9.8,
+   "ix_ipca": 85.3,
+   "venc12": 12.4,
+   "inq1": 35.8,
+   "setor1": "Indústria",
+   "setor1p": 51.6,
+   "ativo1": 100.0,
+   "emis1": 90.4
   },
   "KNCR11": {
    "tp": "FII",
@@ -2136,7 +2609,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 6.7
   },
   "XPCM11": {
    "tp": "FII",
@@ -2154,7 +2629,13 @@
    "mand": null,
    "adm": "OSLO CAPITAL DTVM",
    "vac": 51.4,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 74.5,
+   "inq1": 100.0,
+   "setor1": "Óleo gás",
+   "setor1p": 100.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "REIT11": {
    "tp": "FII",
@@ -2172,7 +2653,9 @@
    "mand": null,
    "adm": "QI CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "MFII11": {
    "tp": "FII",
@@ -2190,7 +2673,9 @@
    "mand": null,
    "adm": "MÉRITO DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 83.3
   },
   "HRDF11": {
    "tp": "FII",
@@ -2208,7 +2693,9 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "NVHO11": {
    "tp": "FII",
@@ -2226,7 +2713,13 @@
    "mand": null,
    "adm": "GENIAL INVESTIMENTOS CORRETORA DE VALORES MOBILIÁRIOS S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 100.0,
+   "inq1": 0,
+   "setor1": "Centro Cirurgico",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "CXRI11": {
    "tp": "FII",
@@ -2244,7 +2737,9 @@
    "mand": null,
    "adm": "CAIXA ECÔNOMICA FEDERAL",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.4
   },
   "CBOP11": {
    "tp": "FII",
@@ -2262,7 +2757,17 @@
    "mand": null,
    "adm": "BANCO GENIAL S.A.",
    "vac": 23.2,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 2.6,
+   "ix_ipca": 95.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 2.6,
+   "inq1": 47.1,
+   "setor1": "Aviação",
+   "setor1p": 47.1,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "PORD11": {
    "tp": "FII",
@@ -2280,7 +2785,9 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 11.8
   },
   "FPNG11": {
    "tp": "FII",
@@ -2297,8 +2804,16 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BR-CAPITAL DIST. DE TÍTULOS E VALORES MOBILIÁRIOS S/A",
-   "vac": 4.0,
-   "inad": 0.1
+   "vac": 44.1,
+   "inad": 0.0,
+   "ix_igpm": 61.6,
+   "ix_ipca": 21.6,
+   "venc12": 13.9,
+   "inq1": 40.1,
+   "setor1": "Mineração",
+   "setor1p": 40.8,
+   "ativo1": 100.0,
+   "emis1": 88.6
   },
   "RBFM11": {
    "tp": "FII",
@@ -2316,7 +2831,9 @@
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS - DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.3
   },
   "RMAI11": {
    "tp": "FII",
@@ -2334,7 +2851,15 @@
    "mand": null,
    "adm": "PLANNER CORRETORA DE VALORES S.A.",
    "vac": 9.1,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 10.9,
+   "ix_ipca": 85.8,
+   "venc12": 6.1,
+   "inq1": 18.8,
+   "setor1": "Serviços Médicos/Saúde",
+   "setor1p": 18.8,
+   "ativo1": 100.0,
+   "emis1": 52.7
   },
   "VISC11": {
    "tp": "FII",
@@ -2351,8 +2876,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
-   "vac": 5.8,
-   "inad": 2.3
+   "vac": 5.1,
+   "inad": 2.3,
+   "ix_igpm": 59.7,
+   "ix_ipca": 1.9,
+   "ix_inpc": 0.7,
+   "ix_incc": 0.0,
+   "venc12": 12.8,
+   "inq1": 0,
+   "setor1": "Setor2",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 43.7
   },
   "FIGS11": {
    "tp": "FII",
@@ -2369,8 +2904,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
-   "vac": 7.5,
-   "inad": 2.1
+   "vac": 7.1,
+   "inad": 2.1,
+   "ix_igpm": 10.1,
+   "ix_ipca": 8.5,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 15.4,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "FIVN11": {
    "tp": "FII",
@@ -2388,7 +2933,11 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": 85.3,
-   "inad": 72.0
+   "inad": 72.0,
+   "ix_igpm": 100.0,
+   "inq1": 0,
+   "setor1": "SetorN",
+   "setor1p": 0
   },
   "VOTS11": {
    "tp": "FII",
@@ -2406,7 +2955,9 @@
    "mand": null,
    "adm": "BEM DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 10.1
   },
   "FYTO11": {
    "tp": "FII",
@@ -2424,7 +2975,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 93.7,
+   "emis1": 32.1
   },
   "HFOF11": {
    "tp": "FII",
@@ -2442,7 +2995,9 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 15.2
   },
   "BTHI11": {
    "tp": "FII",
@@ -2460,7 +3015,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 39.0,
+   "setor1": "Hoteleiro",
+   "setor1p": 96.1,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "CPTS11": {
    "tp": "FII",
@@ -2478,7 +3043,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 12.8
   },
   "RSPD11": {
    "tp": "FII",
@@ -2496,7 +3063,9 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 99.4
   },
   "BCIA11": {
    "tp": "FII",
@@ -2514,7 +3083,9 @@
    "mand": null,
    "adm": "BEM DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 5.7
   },
   "BRCO11": {
    "tp": "FII",
@@ -2531,8 +3102,18 @@
    "sub": "Logística",
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
-   "vac": 1.6,
-   "inad": 0.0
+   "vac": 0.9,
+   "inad": 0.0,
+   "ix_igpm": 0.6,
+   "ix_ipca": 99.4,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 4.7,
+   "inq1": 0.1,
+   "setor1": "Bens de Consumo",
+   "setor1p": 0.4,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "RBRP11": {
    "tp": "FII",
@@ -2550,7 +3131,17 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.3,
+   "ix_ipca": 71.2,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 2.4,
+   "inq1": 12.0,
+   "setor1": "Saúde",
+   "setor1p": 12.0,
+   "ativo1": 100.0,
+   "emis1": 44.5
   },
   "BCRI11": {
    "tp": "FII",
@@ -2568,7 +3159,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 6.8
   },
   "VVCR11": {
    "tp": "FII",
@@ -2586,7 +3179,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 30.8
   },
   "MCCI11": {
    "tp": "FII",
@@ -2604,7 +3199,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 89.8,
+   "emis1": 34.1
   },
   "GTWR11": {
    "tp": "FII",
@@ -2622,7 +3219,14 @@
    "mand": null,
    "adm": "BEM DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 97.4,
+   "venc12": 0.0,
+   "inq1": 33.3,
+   "setor1": "Bancário",
+   "setor1p": 100.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "VSHO11": {
    "tp": "FII",
@@ -2639,8 +3243,15 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "TIVIO CAPITAL DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS",
-   "vac": 10.6,
-   "inad": 10.6
+   "vac": 10.1,
+   "inad": 10.6,
+   "ix_ipca": 98.1,
+   "venc12": 0.0,
+   "inq1": 40.6,
+   "setor1": "Lojas",
+   "setor1p": 98.1,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "VILG11": {
    "tp": "FII",
@@ -2658,7 +3269,17 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 0.4,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 16.6,
+   "ix_ipca": 83.4,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 10.8,
+   "inq1": 93.5,
+   "setor1": "Transportes e Logística",
+   "setor1p": 140.4,
+   "ativo1": 100.0,
+   "emis1": 41.2
   },
   "KNIP11": {
    "tp": "FII",
@@ -2676,7 +3297,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 5.3
   },
   "TGAR11": {
    "tp": "FII",
@@ -2694,7 +3317,12 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "inq1": 0.0,
+   "setor1": "Judiciário",
+   "setor1p": 0.0,
+   "ativo1": 100.0,
+   "emis1": 38.5
   },
   "OUJP11": {
    "tp": "FII",
@@ -2712,7 +3340,9 @@
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 7.8
   },
   "XPLG11": {
    "tp": "FII",
@@ -2730,7 +3360,12 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": 18.3,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Energia",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 61.1
   },
   "GGRC11": {
    "tp": "FII",
@@ -2748,7 +3383,12 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Setor3",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 29.7
   },
   "DAMT11": {
    "tp": "FII",
@@ -2765,8 +3405,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 5.8,
-   "inad": 10.8
+   "vac": 10.8,
+   "inad": 10.8,
+   "ix_igpm": 62.8,
+   "ix_ipca": 3.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 11.4,
+   "inq1": 27.9,
+   "setor1": "Varejo",
+   "setor1p": 33.7,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "TEPP11": {
    "tp": "FII",
@@ -2783,8 +3433,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 12.8,
-   "inad": 0.5
+   "vac": 7.5,
+   "inad": 0.5,
+   "ix_igpm": 10.2,
+   "ix_ipca": 34.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 3.4,
+   "inq1": 8.7,
+   "setor1": "Comércio e Distribuição",
+   "setor1p": 21.8,
+   "ativo1": 100.0,
+   "emis1": 74.3
   },
   "HAAA11": {
    "tp": "FII",
@@ -2801,8 +3461,18 @@
    "sub": "Escritórios",
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
-   "vac": 17.4,
-   "inad": 0.0
+   "vac": 17.5,
+   "inad": 0.0,
+   "ix_igpm": 8.6,
+   "ix_ipca": 17.8,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 6.2,
+   "setor1": "Bens de Consumo",
+   "setor1p": 9.8,
+   "ativo1": 100.0,
+   "emis1": 91.3
   },
   "HLOG11": {
    "tp": "FII",
@@ -2820,7 +3490,17 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 87.2,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 45.6,
+   "inq1": 23.0,
+   "setor1": "Energia Fotovoltaica",
+   "setor1p": 23.0,
+   "ativo1": 100.0,
+   "emis1": 44.1
   },
   "RECR11": {
    "tp": "FII",
@@ -2838,7 +3518,12 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 100.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 5.5
   },
   "SNAG11": {
    "tp": "Agro",
@@ -2856,7 +3541,9 @@
    "mand": null,
    "adm": "SINGULARE CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 25.6
   },
   "RZAT11": {
    "tp": "FII",
@@ -2873,8 +3560,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 96.5,
-   "inad": 0.0
+   "vac": 90.6,
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 43.9,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 10.8,
+   "setor1": "Holdings Diversificadas",
+   "setor1p": 12.1,
+   "ativo1": 75.6,
+   "emis1": 75.6
   },
   "XPCI11": {
    "tp": "FII",
@@ -2892,7 +3589,9 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 99.5,
+   "emis1": 8.1
   },
   "XPIN11": {
    "tp": "FII",
@@ -2909,8 +3608,13 @@
    "sub": "Logística",
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
-   "vac": null,
-   "inad": null
+   "vac": 100.0,
+   "inad": 8.9,
+   "inq1": 0.1,
+   "setor1": "Logistico",
+   "setor1p": 0.1,
+   "ativo1": 100.0,
+   "emis1": 99.6
   },
   "WTSP11": {
    "tp": "FII",
@@ -2927,8 +3631,12 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "OURIBANK S.A. BANCO MULTIPLO",
-   "vac": 3.0,
-   "inad": 23.7
+   "vac": 0.0,
+   "inad": 0.1,
+   "venc12": 10.9,
+   "inq1": 26.9,
+   "setor1": "Moveleiro",
+   "setor1p": 26.9
   },
   "ALZR11": {
    "tp": "FII",
@@ -2946,7 +3654,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 52.6,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 5.1,
+   "setor1": "Comércio e Distribuição",
+   "setor1p": 15.2,
+   "ativo1": 82.3,
+   "emis1": 34.8
   },
   "XPML11": {
    "tp": "FII",
@@ -2963,8 +3681,15 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "XP INVESTIMENTOS CCTVM S.A.",
-   "vac": 91.8,
-   "inad": 0.0
+   "vac": 97.1,
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 45.5
   },
   "RBTS11": {
    "tp": "FII",
@@ -2982,7 +3707,9 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "RBRR11": {
    "tp": "FII",
@@ -3000,7 +3727,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 93.5,
+   "emis1": 55.4
   },
   "HGRU11": {
    "tp": "FII",
@@ -3017,8 +3746,18 @@
    "sub": "Outros",
    "mand": null,
    "adm": "GENIAL INVESTIMENTOS CORRETORA DE MOBILIARIOS S.A.",
-   "vac": 0.8,
-   "inad": 0.0
+   "vac": 0.0,
+   "inad": 0.0,
+   "ix_igpm": 0.3,
+   "ix_ipca": 84.1,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.2,
+   "inq1": 5.5,
+   "setor1": "Varejo",
+   "setor1p": 62.8,
+   "ativo1": 100.0,
+   "emis1": 31.3
   },
   "VGIR11": {
    "tp": "FII",
@@ -3036,7 +3775,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 44.5
   },
   "HUSI11": {
    "tp": "FII",
@@ -3054,7 +3795,9 @@
    "mand": null,
    "adm": "TRUSTEE DTVM LTDA. - EM LIQUIDAÇÃO EXTRAJUDICIAL",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "PATC11": {
    "tp": "FII",
@@ -3072,7 +3815,17 @@
    "mand": null,
    "adm": "MAF DTVM",
    "vac": 17.3,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 0,
+   "setor1": "Financeiro",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "KFOF11": {
    "tp": "FII",
@@ -3090,7 +3843,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 8.6
   },
   "KNHY11": {
    "tp": "FII",
@@ -3108,7 +3863,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 5.1
   },
   "RBRY11": {
    "tp": "FII",
@@ -3126,7 +3883,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 89.8,
+   "emis1": 50.4
   },
   "LASC11": {
    "tp": "FII",
@@ -3144,7 +3908,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 100.0,
-   "inad": 5.4
+   "inad": 5.4,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 0,
+   "setor1": "Alimentação",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 65.5
   },
   "FATN11": {
    "tp": "FII",
@@ -3161,8 +3935,16 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BR-CAPITAL DIST. DE TÍTULOS E VALORES MOBILIÁRIOS S/A",
-   "vac": 11.8,
-   "inad": 0.4
+   "vac": 96.7,
+   "inad": 0.0,
+   "ix_igpm": 25.9,
+   "ix_ipca": 51.5,
+   "venc12": 12.0,
+   "inq1": 3.3,
+   "setor1": "Serviços advocatícios",
+   "setor1p": 12.7,
+   "ativo1": 100.0,
+   "emis1": 55.9
   },
   "HABT11": {
    "tp": "FII",
@@ -3180,7 +3962,9 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 7.8
   },
   "LVBI11": {
    "tp": "FII",
@@ -3197,8 +3981,18 @@
    "sub": "Logística",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 3.9,
-   "inad": 0.0
+   "vac": 100.0,
+   "inad": 0.0,
+   "ix_igpm": 16.6,
+   "ix_ipca": 49.5,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 25.5,
+   "inq1": 9.5,
+   "setor1": "E-commerce",
+   "setor1p": 21.8,
+   "ativo1": 99.7,
+   "emis1": 47.0
   },
   "RBHG11": {
    "tp": "FII",
@@ -3216,7 +4010,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 99.8,
+   "emis1": 11.3
   },
   "VPPR11": {
    "tp": "FII",
@@ -3233,8 +4029,15 @@
    "sub": "Escritórios",
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
-   "vac": 43.9,
-   "inad": 0.0
+   "vac": 34.9,
+   "inad": 0.0,
+   "ix_ipca": 68.8,
+   "ix_incc": 31.2,
+   "inq1": 17.0,
+   "setor1": "Tecnologia",
+   "setor1p": 17.0,
+   "ativo1": 100.0,
+   "emis1": 61.5
   },
   "JPPA11": {
    "tp": "FII",
@@ -3252,7 +4055,9 @@
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 10.5
   },
   "VXXV11": {
    "tp": "FII",
@@ -3270,7 +4075,12 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 90.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Varejo",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 62.3
   },
   "XPSF11": {
    "tp": "FII",
@@ -3288,7 +4098,9 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 6.3
   },
   "HCST11": {
    "tp": "FII",
@@ -3306,7 +4118,12 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Setor2",
+   "setor1p": 0,
+   "ativo1": 98.0,
+   "emis1": 63.8
   },
   "RBIR11": {
    "tp": "FII",
@@ -3324,7 +4141,9 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "ERPA11": {
    "tp": "FII",
@@ -3342,7 +4161,12 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 100.0,
+   "setor1": "Financeiro",
+   "setor1p": 100.0,
+   "ativo1": 92.1,
+   "emis1": 100.0
   },
   "CRFF11": {
    "tp": "FII",
@@ -3360,7 +4184,9 @@
    "mand": null,
    "adm": "CAIXA ECÔNOMICA FEDERAL",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.0
   },
   "HOFC11": {
    "tp": "FII",
@@ -3377,8 +4203,18 @@
    "sub": "Escritórios",
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
-   "vac": 51.8,
-   "inad": 0.0
+   "vac": 29.0,
+   "inad": 0.0,
+   "ix_igpm": 0.6,
+   "ix_ipca": 57.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 16.9,
+   "inq1": 23.2,
+   "setor1": "Indústria",
+   "setor1p": 23.2,
+   "ativo1": 100.0,
+   "emis1": 62.4
   },
   "ARRI11": {
    "tp": "FII",
@@ -3396,7 +4232,9 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 11.8
   },
   "RECT11": {
    "tp": "FII",
@@ -3413,8 +4251,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
-   "vac": 8.7,
-   "inad": 0.0
+   "vac": 6.5,
+   "inad": 0.0,
+   "ix_igpm": 31.5,
+   "ix_ipca": 56.5,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 33.0,
+   "inq1": 12.5,
+   "setor1": "Serviços Financeiros",
+   "setor1p": 15.5,
+   "ativo1": 100.0,
+   "emis1": 73.0
   },
   "KEVE11": {
    "tp": "FII",
@@ -3432,7 +4280,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 33.2
   },
   "VCJR11": {
    "tp": "FII",
@@ -3450,7 +4300,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 8.5
   },
   "RBRI11": {
    "tp": "FII",
@@ -3468,7 +4320,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 98.1
   },
   "NEWL11": {
    "tp": "FII",
@@ -3486,7 +4345,17 @@
    "mand": null,
    "adm": "GENIAL INVESTIMENTOS CORRETORA DE VALORES MOBILIÁRIOS S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 45.6,
+   "ix_ipca": 30.9,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 24.8,
+   "setor1": "Higiene",
+   "setor1p": 24.8,
+   "ativo1": 68.2,
+   "emis1": 68.2
   },
   "PLAG11": {
    "tp": "FII",
@@ -3504,7 +4373,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 58.4,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 15.0,
+   "setor1": "Comércio e Distribuição",
+   "setor1p": 47.6,
+   "ativo1": 100.0,
+   "emis1": 65.2
   },
   "HSML11": {
    "tp": "FII",
@@ -3521,8 +4400,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "SANTANDER CACEIS BRASIL DTVM S.A.",
-   "vac": 95.1,
-   "inad": 2.7
+   "vac": 95.4,
+   "inad": 2.7,
+   "ix_igpm": 22.5,
+   "ix_ipca": 39.3,
+   "ix_inpc": 0.7,
+   "ix_incc": 0.0,
+   "venc12": 11.0,
+   "inq1": 10.2,
+   "setor1": "Diversos",
+   "setor1p": 36.5,
+   "ativo1": 92.6,
+   "emis1": 60.4
   },
   "HSLG11": {
    "tp": "FII",
@@ -3540,7 +4429,17 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 7.8,
+   "ix_ipca": 87.8,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 6.2,
+   "inq1": 22.9,
+   "setor1": "Varejo",
+   "setor1p": 72.8,
+   "ativo1": 83.2,
+   "emis1": 82.7
   },
   "BPML11": {
    "tp": "FII",
@@ -3557,8 +4456,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 6.7,
-   "inad": 1.7
+   "vac": 6.0,
+   "inad": 1.7,
+   "ix_igpm": 12.9,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 5.8,
+   "inq1": 10.5,
+   "setor1": "Varejo",
+   "setor1p": 28.2,
+   "ativo1": 100.0,
+   "emis1": 48.6
   },
   "FLCR11": {
    "tp": "FII",
@@ -3576,7 +4485,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.8
   },
   "HOSI11": {
    "tp": "FII",
@@ -3594,7 +4505,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 86.4
   },
   "BLMG11": {
    "tp": "FII",
@@ -3612,7 +4525,12 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "0",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 44.6
   },
   "MGHT11": {
    "tp": "FII",
@@ -3629,8 +4547,13 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": null,
-   "inad": null
+   "vac": 0.0,
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Hotel e Restaurante",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 86.4
   },
   "VGIP11": {
    "tp": "FII",
@@ -3648,7 +4571,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 58.2
   },
   "INLG11": {
    "tp": "FII",
@@ -3666,7 +4591,12 @@
    "mand": null,
    "adm": "INTER DTVM LTDA.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 100.0,
+   "venc12": 46.0,
+   "inq1": 19.4,
+   "setor1": "Farmacêutico e médico-hospitalar",
+   "setor1p": 40.0
   },
   "CPUR11": {
    "tp": "FII",
@@ -3683,8 +4613,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 0.4,
-   "inad": 0.0
+   "vac": 0.7,
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 56.1,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 3.3,
+   "inq1": 7.5,
+   "setor1": "Comércio",
+   "setor1p": 36.3,
+   "ativo1": 100.0,
+   "emis1": 98.2
   },
   "PEMA11": {
    "tp": "FII",
@@ -3702,7 +4642,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 27.8
   },
   "BRIP11": {
    "tp": "FII",
@@ -3720,7 +4662,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "BLMO11": {
    "tp": "FII",
@@ -3738,7 +4682,17 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 8.2,
+   "ix_ipca": 87.1,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 15.5,
+   "inq1": 44.5,
+   "setor1": "E-commerce",
+   "setor1p": 44.5,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "HREC11": {
    "tp": "FII",
@@ -3756,7 +4710,9 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.4
   },
   "HPDP11": {
    "tp": "FII",
@@ -3774,7 +4730,17 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 2.8,
-   "inad": 0.2
+   "inad": 0.2,
+   "ix_igpm": 0.0,
+   "ix_ipca": 40.8,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 17.5,
+   "inq1": 0,
+   "setor1": "Setor2",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 95.0
   },
   "PVBI11": {
    "tp": "FII",
@@ -3791,8 +4757,18 @@
    "sub": "Escritórios",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 31.9,
-   "inad": 0.0
+   "vac": 20.0,
+   "inad": 0.0,
+   "ix_igpm": 15.3,
+   "ix_ipca": 66.3,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 6.7,
+   "inq1": 5.4,
+   "setor1": "Instituição Financeira",
+   "setor1p": 19.8,
+   "ativo1": 100.0,
+   "emis1": 85.1
   },
   "RBLG11": {
    "tp": "FII",
@@ -3810,7 +4786,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": -103.6,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": -103.6,
+   "setor1": "Outros",
+   "setor1p": -103.6,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "VTOT11": {
    "tp": "FII",
@@ -3828,7 +4814,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 95.1,
+   "emis1": 10.7
   },
   "RZZR11": {
    "tp": "FII",
@@ -3845,8 +4833,18 @@
    "sub": "Logística",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 0.0,
-   "inad": 0.0
+   "vac": 4.9,
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 38.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 13.4,
+   "setor1": "Alimentos Processados",
+   "setor1p": 21.9,
+   "ativo1": 100.0,
+   "emis1": 92.0
   },
   "HDOF11": {
    "tp": "FII",
@@ -3864,7 +4862,9 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 47.6
   },
   "RCFF11": {
    "tp": "FII",
@@ -3882,7 +4882,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 67.7
   },
   "RBRL11": {
    "tp": "FII",
@@ -3900,7 +4902,12 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 16.2,
+   "setor1": "E-commerce",
+   "setor1p": 24.6,
+   "ativo1": 100.0,
+   "emis1": 99.3
   },
   "AIEC11": {
    "tp": "FII",
@@ -3918,7 +4925,17 @@
    "mand": null,
    "adm": "MAF DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 0,
+   "setor1": "Industrial (Quimica)",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 75.0
   },
   "ZIFI11": {
    "tp": "FII",
@@ -3936,7 +4953,9 @@
    "mand": null,
    "adm": "TRUSTEE DTVM LTDA. - EM LIQUIDAÇÃO EXTRAJUDICIAL",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 43.2
   },
   "KNSC11": {
    "tp": "FII",
@@ -3954,7 +4973,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.8
   },
   "ITIT11": {
    "tp": "FII",
@@ -3972,7 +4993,9 @@
    "mand": null,
    "adm": "INTER DTVM LTDA.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.3
   },
   "TRXB11": {
    "tp": "FII",
@@ -3990,7 +5013,12 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Alimentação",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 79.7
   },
   "VIUR11": {
    "tp": "FII",
@@ -4008,7 +5036,13 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 100.0,
+   "inq1": 100.0,
+   "setor1": "Educação",
+   "setor1p": 100.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "RZTR11": {
    "tp": "FII",
@@ -4026,7 +5060,12 @@
    "mand": null,
    "adm": "BANCO GENIAL S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0.2,
+   "setor1": "Agronegócio",
+   "setor1p": 1.0,
+   "ativo1": 100.0,
+   "emis1": 51.0
   },
   "HBCR11": {
    "tp": "FII",
@@ -4044,7 +5083,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 11.6,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 4.8,
+   "setor1": "Comércio",
+   "setor1p": 6.8,
+   "ativo1": 100.0,
+   "emis1": 83.2
   },
   "JFLL11": {
    "tp": "FII",
@@ -4062,7 +5111,14 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": 37.4,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 100.0,
+   "venc12": 96.3,
+   "inq1": 57.3,
+   "setor1": "Pessoas FísicasEmpregados de empresas de diversos setores",
+   "setor1p": 57.3,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "CYCR11": {
    "tp": "FII",
@@ -4080,7 +5136,9 @@
    "mand": null,
    "adm": "BANCO GENIAL S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 12.5,
+   "emis1": 23.2
   },
   "RBRS11": {
    "tp": "FII",
@@ -4097,8 +5155,14 @@
    "sub": "Residencial",
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
-   "vac": 27.7,
-   "inad": 0.0
+   "vac": 28.0,
+   "inad": 0.0,
+   "venc12": 85.2,
+   "inq1": 58.3,
+   "setor1": "Serviços",
+   "setor1p": 85.2,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "RZAK11": {
    "tp": "FII",
@@ -4116,7 +5180,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 96.6,
+   "emis1": 37.0
   },
   "BTAL11": {
    "tp": "Agro",
@@ -4134,7 +5200,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 70.1,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 17.6,
+   "setor1": "Outros",
+   "setor1p": 26.5,
+   "ativo1": 100.0,
+   "emis1": 53.7
   },
   "AFHI11": {
    "tp": "FII",
@@ -4152,7 +5228,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 45.6
   },
   "MCRE11": {
    "tp": "FII",
@@ -4170,7 +5248,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 11.6,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 2.4,
+   "ix_ipca": 1.4,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 1.4,
+   "inq1": 3.8,
+   "setor1": "Transporte",
+   "setor1p": 3.8,
+   "ativo1": 100.0,
+   "emis1": 51.1
   },
   "KISU11": {
    "tp": "FII",
@@ -4188,7 +5276,12 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "VGHF11": {
    "tp": "FII",
@@ -4206,7 +5299,9 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 94.6,
+   "emis1": 7.1
   },
   "BTSI11": {
    "tp": "FII",
@@ -4224,7 +5319,13 @@
    "mand": null,
    "adm": "INTER DTVM LTDA.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 100.0,
+   "inq1": 29.0,
+   "setor1": "E-Commerce",
+   "setor1p": 78.9,
+   "ativo1": 100.0,
+   "emis1": 89.5
   },
   "GCRA11": {
    "tp": "Agro",
@@ -4242,7 +5343,9 @@
    "mand": null,
    "adm": "SINGULARE CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 88.8,
+   "emis1": 11.2
   },
   "BBFO11": {
    "tp": "FII",
@@ -4260,7 +5363,9 @@
    "mand": null,
    "adm": "BB GESTAO DE RECURSOS DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 10.2
   },
   "LPLP11": {
    "tp": "FII",
@@ -4278,7 +5383,9 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "GARE11": {
    "tp": "FII",
@@ -4296,7 +5403,13 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 100.0,
+   "inq1": 0.2,
+   "setor1": "Logístico",
+   "setor1p": 0.3,
+   "ativo1": 100.0,
+   "emis1": 23.9
   },
   "PNDL11": {
    "tp": "FII",
@@ -4314,7 +5427,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "RBHY11": {
    "tp": "FII",
@@ -4332,7 +5447,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.7
   },
   "GCRI11": {
    "tp": "FII",
@@ -4350,7 +5467,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 40.9
   },
   "HGIC11": {
    "tp": "FII",
@@ -4368,7 +5492,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 48.6
   },
   "CXCO11": {
    "tp": "FII",
@@ -4386,7 +5512,12 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 38.9,
+   "setor1": "Escritórios corporativos",
+   "setor1p": 100.0,
+   "ativo1": 100.0,
+   "emis1": 48.2
   },
   "BICE11": {
    "tp": "FII",
@@ -4404,7 +5535,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 77.8
   },
   "HUCG11": {
    "tp": "FII",
@@ -4422,7 +5555,13 @@
    "mand": null,
    "adm": "COINVALORES CCVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 97.6,
+   "inq1": 97.6,
+   "setor1": "Hospital",
+   "setor1p": 97.6,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "TJKB11": {
    "tp": "FII",
@@ -4440,7 +5579,14 @@
    "mand": null,
    "adm": "BR-CAPITAL DIST. DE TÍTULOS E VALORES MOBILIÁRIOS S/A",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 3.0,
+   "ix_ipca": 71.9,
+   "inq1": 15.8,
+   "setor1": "Pesquisa",
+   "setor1p": 34.1,
+   "ativo1": 100.0,
+   "emis1": 88.5
   },
   "LIFE11": {
    "tp": "FII",
@@ -4458,7 +5604,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 20.1
   },
   "DVFF11": {
    "tp": "FII",
@@ -4476,7 +5624,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 8.7
   },
   "SNFF11": {
    "tp": "FII",
@@ -4494,7 +5644,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 91.0,
+   "emis1": 18.2
   },
   "IBCR11": {
    "tp": "FII",
@@ -4512,7 +5664,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 99.3,
+   "emis1": 77.4
   },
   "ALZC11": {
    "tp": "FII",
@@ -4530,7 +5684,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 27.4
   },
   "NCRI11": {
    "tp": "FII",
@@ -4548,7 +5709,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 10.1
   },
   "VCRR11": {
    "tp": "FII",
@@ -4565,8 +5728,13 @@
    "sub": "Logística",
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
-   "vac": 12.5,
-   "inad": 0.0
+   "vac": 16.5,
+   "inad": 0.0,
+   "inq1": 35.4,
+   "setor1": "Locação de curta estadia",
+   "setor1p": 79.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "CXAG11": {
    "tp": "FII",
@@ -4584,7 +5752,17 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 0.1,
+   "setor1": "Agência Bancária",
+   "setor1p": 1.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "SPMO11": {
    "tp": "FII",
@@ -4602,7 +5780,9 @@
    "mand": null,
    "adm": "BR-CAPITAL DIST. DE TÍTULOS E VALORES MOBILIÁRIOS S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "HGAG11": {
    "tp": "Agro",
@@ -4620,7 +5800,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 98.5
   },
   "RZAG11": {
    "tp": "Agro",
@@ -4638,7 +5820,9 @@
    "mand": "Híbrido",
    "adm": "BANCO GENIAL S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 7.5
   },
   "ZAVI11": {
    "tp": "FII",
@@ -4655,8 +5839,16 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
-   "vac": 0.4,
-   "inad": 0.0
+   "vac": 0.2,
+   "inad": 0.0,
+   "ix_igpm": 4.5,
+   "ix_ipca": 95.5,
+   "venc12": 0.0,
+   "inq1": 25.4,
+   "setor1": "Alimentício",
+   "setor1p": 25.4,
+   "ativo1": 100.0,
+   "emis1": 68.1
   },
   "JASC11": {
    "tp": "FII",
@@ -4673,8 +5865,18 @@
    "sub": "Varejo",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 99.4,
-   "inad": 0.0
+   "vac": 99.3,
+   "inad": 0.0,
+   "ix_igpm": 57.8,
+   "ix_ipca": 42.2,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 6.5,
+   "inq1": 12.3,
+   "setor1": "Varejo",
+   "setor1p": 98.4,
+   "ativo1": 100.0,
+   "emis1": 77.2
   },
   "EQIR11": {
    "tp": "FII",
@@ -4692,7 +5894,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 92.8,
+   "emis1": 34.1
   },
   "IRIM11": {
    "tp": "FII",
@@ -4710,7 +5914,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 37.3
   },
   "BTRA11": {
    "tp": "Agro",
@@ -4727,8 +5933,18 @@
    "sub": "Outros",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 5.8,
-   "inad": 0.0
+   "vac": 11.3,
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 4.3,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 3.9,
+   "setor1": "Agropecuária",
+   "setor1p": 4.3,
+   "ativo1": 98.7,
+   "emis1": 98.7
   },
   "SNCI11": {
    "tp": "FII",
@@ -4746,7 +5962,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 27.3
   },
   "BLCA11": {
    "tp": "FII",
@@ -4764,7 +5982,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 21.2,
+   "ix_ipca": 75.8,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 75.8,
+   "setor1": "Tecnologia",
+   "setor1p": 75.8,
+   "ativo1": 100.0,
+   "emis1": 81.9
   },
   "AURB11": {
    "tp": "FII",
@@ -4781,8 +6009,18 @@
    "sub": "Logística",
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
-   "vac": 5.8,
-   "inad": 0.0
+   "vac": 3.8,
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 48.6,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 24.8,
+   "inq1": 27.1,
+   "setor1": "Comércio e Distribuição",
+   "setor1p": 36.6,
+   "ativo1": 100.0,
+   "emis1": 55.1
   },
   "EXES11": {
    "tp": "FII",
@@ -4800,7 +6038,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 38.9
   },
   "VGIA11": {
    "tp": "Agro",
@@ -4818,7 +6058,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 96.2,
+   "emis1": 34.9
   },
   "APTO11": {
    "tp": "FII",
@@ -4836,7 +6083,12 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "SetorN",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 12.1
   },
   "VCRI11": {
    "tp": "FII",
@@ -4854,7 +6106,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 4.9
   },
   "RBRX11": {
    "tp": "FII",
@@ -4872,7 +6126,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 95.6,
+   "emis1": 27.6
   },
   "LRDI11": {
    "tp": "FII",
@@ -4890,7 +6151,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 87.1
   },
   "OIAG11": {
    "tp": "Agro",
@@ -4908,7 +6171,9 @@
    "mand": null,
    "adm": "SINGULARE CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 82.1,
+   "emis1": 17.9
   },
   "EGAF11": {
    "tp": "Agro",
@@ -4926,7 +6191,9 @@
    "mand": "Títulos e Valores Mobiliários",
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 85.7
   },
   "MMVE11": {
    "tp": "FII",
@@ -4962,7 +6229,9 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 93.8,
+   "emis1": 7.8
   },
   "GAME11": {
    "tp": "FII",
@@ -4980,7 +6249,9 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 35.0
   },
   "XPCA11": {
    "tp": "Agro",
@@ -4998,7 +6269,9 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 27.9
   },
   "PLCA11": {
    "tp": "Agro",
@@ -5016,7 +6289,9 @@
    "mand": "Títulos e Valores Mobiliários",
    "adm": "BANCO GENIAL S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 76.1,
+   "emis1": 23.9
   },
   "CFII11": {
    "tp": "FII",
@@ -5034,7 +6309,12 @@
    "mand": null,
    "adm": "QI CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 93.4
   },
   "KNCA11": {
    "tp": "Agro",
@@ -5052,7 +6332,9 @@
    "mand": "Títulos e Valores Mobiliários",
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 27.4
   },
   "CXCI11": {
    "tp": "FII",
@@ -5070,7 +6352,9 @@
    "mand": null,
    "adm": "CAIXA ECONÔMICA FEDERAL",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.0
   },
   "JSAF11": {
    "tp": "FII",
@@ -5088,7 +6372,9 @@
    "mand": null,
    "adm": "BANCO J SAFRA S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 78.1,
+   "emis1": 21.5
   },
   "KIVO11": {
    "tp": "FII",
@@ -5106,7 +6392,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 20.1
   },
   "FGAA11": {
    "tp": "Agro",
@@ -5124,7 +6412,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.3
   },
   "KCRE11": {
    "tp": "FII",
@@ -5142,7 +6432,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 6.5
   },
   "VCRA11": {
    "tp": "Agro",
@@ -5160,7 +6452,9 @@
    "mand": "Títulos e Valores Mobiliários",
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 24.2
   },
   "RPRI11": {
    "tp": "FII",
@@ -5178,7 +6472,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.8
   },
   "CPTR11": {
    "tp": "Agro",
@@ -5196,7 +6492,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 98.7,
+   "emis1": 22.6
   },
   "BBGO11": {
    "tp": "Agro",
@@ -5214,7 +6517,9 @@
    "mand": null,
    "adm": "BB GESTAO DE RECURSOS DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 48.0
   },
   "LSAG11": {
    "tp": "Agro",
@@ -5232,7 +6537,9 @@
    "mand": "Títulos e Valores Mobiliários",
    "adm": "BANCO GENIAL S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 15.3
   },
   "IAAG11": {
    "tp": "Agro",
@@ -5250,7 +6557,9 @@
    "mand": null,
    "adm": "INTER DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 46.4
   },
   "KNPR11": {
    "tp": "FII",
@@ -5268,7 +6577,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "TMPS11": {
    "tp": "FII",
@@ -5286,7 +6597,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 8.4
   },
   "KNHF11": {
    "tp": "FII",
@@ -5303,8 +6616,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
-   "vac": 0.8,
-   "inad": 0.2
+   "vac": 0.4,
+   "inad": 0.2,
+   "ix_igpm": 6.3,
+   "ix_ipca": 8.5,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 2.9,
+   "inq1": 7.4,
+   "setor1": "Serviços",
+   "setor1p": 12.1,
+   "ativo1": 98.4,
+   "emis1": 5.7
   },
   "KNUQ11": {
    "tp": "FII",
@@ -5322,7 +6645,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.1
   },
   "JGPX11": {
    "tp": "Agro",
@@ -5340,7 +6665,9 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 99.7,
+   "emis1": 16.0
   },
   "DCRA11": {
    "tp": "Agro",
@@ -5358,7 +6685,9 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 69.8,
+   "emis1": 37.2
   },
   "MANA11": {
    "tp": "FII",
@@ -5376,7 +6705,9 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 10.6
   },
   "DPRO11": {
    "tp": "FII",
@@ -5394,7 +6725,12 @@
    "mand": null,
    "adm": "QORE DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "SetorN",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "VIML11": {
    "tp": "FII",
@@ -5412,7 +6748,12 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 100.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 84.2,
+   "setor1": "LOJAS DE DEPARTAMENTOS",
+   "setor1p": 84.2,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "SPXS11": {
    "tp": "FII",
@@ -5430,7 +6771,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 98.4,
+   "emis1": 43.8
   },
   "CYLD11": {
    "tp": "FII",
@@ -5448,7 +6796,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 84.9,
+   "emis1": 84.9
   },
   "CCME11": {
    "tp": "FII",
@@ -5466,7 +6816,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 21.8,
-   "inad": 0.4
+   "inad": 0.4,
+   "ix_igpm": 4.4,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 2.5,
+   "inq1": 8.3,
+   "setor1": "Telecomunicações",
+   "setor1p": 8.3,
+   "ativo1": 98.5,
+   "emis1": 60.5
   },
   "SNEL11": {
    "tp": "FII",
@@ -5484,7 +6844,9 @@
    "mand": null,
    "adm": "QI CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 21.0
   },
   "AGRX11": {
    "tp": "Agro",
@@ -5502,7 +6864,9 @@
    "mand": null,
    "adm": "BANCO GENIAL S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 10.4
   },
   "TRXY11": {
    "tp": "FII",
@@ -5520,7 +6884,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 98.3,
+   "emis1": 11.4
   },
   "HDEL11": {
    "tp": "FII",
@@ -5538,7 +6904,12 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 26.8,
+   "setor1": "Farmacêutico",
+   "setor1p": 26.8,
+   "ativo1": 100.0,
+   "emis1": 42.7
   },
   "RINV11": {
    "tp": "FII",
@@ -5556,7 +6927,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 89.5,
+   "emis1": 6.4
   },
   "FZDA11": {
    "tp": "Agro",
@@ -5574,7 +6947,13 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 100.0,
+   "inq1": 100.0,
+   "setor1": "Agronegócio",
+   "setor1p": 4500.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "AAZQ11": {
    "tp": "Agro",
@@ -5592,7 +6971,9 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 25.3
   },
   "AROA11": {
    "tp": "FII",
@@ -5610,7 +6991,12 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "0",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "OCRE11": {
    "tp": "FII",
@@ -5628,7 +7014,9 @@
    "mand": null,
    "adm": "ID CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 82.3,
+   "emis1": 58.1
   },
   "ASRF11": {
    "tp": "FII",
@@ -5646,7 +7034,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "TELM11": {
    "tp": "FII",
@@ -5663,8 +7058,18 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 41.4,
-   "inad": 0.0
+   "vac": 100.0,
+   "inad": 0.0,
+   "ix_igpm": -168.6,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": -168.6,
+   "setor1": "Serviços Financeiros Diversos",
+   "setor1p": -168.6,
+   "ativo1": 100.0,
+   "emis1": 42.9
   },
   "BTHF11": {
    "tp": "FII",
@@ -5682,7 +7087,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 12.2
   },
   "MCEM11": {
    "tp": "FII",
@@ -5700,7 +7107,9 @@
    "mand": null,
    "adm": "MÉRITO DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 97.4
   },
   "GRWA11": {
    "tp": "Agro",
@@ -5718,7 +7127,9 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 99.2,
+   "emis1": 43.8
   },
   "CPSH11": {
    "tp": "FII",
@@ -5735,8 +7146,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 1.6,
-   "inad": 2.5
+   "vac": 0.0,
+   "inad": 0.0,
+   "ix_igpm": 17.4,
+   "ix_ipca": 0.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 3.7,
+   "inq1": 4.8,
+   "setor1": "Varejo",
+   "setor1p": 14.0,
+   "ativo1": 100.0,
+   "emis1": 16.9
   },
   "CRAA11": {
    "tp": "Agro",
@@ -5754,7 +7175,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 99.4,
+   "emis1": 35.6
   },
   "CPOF11": {
    "tp": "FII",
@@ -5771,8 +7199,18 @@
    "sub": "Outros",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 4.0,
-   "inad": 3.4
+   "vac": 0.0,
+   "inad": 0.0,
+   "ix_igpm": 1.0,
+   "ix_ipca": 0.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 10.4,
+   "setor1": "Outros",
+   "setor1p": 10.4,
+   "ativo1": 100.0,
+   "emis1": 67.9
   },
   "BROF11": {
    "tp": "FII",
@@ -5790,7 +7228,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 69.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 51.5,
+   "ix_ipca": 28.6,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 2.9,
+   "inq1": 56.6,
+   "setor1": "Serviços Financeiros Diversos",
+   "setor1p": 56.6,
+   "ativo1": 95.4,
+   "emis1": 93.9
   },
   "CLIN11": {
    "tp": "FII",
@@ -5808,7 +7256,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 64.2
   },
   "VVRI11": {
    "tp": "FII",
@@ -5826,7 +7276,12 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 100.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 4.9,
+   "setor1": "Comércio",
+   "setor1p": 4.9,
+   "ativo1": 100.0,
+   "emis1": 29.3
   },
   "FZDB11": {
    "tp": "Agro",
@@ -5844,7 +7299,9 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "BLOG11": {
    "tp": "FII",
@@ -5861,8 +7318,15 @@
    "sub": "Multicategoria",
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
-   "vac": 12.8,
-   "inad": 0.0
+   "vac": 100.0,
+   "inad": 0.0,
+   "ix_igpm": 47.8,
+   "ix_ipca": 52.2,
+   "inq1": 15.8,
+   "setor1": "Varejista",
+   "setor1p": 52.7,
+   "ativo1": 100.0,
+   "emis1": 62.5
   },
   "PMFO11": {
    "tp": "FII",
@@ -5880,7 +7344,9 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 5.1
   },
   "JCCJ11": {
    "tp": "FII",
@@ -5898,7 +7364,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 100.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 46.6
   },
   "ICRI11": {
    "tp": "FII",
@@ -5916,7 +7389,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 7.4
   },
   "AJFI11": {
    "tp": "FII",
@@ -5933,8 +7408,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
-   "vac": 6.6,
-   "inad": 2.9
+   "vac": 7.5,
+   "inad": 2.9,
+   "ix_igpm": 47.2,
+   "ix_ipca": 7.9,
+   "ix_inpc": 4.7,
+   "ix_incc": 40.2,
+   "venc12": 26.7,
+   "inq1": 8.0,
+   "setor1": "Serv e Conveniência",
+   "setor1p": 17.0,
+   "ativo1": 100.0,
+   "emis1": 55.6
   },
   "KOPA11": {
    "tp": "Agro",
@@ -5952,7 +7437,9 @@
    "mand": "Renda",
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 26.8
   },
   "KDOL11": {
    "tp": "Agro",
@@ -5970,7 +7457,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "SAPI11": {
    "tp": "FII",
@@ -5988,7 +7477,9 @@
    "mand": null,
    "adm": "SANTANDER CACEIS BRASIL DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 78.2,
+   "emis1": 21.8
   },
   "PMIS11": {
    "tp": "FII",
@@ -6006,7 +7497,9 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 95.1,
+   "emis1": 10.6
   },
   "VRTM11": {
    "tp": "FII",
@@ -6024,7 +7517,13 @@
    "mand": null,
    "adm": "BANCO FATOR S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 100.0,
+   "inq1": 0,
+   "setor1": "SetorN",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 11.9
   },
   "AZPL11": {
    "tp": "FII",
@@ -6042,7 +7541,13 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 100.0,
+   "inq1": 0,
+   "setor1": "SetorN",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 45.2
   },
   "NEXG11": {
    "tp": "Agro",
@@ -6060,7 +7565,9 @@
    "mand": "Títulos e Valores Mobiliários",
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 37.8
   },
   "ZAVC11": {
    "tp": "FII",
@@ -6078,7 +7585,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 18.2
   },
   "KORE11": {
    "tp": "FII",
@@ -6095,8 +7604,18 @@
    "sub": "Outros",
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
-   "vac": 1.2,
-   "inad": 1.8
+   "vac": 1.3,
+   "inad": 1.8,
+   "ix_igpm": 30.1,
+   "ix_ipca": 51.9,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 6.8,
+   "inq1": 18.0,
+   "setor1": "Serviços",
+   "setor1p": 28.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "SNME11": {
    "tp": "FII",
@@ -6114,7 +7633,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 88.2,
+   "emis1": 11.0
   },
   "ITRI11": {
    "tp": "FII",
@@ -6132,7 +7653,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 94.9,
+   "emis1": 8.0
   },
   "CPLG11": {
    "tp": "FII",
@@ -6150,7 +7673,12 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 33.4
   },
   "APXR11": {
    "tp": "FII",
@@ -6168,7 +7696,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "APXU11": {
    "tp": "FII",
@@ -6186,7 +7721,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 91.9
   },
   "IBBP11": {
    "tp": "FII",
@@ -6203,8 +7745,13 @@
    "sub": "Logística",
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
-   "vac": 2.1,
-   "inad": 0.0
+   "vac": 0.1,
+   "inad": 0.0,
+   "inq1": 0.0,
+   "setor1": "Saúde",
+   "setor1p": 0.1,
+   "ativo1": 100.0,
+   "emis1": 71.9
   },
   "INDE11": {
    "tp": "FII",
@@ -6240,7 +7787,9 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 26.8
   },
   "VCTH11": {
    "tp": "FII",
@@ -6258,7 +7807,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 40.6
   },
   "JPRD11": {
    "tp": "FII",
@@ -6276,7 +7832,9 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "LSOI11": {
    "tp": "FII",
@@ -6294,7 +7852,9 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 98.9
   },
   "ICNE11": {
    "tp": "FII",
@@ -6312,7 +7872,9 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "ARTE11": {
    "tp": "FII",
@@ -6330,7 +7892,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 94.0
   },
   "SNFZ11": {
    "tp": "Agro",
@@ -6348,7 +7912,9 @@
    "mand": null,
    "adm": "SINGULARE CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 79.3
   },
   "HGBL11": {
    "tp": "FII",
@@ -6366,7 +7932,12 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 8.7,
+   "setor1": "Operador Logístico",
+   "setor1p": 8.7,
+   "ativo1": 100.0,
+   "emis1": 88.8
   },
   "VGRI11": {
    "tp": "FII",
@@ -6384,7 +7955,12 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": 31.8,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Automobilistico",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 65.9
   },
   "SMRE11": {
    "tp": "FII",
@@ -6402,7 +7978,9 @@
    "mand": null,
    "adm": "PLANNER CORRETORA DE VALORES S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 99.7,
+   "emis1": 53.7
   },
   "PATA11": {
    "tp": "FII",
@@ -6420,7 +7998,9 @@
    "mand": null,
    "adm": "GENIAL INVESTIMENTOS CORRETORA DE VALORES MOBILIÁRIOS S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 94.1,
+   "emis1": 20.6
   },
   "EGDB11": {
    "tp": "FII",
@@ -6438,7 +8018,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 54.4
   },
   "DAMA11": {
    "tp": "FII",
@@ -6456,7 +8038,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 22.0
   },
   "RENV11": {
    "tp": "FII",
@@ -6474,7 +8058,12 @@
    "mand": null,
    "adm": "ID CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Setor2",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 56.7
   },
   "EDGE11": {
    "tp": "FII",
@@ -6492,7 +8081,9 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 38.8
   },
   "BBIG11": {
    "tp": "FII",
@@ -6509,8 +8100,18 @@
    "sub": "Shoppings",
    "mand": null,
    "adm": "BB GESTAO DE RECURSOS DTVM S.A.",
-   "vac": 1.4,
-   "inad": 0.7
+   "vac": 1.3,
+   "inad": 0.7,
+   "ix_igpm": 19.7,
+   "ix_ipca": 0.6,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 11.7,
+   "inq1": 6.1,
+   "setor1": "Moda",
+   "setor1p": 8.4,
+   "ativo1": 100.0,
+   "emis1": 78.3
   },
   "GRUL11": {
    "tp": "FII",
@@ -6528,7 +8129,13 @@
    "mand": null,
    "adm": ".BANCO DAYCOVAL S/A",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_ipca": 100.0,
+   "inq1": 0,
+   "setor1": "SetorN",
+   "setor1p": 0,
+   "ativo1": 95.4,
+   "emis1": 25.3
   },
   "BTYU11": {
    "tp": "FII",
@@ -6546,7 +8153,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 93.3
   },
   "JSCR11": {
    "tp": "FII",
@@ -6564,7 +8173,9 @@
    "mand": null,
    "adm": "BANCO J SAFRA S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 98.6,
+   "emis1": 88.9
   },
   "HOMS11": {
    "tp": "FII",
@@ -6582,7 +8193,10 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0,
+   "setor1": "Setor1",
+   "setor1p": 0
   },
   "GCDL11": {
    "tp": "FII",
@@ -6600,7 +8214,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 57.2
   },
   "RZLC11": {
    "tp": "FII",
@@ -6618,7 +8234,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 98.0,
+   "emis1": 60.4
   },
   "RECM11": {
    "tp": "FII",
@@ -6636,7 +8254,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 13.0
   },
   "TOPP11": {
    "tp": "FII",
@@ -6653,8 +8273,18 @@
    "sub": "Outros",
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
-   "vac": 12.8,
-   "inad": 1.6
+   "vac": 12.9,
+   "inad": 1.6,
+   "ix_igpm": 41.7,
+   "ix_ipca": 30.7,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 11.6,
+   "inq1": 35.7,
+   "setor1": "Outros",
+   "setor1p": 38.1,
+   "ativo1": 91.9,
+   "emis1": 91.9
   },
   "PDBM11": {
    "tp": "FII",
@@ -6672,7 +8302,17 @@
    "mand": null,
    "adm": "GENIAL INVESTIMENTOS CORRETORA DE MOBILIARIOS S.A.",
    "vac": 0.0,
-   "inad": 0.4
+   "inad": 0.4,
+   "ix_igpm": 99.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "inq1": 0,
+   "setor1": "SetorN",
+   "setor1p": 0,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "SPG211": {
    "tp": "FII",
@@ -6690,7 +8330,10 @@
    "mand": null,
    "adm": "OSLO CAPITAL DTVM",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0.7,
+   "setor1": "Logístico",
+   "setor1p": 1.0
   },
   "MCLO11": {
    "tp": "FII",
@@ -6708,7 +8351,16 @@
    "mand": null,
    "adm": "XP INVESTIMENTOS CORRETORA DE CÂMBIO, TÍTULOS E VAL MOB S/A",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 0.0,
+   "ix_ipca": 100.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "inq1": 0.4,
+   "setor1": "Eletronico, Móveis e Eletrodomesticos",
+   "setor1p": 0.8,
+   "ativo1": 100.0,
+   "emis1": 90.0
   },
   "SOFF11": {
    "tp": "FII",
@@ -6726,7 +8378,9 @@
    "mand": null,
    "adm": "SEFER INVESTIMENTOS DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 98.0,
+   "emis1": 42.7
   },
   "RMBS11": {
    "tp": "FII",
@@ -6744,7 +8398,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 11.8
   },
   "GLPF11": {
    "tp": "FII",
@@ -6762,7 +8418,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 99.2
   },
   "GFDL11": {
    "tp": "FII",
@@ -6780,7 +8438,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "SHPP11": {
    "tp": "FII",
@@ -6798,7 +8458,17 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": 1.8,
-   "inad": 4.7
+   "inad": 4.7,
+   "ix_igpm": 61.6,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 12.3,
+   "inq1": 28.5,
+   "setor1": "Varejo",
+   "setor1p": 28.5,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "EIRA11": {
    "tp": "FII",
@@ -6816,7 +8486,9 @@
    "mand": null,
    "adm": "QI CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 28.1
   },
   "GLCR11": {
    "tp": "FII",
@@ -6834,7 +8506,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.8
   },
   "STYI11": {
    "tp": "FII",
@@ -6852,7 +8526,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "RCRI11": {
    "tp": "FII",
@@ -6870,7 +8546,9 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.4
   },
   "HJCT11": {
    "tp": "FII",
@@ -6888,7 +8566,15 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "ix_igpm": 57.7,
+   "ix_ipca": 31.2,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 22.2,
+   "inq1": 88.9,
+   "setor1": "Farmacêutico",
+   "setor1p": 88.9
   },
   "RBFY11": {
    "tp": "FII",
@@ -6906,7 +8592,13 @@
    "mand": null,
    "adm": "RIO BRAVO INVESTIMENTOS DTVM LTDA",
    "vac": 16.7,
-   "inad": 0.0
+   "inad": 0.0,
+   "venc12": 26.4,
+   "inq1": 26.4,
+   "setor1": "Serviços",
+   "setor1p": 26.4,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "GSRF11": {
    "tp": "FII",
@@ -6924,7 +8616,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "TRPL11": {
    "tp": "FII",
@@ -6942,7 +8636,9 @@
    "mand": null,
    "adm": "ID CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 46.0
   },
   "ADSH11": {
    "tp": "FII",
@@ -6960,7 +8656,12 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": 5.7,
-   "inad": 14.2
+   "inad": 14.2,
+   "inq1": 0.7,
+   "setor1": "Shopping Center",
+   "setor1p": 1.0,
+   "ativo1": 100.0,
+   "emis1": 75.5
   },
   "LSOP11": {
    "tp": "FII",
@@ -6978,7 +8679,9 @@
    "mand": null,
    "adm": "VÓRTX DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "MIDW11": {
    "tp": "FII",
@@ -6996,7 +8699,12 @@
    "mand": null,
    "adm": "OLIVEIRA TRUST DTVM S.A.",
    "vac": 0.0,
-   "inad": 0.0
+   "inad": 0.0,
+   "inq1": 0.9,
+   "setor1": "Shopping Center",
+   "setor1p": 0.9,
+   "ativo1": 100.0,
+   "emis1": 60.7
   },
   "MXRF11": {
    "tp": "FII",
@@ -7014,7 +8722,14 @@
    "mand": null,
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ix_igpm": 0.0,
+   "ix_ipca": 0.0,
+   "ix_inpc": 0.0,
+   "ix_incc": 0.0,
+   "venc12": 0.0,
+   "ativo1": 100.0,
+   "emis1": 26.7
   },
   "REME11": {
    "tp": "FII",
@@ -7032,7 +8747,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 23.6
   },
   "ICDI11": {
    "tp": "FII",
@@ -7050,7 +8767,9 @@
    "mand": null,
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 9.9
   },
   "AUMT11": {
    "tp": "FII",
@@ -7068,7 +8787,9 @@
    "mand": null,
    "adm": "MÉRITO DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 100.0
   },
   "VVDI11": {
    "tp": "FII",
@@ -7086,7 +8807,9 @@
    "mand": null,
    "adm": "BRL TRUST DTVM S.A.",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 19.8
   },
   "VGRH11": {
    "tp": "FII",
@@ -7104,7 +8827,9 @@
    "mand": null,
    "adm": "HEDGE INVESTMENTS DTVM LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 17.8
   },
   "BTAG11": {
    "tp": "Agro",
@@ -7140,7 +8865,9 @@
    "mand": "Títulos e Valores Mobiliários",
    "adm": "INTRAG DISTRIBUIDORA DE TÍTULOS E VALORES MOBILIÁRIOS LTDA",
    "vac": null,
-   "inad": null
+   "inad": null,
+   "ativo1": 100.0,
+   "emis1": 28.8
   },
   "ROCA11": {
    "tp": "Agro",
