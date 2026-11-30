@@ -210,9 +210,14 @@ def seg_row(r):
     return sg, round(pi, 1), round(pr, 1), round(pf, 1)
 
 def trimestral():
-    """Informe trimestral de FII (CVM): vacancia e inadimplencia por imovel. As colunas sao achadas pelo nome
-    (vacancia, inadimpl, area, receita). Devolve {cnpj_digitos: (vacancia %, inadimplencia %, data, n_imoveis)}."""
-    linhas = {}
+    """Informe trimestral de FII (CVM). Le os arquivos por nome:
+    imovel (vacancia e inadimplencia, ponderadas pelo valor investido), complemento (indexadores da receita e
+    vencimento dos contratos), renda_acabado_inquilino (concentracao de inquilinos e de setores) e ativo
+    (concentracao dos ativos de fundos de papel). Devolve {cnpj_digitos: {campo: valor}}."""
+    dados = {"imovel": {}, "compl": {}, "inq": {}, "ativo": {}}
+    def guarda(tipo, cn, rf, vr, linha):
+        d = dados[tipo].setdefault(cn, {})
+        d.setdefault((rf, vr), []).append(linha)
     for ano in (HOJE.year - 1, HOJE.year):
         try:
             z = zipfile.ZipFile(io.BytesIO(baixar(
@@ -221,55 +226,114 @@ def trimestral():
             ST.setdefault("trim_erros", []).append("%d: %s" % (ano, str(e)[:60]))
             continue
         for n in z.namelist():
-            if not n.lower().endswith(".csv"):
+            nl = n.lower()
+            if not nl.endswith(".csv"):
+                continue
+            if re.search(r"fii_imovel_\d{4}\.csv$", nl):
+                tipo = "imovel"
+            elif re.search(r"fii_complemento_\d{4}\.csv$", nl):
+                tipo = "compl"
+            elif "renda_acabado_inquilino" in nl:
+                tipo = "inq"
+            elif re.search(r"fii_ativo_\d{4}\.csv$", nl):
+                tipo = "ativo"
+            else:
                 continue
             try:
                 rows = list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin-1"), delimiter=";"))
             except Exception:
-                continue
-            if rows:
-                ST.setdefault("trim_arquivos", {})[re.sub(r"\d{4}", "AAAA", n)] = list(rows[0].keys())[:50]
-            if "_imovel" not in n.lower() or not rows:
                 continue
             for r in rows:
                 cn = col(r, "cnpj")
                 rf = col(r, "data_ref") or ""
                 if not cn or not rf:
                     continue
-                vac, ina = None, None
-                for k, v in r.items():
-                    kl = k.lower()
-                    if "vacancia" in kl and vac is None:
-                        vac = num(v)
-                    if "inadimpl" in kl and ina is None:
-                        ina = num(v)
-                ar = None
-                for k, v in r.items():
-                    kl = k.lower()
-                    if "area" in kl and "vag" not in kl and ar is None:
-                        ar = num(v)
-                rc = None
-                for k, v in r.items():
-                    if "receita" in k.lower() and rc is None:
-                        rc = num(v)
-                linhas.setdefault(re.sub(r"\D", "", cn), []).append((rf, vac, ina, ar, rc))
-    todos = [x[1] for ls in linhas.values() for x in ls if x[1] is not None]
-    esc = 100 if todos and max(todos) <= 1.0 else 1
-    ST["trim_vac_escala"] = esc
+                try:
+                    vr = int(col(r, "versao") or 0)
+                except Exception:
+                    vr = 0
+                guarda(tipo, re.sub(r"\D", "", cn), rf, vr, r)
+    def ultimas(tipo):
+        out = {}
+        for cn, d in dados[tipo].items():
+            k = max(d)
+            out[cn] = (k[0], d[k])
+        return out
+    def esc_de(vals):
+        vals = [v for v in vals if v is not None]
+        return 100 if vals and max(vals) <= 1.0 else 1
     res = {}
-    for cn, ls in linhas.items():
-        ult = max(x[0] for x in ls)
-        at = [x for x in ls if x[0] == ult]
-        def pond(i, j):
-            v = [(x[i], x[j]) for x in at if x[i] is not None]
+    # imoveis: vacancia e inadimplencia
+    U = ultimas("imovel")
+    esc = esc_de([num(r.get("Percentual_Vacancia")) for _, ls in U.values() for r in ls])
+    ST["trim_vac_escala"] = esc
+    for cn, (rf, ls) in U.items():
+        sel = [r for r in ls if "renda" in (r.get("Classe") or "").lower() and "acab" in (r.get("Classe") or "").lower()] or ls
+        def pond(campo):
+            v = []
+            for r in sel:
+                x = num(r.get(campo))
+                if x is None:
+                    continue
+                w = num(r.get("Percentual_Imovel_Total_Investido")) or num(r.get("Percentual_Receitas_FII")) or num(r.get("Area")) or 0
+                v.append((x, w))
             if not v:
                 return None
-            pw = [(a, b) for a, b in v if b]
-            if pw and sum(b for a, b in pw) > 0:
-                return sum(a * b for a, b in pw) / sum(b for a, b in pw)
-            return sum(a for a, b in v) / len(v)
-        vv, ii = pond(1, 3), pond(2, 4)
-        res[cn] = (round(vv * esc, 1) if vv is not None else None, round(ii * esc, 1) if ii is not None else None, ult, len(at))
+            if sum(w for _, w in v) > 0:
+                return sum(x * w for x, w in v) / sum(w for _, w in v)
+            return sum(x for x, _ in v) / len(v)
+        vv, ii = pond("Percentual_Vacancia"), pond("Percentual_Inadimplencia")
+        d = res.setdefault(cn, {})
+        d["vac"] = round(vv * esc, 1) if vv is not None else None
+        d["inad"] = round(ii * esc, 1) if ii is not None else None
+    # complemento: indexadores da receita e vencimento dos contratos em 12 meses
+    U = ultimas("compl")
+    cps = {"ix_igpm": "Percentual_Indexador_Receita_FII_IGPM", "ix_ipca": "Percentual_Indexador_Receita_FII_IPCA",
+           "ix_inpc": "Percentual_Indexador_Receita_FII_INPC", "ix_incc": "Percentual_Indexador_Receita_FII_INCC"}
+    faixas = ["Ate_3Meses", "3a6Meses", "6a9Meses", "9a12Meses"]
+    todos = [num(r.get(c)) for _, ls in U.values() for r in ls for c in cps.values()]
+    esc2 = esc_de(todos)
+    ST["trim_compl_escala"] = esc2
+    for cn, (rf, ls) in U.items():
+        r = ls[-1]
+        d = res.setdefault(cn, {})
+        for k, c in cps.items():
+            x = num(r.get(c))
+            d[k] = round(x * esc2, 1) if x is not None else None
+        fx = [num(r.get("Percentual_Vencimento_Receita_FII_Faixa_" + f)) for f in faixas]
+        d["venc12"] = round(sum(x for x in fx if x is not None) * esc2, 1) if any(x is not None for x in fx) else None
+    # inquilinos: maior inquilino e maior setor (participacao na receita do fundo)
+    U = ultimas("inq")
+    esc3 = esc_de([num(r.get("Percentual_Receitas_FII")) for _, ls in U.values() for r in ls])
+    for cn, (rf, ls) in U.items():
+        pr = [(num(r.get("Percentual_Receitas_FII")) or 0, (r.get("Setor_Atuacao") or "").strip()) for r in ls]
+        if not pr:
+            continue
+        st_ = {}
+        for x, sx in pr:
+            st_[sx] = st_.get(sx, 0) + x
+        top = max(st_.items(), key=lambda kv: kv[1])
+        d = res.setdefault(cn, {})
+        d["inq1"] = round(max(x for x, _ in pr) * esc3, 1)
+        d["setor1"] = top[0] or None
+        d["setor1p"] = round(top[1] * esc3, 1)
+    # ativos de fundos de papel: maior ativo e maior emissor (% do valor total listado)
+    U = ultimas("ativo")
+    for cn, (rf, ls) in U.items():
+        tot, por_ativo, por_emis = 0.0, {}, {}
+        for r in ls:
+            v = num(r.get("Valor"))
+            if not v or v <= 0:
+                continue
+            tot += v
+            a = (r.get("Nome_Ativo") or r.get("Codigo_Acao") or "?").strip()
+            e = (r.get("Emissor") or "?").strip()
+            por_ativo[a] = por_ativo.get(a, 0) + v
+            por_emis[e] = por_emis.get(e, 0) + v
+        if tot > 0:
+            d = res.setdefault(cn, {})
+            d["ativo1"] = round(max(por_ativo.values()) / tot * 100, 1)
+            d["emis1"] = round(max(por_emis.values()) / tot * 100, 1)
     ST["trim_cnpjs"] = len(res)
     return res
 
@@ -429,8 +493,11 @@ def main():
                         "sub": GER.get(re.sub(r"\D", "", cnpj), (0, {}))[1].get("sub") or None,
                         "mand": GER.get(re.sub(r"\D", "", cnpj), (0, {}))[1].get("mand") or None,
                         "adm": GER.get(re.sub(r"\D", "", cnpj), (0, {}))[1].get("adm") or None,
-                        "vac": VAC.get(re.sub(r"\D", "", cnpj), (None, None, None, 0))[0],
-                        "inad": VAC.get(re.sub(r"\D", "", cnpj), (None, None, None, 0))[1]}
+                        "vac": VAC.get(re.sub(r"\D", "", cnpj), {}).get("vac"),
+                        "inad": VAC.get(re.sub(r"\D", "", cnpj), {}).get("inad")}
+                for k_, v_ in VAC.get(re.sub(r"\D", "", cnpj), {}).items():
+                    if k_ not in ("vac", "inad") and v_ is not None:
+                        F[t][k_] = v_
         if t in MEUS:
             diag[t] = ("ok " if t in F else (motivo or "fora da faixa de P/VP")) + " | ref=" + ref[:10] + " vp=" + str(vp) + " dy_mensal_%=" + str([round(p, 2) for p in pcts]) + " bruto_cvm=" + str(dys[-3:]) + (" | " + json.dumps(F[t]) if t in F else "")
     for t in MEUS:
@@ -462,7 +529,10 @@ def main():
             sub_n[str(f_.get("sub"))] = sub_n.get(str(f_.get("sub")), 0) + 1
             if tk_ in MEUS or tk_ in ("ALZR11", "CPUR11", "MXRF11", "KNCR11", "HGLG11", "XPML11", "VISC11"):
                 meus[tk_] = {"sub": f_.get("sub"), "mand": f_.get("mand"), "adm": f_.get("adm"),
-                              "vac": f_.get("vac"), "inad": f_.get("inad")}
+                              "vac": f_.get("vac"), "inad": f_.get("inad"),
+                              "ix": [f_.get("ix_ipca"), f_.get("ix_igpm"), f_.get("ix_inpc"), f_.get("ix_incc")],
+                              "venc12": f_.get("venc12"), "inq1": f_.get("inq1"), "setor1": f_.get("setor1"),
+                              "setor1p": f_.get("setor1p"), "ativo1": f_.get("ativo1"), "emis1": f_.get("emis1")}
         ST["novos_diag"] = {"por_subtipo": sub_n, "com_vac": len([1 for f_ in F.values() if f_.get("vac") is not None]),
                             "com_inad": len([1 for f_ in F.values() if f_.get("inad") is not None]), "amostra": meus}
         ST["seg_diag"] = {"cnpjs_ativo_passivo": len(AP), "classificados": len(SEGD), "por_segmento": cont,
