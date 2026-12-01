@@ -274,6 +274,7 @@ def trimestral():
     esc = esc_de([num(r.get("Percentual_Vacancia")) for _, ls in U.values() for r in ls])
     ST["trim_vac_escala"] = esc
     CLASSES = {}
+    DESCARTA = []
     for cn, (rf, ls) in U.items():
         if any("Classe" in r for r in ls):
             sel = [r for r in ls if "renda" in (r.get("Classe") or "").lower() and "acab" in (r.get("Classe") or "").lower()]
@@ -308,8 +309,11 @@ def trimestral():
             return sum(x for x, _ in pares) / len(pares)
         vv, ii = pond("Percentual_Vacancia"), pond("Percentual_Inadimplencia")
         d = res.setdefault(cn, {})
-        d["vac"] = round(vv * esc, 1) if vv is not None and 0 <= vv * esc <= 100 else None
+        d["vac"] = round(vv * esc, 1) if vv is not None and 0 <= vv * esc < 90 else None
+        if vv is not None and vv * esc >= 90:
+            DESCARTA.append(cn)  # ex.: shoppings que gravam "1" querendo dizer 1%
         d["inad"] = round(ii * esc, 1) if ii is not None and 0 <= ii * esc <= 100 else None
+    ST["trim_vac_descartada"] = len(DESCARTA)
     ST["trim_classes"] = dict(sorted(CLASSES.items(), key=lambda kv: -kv[1])[:12])
     # complemento: indexadores da receita e vencimento dos contratos em 12 meses
     U = ultimas("compl")
@@ -347,33 +351,30 @@ def trimestral():
         mx = max(x for x, _ in pr) * esc3
         d["inq1"] = round(mx, 1) if mx > 0 else None
         anon = (not top[0]) or re.match(r"^setor\w{0,2}$", top[0].strip().lower()) is not None
-        d["setor1"] = None if anon or top[1] <= 0 else top[0]
-        d["setor1p"] = None if anon or top[1] <= 0 else round(top[1] * esc3, 1)
+        ruim = anon or top[1] <= 0 or top[1] * esc3 > 100.5  # soma acima de 100% = dado inconsistente
+        d["setor1"] = None if ruim else top[0]
+        d["setor1p"] = None if ruim else round(top[1] * esc3, 1)
+        if d["inq1"] is not None and d["inq1"] > 100.5:
+            d["inq1"] = None
     # ativos de fundos de papel: maior ativo e maior emissor (% do valor total listado)
     U = ultimas("ativo")
-    NOMES_ATIVO = ("Nome_Ativo", "Codigo_Ativo", "Codigo_Acao", "Codigo_ISIN", "ISIN", "Descricao_Ativo", "Serie", "Nome")
     for cn, (rf, ls) in U.items():
-        cols_ = list(ls[0].keys())
-        ncol = None
-        for c_ in NOMES_ATIVO:
-            if c_ in cols_ and sum(1 for r in ls if (r.get(c_) or "").strip()) >= max(1, len(ls) // 2):
-                ncol = c_
-                break
         tot, por_ativo, por_emis = 0.0, {}, {}
         for r in ls:
             v = num(r.get("Valor"))
             if not v or v <= 0:
                 continue
             tot += v
-            if ncol:
-                a = (r.get(ncol) or "").strip() or "?"
-                por_ativo[a] = por_ativo.get(a, 0) + v
-            e = (r.get("Emissor") or "").strip()
-            if e:
-                por_emis[e] = por_emis.get(e, 0) + v
+            emi = (r.get("Emissor") or "").strip()
+            # um ativo = emissor + emissao + serie + codigo (CRIs diferentes da mesma securitizadora sao ativos diferentes)
+            a = "|".join((r.get(c_) or "").strip() for c_ in ("Tipo", "Emissor", "Emissao", "Serie", "Codigo_Acao", "Nome_Ativo"))
+            por_ativo[a] = por_ativo.get(a, 0) + v
+            ek = re.sub(r"\D", "", r.get("CNPJ_Emissor") or "") or re.sub(r"\s+-\s+(CRI|CRA).*$", "", emi)
+            if ek:
+                por_emis[ek] = por_emis.get(ek, 0) + v
         if tot > 0:
             d = res.setdefault(cn, {})
-            d["ativo1"] = round(max(por_ativo.values()) / tot * 100, 1) if por_ativo else None
+            d["ativo1"] = round(max(por_ativo.values()) / tot * 100, 1)
             d["emis1"] = round(max(por_emis.values()) / tot * 100, 1) if por_emis else None
     ST["trim_cnpjs"] = len(res)
     return res
