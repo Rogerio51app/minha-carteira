@@ -209,6 +209,9 @@ def seg_row(r):
         sg = "hib"
     return sg, round(pi, 1), round(pr, 1), round(pf, 1)
 
+TRIM_U = {}
+TRIM_COLS = {}
+
 def trimestral():
     """Informe trimestral de FII (CVM). Le os arquivos por nome:
     imovel (vacancia e inadimplencia, ponderadas pelo valor investido), complemento (indexadores da receita e
@@ -258,6 +261,9 @@ def trimestral():
         for cn, d in dados[tipo].items():
             k = max(d)
             out[cn] = (k[0], d[k])
+        TRIM_U[tipo] = out
+        for _, (_, ls_) in list(out.items())[:1]:
+            TRIM_COLS[tipo] = list(ls_[0].keys())
         return out
     def esc_de(vals):
         vals = [v for v in vals if v is not None]
@@ -267,25 +273,44 @@ def trimestral():
     U = ultimas("imovel")
     esc = esc_de([num(r.get("Percentual_Vacancia")) for _, ls in U.values() for r in ls])
     ST["trim_vac_escala"] = esc
+    CLASSES = {}
     for cn, (rf, ls) in U.items():
-        sel = [r for r in ls if "renda" in (r.get("Classe") or "").lower() and "acab" in (r.get("Classe") or "").lower()] or ls
+        if any("Classe" in r for r in ls):
+            sel = [r for r in ls if "renda" in (r.get("Classe") or "").lower() and "acab" in (r.get("Classe") or "").lower()]
+        else:
+            sel = ls
+        for r in ls:
+            CLASSES[(r.get("Classe") or "").strip()] = CLASSES.get((r.get("Classe") or "").strip(), 0) + 1
         def pond(campo):
-            v = []
+            pares = []
             for r in sel:
                 x = num(r.get(campo))
-                if x is None:
-                    continue
-                w = num(r.get("Percentual_Imovel_Total_Investido")) or num(r.get("Percentual_Receitas_FII")) or num(r.get("Area")) or 0
-                v.append((x, w))
-            if not v:
+                if x is not None:
+                    pares.append((x, r))
+            if not pares:
                 return None
-            if sum(w for _, w in v) > 0:
-                return sum(x * w for x, w in v) / sum(w for _, w in v)
-            return sum(x for x, _ in v) / len(v)
+            # escolhe UMA coluna de peso para o fundo inteiro (nunca mistura % com area).
+            # Prefere o % do valor investido, depois o % da receita; area so em ultimo caso.
+            def cobre(wc):
+                return len([1 for _, r in pares if (num(r.get(wc)) or 0) > 0])
+            pesos = ("Percentual_Imovel_Total_Investido", "Percentual_Receitas_FII")
+            melhor = next((wc for wc in pesos if cobre(wc) == len(pares)), None)
+            if melhor is None:
+                cand = max(pesos, key=cobre)
+                if cobre(cand) * 2 >= len(pares):
+                    melhor = cand
+            if melhor is None and cobre("Area") == len(pares):
+                melhor = "Area"
+            if melhor:
+                ws = [(x, num(r.get(melhor))) for x, r in pares]
+                ws = [(x, w) for x, w in ws if w and w > 0]
+                return sum(x * w for x, w in ws) / sum(w for _, w in ws)
+            return sum(x for x, _ in pares) / len(pares)
         vv, ii = pond("Percentual_Vacancia"), pond("Percentual_Inadimplencia")
         d = res.setdefault(cn, {})
-        d["vac"] = round(vv * esc, 1) if vv is not None else None
-        d["inad"] = round(ii * esc, 1) if ii is not None else None
+        d["vac"] = round(vv * esc, 1) if vv is not None and 0 <= vv * esc <= 100 else None
+        d["inad"] = round(ii * esc, 1) if ii is not None and 0 <= ii * esc <= 100 else None
+    ST["trim_classes"] = dict(sorted(CLASSES.items(), key=lambda kv: -kv[1])[:12])
     # complemento: indexadores da receita e vencimento dos contratos em 12 meses
     U = ultimas("compl")
     cps = {"ix_igpm": "Percentual_Indexador_Receita_FII_IGPM", "ix_ipca": "Percentual_Indexador_Receita_FII_IPCA",
@@ -302,6 +327,11 @@ def trimestral():
             d[k] = round(x * esc2, 1) if x is not None else None
         fx = [num(r.get("Percentual_Vencimento_Receita_FII_Faixa_" + f)) for f in faixas]
         d["venc12"] = round(sum(x for x in fx if x is not None) * esc2, 1) if any(x is not None for x in fx) else None
+        if sum((d[k] or 0) for k in cps) == 0:  # indexadores todos zerados = fundo nao informou
+            for k in cps:
+                d[k] = None
+            if not d["venc12"]:
+                d["venc12"] = None
     # inquilinos: maior inquilino e maior setor (participacao na receita do fundo)
     U = ultimas("inq")
     esc3 = esc_de([num(r.get("Percentual_Receitas_FII")) for _, ls in U.values() for r in ls])
@@ -314,26 +344,37 @@ def trimestral():
             st_[sx] = st_.get(sx, 0) + x
         top = max(st_.items(), key=lambda kv: kv[1])
         d = res.setdefault(cn, {})
-        d["inq1"] = round(max(x for x, _ in pr) * esc3, 1)
-        d["setor1"] = top[0] or None
-        d["setor1p"] = round(top[1] * esc3, 1)
+        mx = max(x for x, _ in pr) * esc3
+        d["inq1"] = round(mx, 1) if mx > 0 else None
+        anon = (not top[0]) or re.match(r"^setor\w{0,2}$", top[0].strip().lower()) is not None
+        d["setor1"] = None if anon or top[1] <= 0 else top[0]
+        d["setor1p"] = None if anon or top[1] <= 0 else round(top[1] * esc3, 1)
     # ativos de fundos de papel: maior ativo e maior emissor (% do valor total listado)
     U = ultimas("ativo")
+    NOMES_ATIVO = ("Nome_Ativo", "Codigo_Ativo", "Codigo_Acao", "Codigo_ISIN", "ISIN", "Descricao_Ativo", "Serie", "Nome")
     for cn, (rf, ls) in U.items():
+        cols_ = list(ls[0].keys())
+        ncol = None
+        for c_ in NOMES_ATIVO:
+            if c_ in cols_ and sum(1 for r in ls if (r.get(c_) or "").strip()) >= max(1, len(ls) // 2):
+                ncol = c_
+                break
         tot, por_ativo, por_emis = 0.0, {}, {}
         for r in ls:
             v = num(r.get("Valor"))
             if not v or v <= 0:
                 continue
             tot += v
-            a = (r.get("Nome_Ativo") or r.get("Codigo_Acao") or "?").strip()
-            e = (r.get("Emissor") or "?").strip()
-            por_ativo[a] = por_ativo.get(a, 0) + v
-            por_emis[e] = por_emis.get(e, 0) + v
+            if ncol:
+                a = (r.get(ncol) or "").strip() or "?"
+                por_ativo[a] = por_ativo.get(a, 0) + v
+            e = (r.get("Emissor") or "").strip()
+            if e:
+                por_emis[e] = por_emis.get(e, 0) + v
         if tot > 0:
             d = res.setdefault(cn, {})
-            d["ativo1"] = round(max(por_ativo.values()) / tot * 100, 1)
-            d["emis1"] = round(max(por_emis.values()) / tot * 100, 1)
+            d["ativo1"] = round(max(por_ativo.values()) / tot * 100, 1) if por_ativo else None
+            d["emis1"] = round(max(por_emis.values()) / tot * 100, 1) if por_emis else None
     ST["trim_cnpjs"] = len(res)
     return res
 
@@ -496,6 +537,8 @@ def main():
                         "vac": VAC.get(re.sub(r"\D", "", cnpj), {}).get("vac"),
                         "inad": VAC.get(re.sub(r"\D", "", cnpj), {}).get("inad")}
                 for k_, v_ in VAC.get(re.sub(r"\D", "", cnpj), {}).items():
+                    if k_ in ("ativo1", "emis1") and F[t].get("seg") not in ("papel", "hib"):
+                        continue
                     if k_ not in ("vac", "inad") and v_ is not None:
                         F[t][k_] = v_
         if t in MEUS:
@@ -535,6 +578,16 @@ def main():
                               "setor1p": f_.get("setor1p"), "ativo1": f_.get("ativo1"), "emis1": f_.get("emis1")}
         ST["novos_diag"] = {"por_subtipo": sub_n, "com_vac": len([1 for f_ in F.values() if f_.get("vac") is not None]),
                             "com_inad": len([1 for f_ in F.values() if f_.get("inad") is not None]), "amostra": meus}
+        raw = {"colunas": TRIM_COLS}
+        for tk_ in ("XPML11", "VILG11", "KNCR11", "CPUR11"):
+            for cn, tt in tick.items():
+                if tt != tk_:
+                    continue
+                kd = re.sub(r"\D", "", cn)
+                for tp_, U_ in TRIM_U.items():
+                    if kd in U_:
+                        raw.setdefault(tk_, {})[tp_] = [{k: v for k, v in r.items() if v not in (None, "")} for r in U_[kd][1][:6]]
+        ST["trim_raw"] = raw
         ST["seg_diag"] = {"cnpjs_ativo_passivo": len(AP), "classificados": len(SEGD), "por_segmento": cont,
                           "meus_fiis_imov_rec_fii_pct": ex, "bruto": bruto}
     except Exception as e:
