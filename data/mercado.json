@@ -234,17 +234,17 @@
    "MCRE11": "ok  | ref=2026-10-01 vp=9.737371 dy_mensal_%=[1.08, 1.32] bruto_cvm=[0.010829, 0.01318] | {\"tp\": \"FII\", \"preco\": 6.72, \"pvp\": 0.69, \"dy\": null, \"liq\": 4533, \"ref\": \"2026-10-01\", \"var12\": -24.2, \"vp6\": -4.3, \"rtd\": null, \"cnpj\": \"36655973000106\", \"seg\": \"hib\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S.A. DISTRIBUIDOR\", \"vac\": 11.6, \"inad\": 0.0, \"ix_igpm\": 2.4, \"ix_ipca\": 1.4, \"ix_inpc\": 0.0, \"ix_incc\": 0.0, \"venc12\": 1.4, \"inq1\": 3.8, \"setor1\": \"Transporte\", \"setor1p\": 3.8, \"ativo1\": 16.7, \"emis1\": 51.1}",
    "GARE11": "ok  | ref=2026-10-01 vp=9.00249757 dy_mensal_%=[0.88, 0.89, 0.87, 0.88, 0.88, 0.88, 0.9, 0.9, 0.91, 0.91, 0.92] bruto_cvm=[0.0091131, 0.00914695, 0.00922184] | {\"tp\": \"FII\", \"preco\": 7.99, \"pvp\": 0.89, \"dy\": 12.1, \"liq\": 6150, \"ref\": \"2026-10-01\", \"var12\": -11.9, \"vp6\": -4.2, \"rtd\": 2.5, \"cnpj\": \"37295919000160\", \"seg\": \"fof\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \".BANCO DAYCOVAL S/A\", \"vac\": 0.0, \"inad\": 0.0, \"ix_ipca\": 100.0, \"inq1\": 0.2, \"setor1\": \"Log\\u00edstico\", \"setor1p\": 0.3}",
    "LIFE11": "ok  | ref=2026-10-01 vp=9.48844791 dy_mensal_%=[1.2, 1.21, 1.19, 1.2, 1.26, 1.3, 1.33, 1.24, 1.15, 1.18, 1.17, 1.18] bruto_cvm=[0.01177121, 0.01174354, 0.01182333] | {\"tp\": \"FII\", \"preco\": 6.07, \"pvp\": 0.64, \"dy\": 22.9, \"liq\": 618, \"ref\": \"2026-10-01\", \"var12\": -23.7, \"vp6\": 5.4, \"rtd\": -5.2, \"cnpj\": \"39753295000102\", \"seg\": \"hib\", \"sub\": \"Residencial\", \"mand\": null, \"adm\": \"V\\u00d3RTX DTVM LTDA\", \"vac\": null, \"inad\": null, \"ativo1\": 20.1, \"emis1\": 20.1}",
-   "RZAG11": "ok  | ref=2026-10-01 vp=9.51 dy_mensal_%=[1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] bruto_cvm=[0.01, 0.01, 0.01] | {\"tp\": \"Agro\", \"preco\": 7.65, \"pvp\": 0.8, \"dy\": 16.3, \"liq\": 1278, \"ref\": \"2026-10-01\", \"var12\": -15.7, \"vp6\": -2.9, \"rtd\": 0.0, \"cnpj\": \"40413979000144\", \"seg\": null, \"sub\": \"T\\u00edtulos e Val. Mob.\", \"mand\": \"H\\u00edbrido\", \"adm\": \"BANCO GENIAL S.A\", \"vac\": null, \"inad\": null, \"gest\": \"RIZA GESTORA DE RECURSOS LTDA.\", \"cls\": null, \"anx\": \"ANEXO III\", \"cmp\": {\"rf\": 0.4}, \"txg\": 0.0, \"cot\": 88387}",
-   "VGIA11": "ok  | ref=2026-10-01 vp=9.64 dy_mensal_%=[1.45, 1.45, 1.35, 1.35, 1.35, 1.35, 1.24, 1.24] bruto_cvm=[0.13, 0.12, 0.12] | {\"tp\": \"Agro\", \"preco\": 8.26, \"pvp\": 0.86, \"dy\": 18.9, \"liq\": 1517, \"ref\": \"2026-10-01\", \"var12\": -15.6, \"vp6\": 1.2, \"rtd\": -5.1, \"cnpj\": \"41081088000109\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM\", \"vac\": null, \"inad\": null, \"gest\": \"VALORA CRA FUNDO DE I. NAS C. P. A. - FIAGRO R. LIMITADA\", \"cls\": null, \"anx\": null, \"cmp\": {\"vm\": 2.7, \"rf\": 1.5}, \"txg\": 0.08, \"cot\": 174125}",
+   "RZAG11": "ok  | ref=2026-10-01 vp=9.51 dy_mensal_%=[1.0, 2.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0] bruto_cvm=[0.01, 0.01, 0.01] | {\"tp\": \"Agro\", \"preco\": 7.65, \"pvp\": 0.8, \"dy\": 16.3, \"liq\": 1278, \"ref\": \"2026-10-01\", \"var12\": -15.7, \"vp6\": -2.9, \"rtd\": 0.0, \"cnpj\": \"40413979000144\", \"seg\": null, \"sub\": \"T\\u00edtulos e Val. Mob.\", \"mand\": \"H\\u00edbrido\", \"adm\": \"BANCO GENIAL S.A\", \"vac\": null, \"inad\": null, \"gest\": \"RIZA GESTORA DE RECURSOS LTDA.\", \"cmp\": {\"cra\": 89.5, \"cf\": 10.5}, \"cot\": 88387}",
+   "VGIA11": "ok  | ref=2026-10-01 vp=9.64 dy_mensal_%=[1.45, 1.45, 1.35, 1.35, 1.35, 1.35, 1.24, 1.24] bruto_cvm=[0.13, 0.12, 0.12] | {\"tp\": \"Agro\", \"preco\": 8.26, \"pvp\": 0.86, \"dy\": 18.9, \"liq\": 1517, \"ref\": \"2026-10-01\", \"var12\": -15.6, \"vp6\": 1.2, \"rtd\": -5.1, \"cnpj\": \"41081088000109\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM\", \"vac\": null, \"inad\": null, \"gest\": \"Valora\", \"cmp\": {\"cra\": 68.2, \"cpr\": 5.5, \"cf\": 23.5}, \"cot\": 174125}",
    "WHGR11": "ok  | ref=2026-10-01 vp=8.93050026615733 dy_mensal_%=[1.03, 1.03, 1.02, 1.11, 1.0, 1.01, 1.01, 1.02, 1.04, 1.05, 1.1, 1.09] bruto_cvm=[0.010468, 0.010998, 0.010877] | {\"tp\": \"FII\", \"preco\": 7.77, \"pvp\": 0.87, \"dy\": 14.4, \"liq\": 328, \"ref\": \"2026-10-01\", \"var12\": -11.8, \"vp6\": -9.8, \"rtd\": 5.2, \"cnpj\": \"41256643000188\", \"seg\": \"papel\", \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null, \"ativo1\": 7.8, \"emis1\": 21.8}",
-   "XPCA11": "ok  | ref=2026-10-01 vp=9.62 dy_mensal_%=[1.14, 1.14, 1.14, 1.24, 1.13, 1.03, 1.03, 1.02, 1.02, 1.02, 1.04, 0.93] bruto_cvm=[1.02, 1.04, 0.93] | {\"tp\": \"Agro\", \"preco\": 6.71, \"pvp\": 0.7, \"dy\": 18.5, \"liq\": 586, \"ref\": \"2026-10-01\", \"var12\": -15.9, \"vp6\": -1.3, \"rtd\": -2.6, \"cnpj\": \"41269527000101\", \"seg\": null, \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null, \"gest\": \"XP VISTA ASSET MANAGEMENT LTDA.\", \"cls\": null, \"anx\": null, \"cmp\": {\"rf\": 5.9}, \"txg\": 0.0, \"cot\": 91960}",
-   "FGAA11": "ok  | ref=2026-10-01 vp=9.45 dy_mensal_%=[1.27, 1.28, 1.27, 1.22, 1.16, 1.16, 1.16, 1.16, 1.16, 1.16, 1.15] bruto_cvm=[1.16, 1.16, 1.15] | {\"tp\": \"Agro\", \"preco\": 8.03, \"pvp\": 0.85, \"dy\": 16.9, \"liq\": 754, \"ref\": \"2026-10-01\", \"var12\": -9.6, \"vp6\": -0.1, \"rtd\": -0.3, \"cnpj\": \"42405905000191\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BRL TRUST DTVM S.A.\", \"vac\": null, \"inad\": null, \"gest\": \"FG/A GESTORA DE RECURSOS LTDA\", \"cls\": \"SIM\", \"anx\": null, \"cmp\": {\"fin\": 5.2, \"lca\": 5.2, \"rf\": 4.7}, \"txg\": 0.0009, \"cot\": 49400}",
-   "CPTR11": "ok  | ref=2026-10-01 vp=9.97 dy_mensal_%=[1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.0, 1.0] bruto_cvm=[0.11, 0.1, 0.1] | {\"tp\": \"Agro\", \"preco\": 6.6, \"pvp\": 0.66, \"dy\": 19.5, \"liq\": 175, \"ref\": \"2026-10-01\", \"var12\": -11.8, \"vp6\": -0.6, \"rtd\": -6.1, \"cnpj\": \"42537579000176\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM\", \"vac\": null, \"inad\": null, \"gest\": \"CAPITANIA AGRO S. FUNDO DE I. NAS C. P. DO A. R. LIMITADA\", \"cls\": null, \"anx\": null, \"cmp\": {\"rf\": 22.8}, \"txg\": 0.08, \"cot\": 21107}",
+   "XPCA11": "ok  | ref=2026-10-01 vp=9.62 dy_mensal_%=[1.14, 1.14, 1.14, 1.24, 1.13, 1.03, 1.03, 1.02, 1.02, 1.02, 1.04, 0.93] bruto_cvm=[1.02, 1.04, 0.93] | {\"tp\": \"Agro\", \"preco\": 6.71, \"pvp\": 0.7, \"dy\": 18.5, \"liq\": 586, \"ref\": \"2026-10-01\", \"var12\": -15.9, \"vp6\": -1.3, \"rtd\": -2.6, \"cnpj\": \"41269527000101\", \"seg\": null, \"sub\": \"Multicategoria\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null, \"gest\": \"XP VISTA ASSET MANAGEMENT LTDA.\", \"cmp\": {\"cra\": 69.1, \"cri\": 1.6, \"cf\": 29.4}, \"cot\": 91960}",
+   "FGAA11": "ok  | ref=2026-10-01 vp=9.45 dy_mensal_%=[1.27, 1.28, 1.27, 1.22, 1.16, 1.16, 1.16, 1.16, 1.16, 1.16, 1.15] bruto_cvm=[1.16, 1.16, 1.15] | {\"tp\": \"Agro\", \"preco\": 8.03, \"pvp\": 0.85, \"dy\": 16.9, \"liq\": 754, \"ref\": \"2026-10-01\", \"var12\": -9.6, \"vp6\": -0.1, \"rtd\": -0.3, \"cnpj\": \"42405905000191\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BRL TRUST DTVM S.A.\", \"vac\": null, \"inad\": null, \"gest\": \"FG/A GESTORA DE RECURSOS LTDA\", \"cmp\": {\"cra\": 63.6, \"cri\": 2.9, \"cpr\": 27.8, \"cf\": 0.5}, \"cot\": 49400}",
+   "CPTR11": "ok  | ref=2026-10-01 vp=9.97 dy_mensal_%=[1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.0, 1.0] bruto_cvm=[0.11, 0.1, 0.1] | {\"tp\": \"Agro\", \"preco\": 6.6, \"pvp\": 0.66, \"dy\": 19.5, \"liq\": 175, \"ref\": \"2026-10-01\", \"var12\": -11.8, \"vp6\": -0.6, \"rtd\": -6.1, \"cnpj\": \"42537579000176\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM\", \"vac\": null, \"inad\": null, \"gest\": \"Capit\\u00e2nia\", \"cmp\": {\"cra\": 66.9, \"cri\": 9.4, \"cf\": 23.7}, \"cot\": 21107}",
    "MANA11": "ok  | ref=2026-10-01 vp=9.043711 dy_mensal_%=[1.18, 1.17, 1.17, 1.16, 1.16, 1.17, 1.27, 1.34, 1.29, 1.3, 1.3, 1.19] bruto_cvm=[0.0129608, 0.01298151, 0.01192694] | {\"tp\": \"FII\", \"preco\": 8.29, \"pvp\": 0.92, \"dy\": 16.0, \"liq\": 1602, \"ref\": \"2026-10-01\", \"var12\": -5.8, \"vp6\": -4.0, \"rtd\": -3.0, \"cnpj\": \"42888583000189\", \"seg\": \"papel\", \"sub\": \"Outros\", \"mand\": null, \"adm\": \".BANCO DAYCOVAL S/A\", \"vac\": null, \"inad\": null, \"ativo1\": 10.6, \"emis1\": 21.3}",
    "SNEL11": "ok  | ref=2026-10-01 vp=8.06636654193874 dy_mensal_%=[1.22, 1.22, 1.22, 1.24, 1.27, 1.2, 0.61, 0.61, 1.26] bruto_cvm=[0.006108, 0.006127, 0.012588] | {\"tp\": \"FII\", \"preco\": 7.05, \"pvp\": 0.87, \"dy\": 15.0, \"liq\": 10293, \"ref\": \"2026-10-01\", \"var12\": -17.2, \"vp6\": 0.3, \"rtd\": -33.1, \"cnpj\": \"43741171000184\", \"seg\": \"hib\", \"sub\": \"Outros\", \"mand\": null, \"adm\": \"QI CORRETORA DE TITULOS E VALORES MOBILIARIOS S.A\", \"vac\": null, \"inad\": null, \"ativo1\": 21.0, \"emis1\": 21.0}",
-   "AGRX11": "ok  | ref=2026-10-01 vp=10.47 dy_mensal_%=[] bruto_cvm=[] | {\"tp\": \"Agro\", \"preco\": 7.66, \"pvp\": 0.73, \"dy\": null, \"liq\": 183, \"ref\": \"2026-10-01\", \"var12\": -5.2, \"vp6\": 0.9, \"rtd\": null, \"cnpj\": \"43951911000107\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BANCO GENIAL S.A.\", \"vac\": null, \"inad\": null, \"gest\": \"EXES GESTORA DE RECURSOS LTDA\", \"cls\": null, \"anx\": \"ANEXO III\", \"cmp\": {\"rf\": 30.3}, \"txg\": 0.0, \"cot\": 19437}",
-   "AAZQ11": "ok  | ref=2026-10-01 vp=8.67 dy_mensal_%=[1.38, 1.53, 1.22, 1.21, 1.27, 1.21, 1.08, 0.96, 2.03, 1.07] bruto_cvm=[0.96, 2.03, 1.07] | {\"tp\": \"Agro\", \"preco\": 5.3, \"pvp\": 0.61, \"dy\": 25.4, \"liq\": 513, \"ref\": \"2026-10-01\", \"var12\": -33.0, \"vp6\": 0.8, \"rtd\": 14.0, \"cnpj\": \"44625826000111\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null, \"gest\": \"AZ QUEST AGRO LTDA.\", \"cls\": null, \"anx\": null, \"cmp\": {\"rf\": 7.3}, \"txg\": 0.0, \"cot\": 29354}",
-   "RURA11": "ok  | ref=2026-10-01 vp=10.23 dy_mensal_%=[1.07, 1.07, 1.16, 1.16, 1.1, 1.07, 1.07, 1.07, 1.02, 0.87, 0.97] bruto_cvm=[1.02, 0.87, 0.97] | {\"tp\": \"Agro\", \"preco\": 7.31, \"pvp\": 0.71, \"dy\": 17.8, \"liq\": 2818, \"ref\": \"2026-10-01\", \"var12\": -10.5, \"vp6\": -0.4, \"rtd\": -10.9, \"cnpj\": \"42479593000160\", \"seg\": null, \"sub\": \"T\\u00edtulos e Val. Mob.\", \"mand\": \"T\\u00edtulos e Valores Mobili\\u00e1rios\", \"adm\": \"INTRAG DISTRIBUIDORA DE T\\u00cdTULOS E VALORES MOBILI\\u00c1RIOS LTDA\", \"vac\": null, \"inad\": null, \"gest\": \"ITA\\u00da UNIBANCO ASSET MANAGEMENT LTDA\", \"cls\": \"FIAGRO\", \"anx\": null, \"cmp\": {\"rf\": 6.7}, \"txg\": 0.0, \"cot\": 112101}"
+   "AGRX11": "ok  | ref=2026-10-01 vp=10.47 dy_mensal_%=[] bruto_cvm=[] | {\"tp\": \"Agro\", \"preco\": 7.66, \"pvp\": 0.73, \"dy\": null, \"liq\": 183, \"ref\": \"2026-10-01\", \"var12\": -5.2, \"vp6\": 0.9, \"rtd\": null, \"cnpj\": \"43951911000107\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"BANCO GENIAL S.A.\", \"vac\": null, \"inad\": null, \"gest\": \"EXES GESTORA DE RECURSOS LTDA\", \"cmp\": {\"cra\": 86.3, \"cpr\": 0.9, \"cf\": 12.7}, \"cot\": 19437}",
+   "AAZQ11": "ok  | ref=2026-10-01 vp=8.67 dy_mensal_%=[1.38, 1.53, 1.22, 1.21, 1.27, 1.21, 1.08, 0.96, 2.03, 1.07] bruto_cvm=[0.96, 2.03, 1.07] | {\"tp\": \"Agro\", \"preco\": 5.3, \"pvp\": 0.61, \"dy\": 25.4, \"liq\": 513, \"ref\": \"2026-10-01\", \"var12\": -33.0, \"vp6\": 0.8, \"rtd\": 14.0, \"cnpj\": \"44625826000111\", \"seg\": null, \"sub\": \"Outros\", \"mand\": null, \"adm\": \"XP INVESTIMENTOS CORRETORA DE C\\u00c2MBIO, T\\u00cdTULOS E VAL MOB S/A\", \"vac\": null, \"inad\": null, \"gest\": \"AZ QUEST AGRO LTDA.\", \"cmp\": {\"cra\": 71.6, \"cri\": 1.3, \"cpr\": 5.5, \"cf\": 21.6}, \"cot\": 29354}",
+   "RURA11": "ok  | ref=2026-10-01 vp=10.23 dy_mensal_%=[1.07, 1.07, 1.16, 1.16, 1.1, 1.07, 1.07, 1.07, 1.02, 0.87, 0.97] bruto_cvm=[1.02, 0.87, 0.97] | {\"tp\": \"Agro\", \"preco\": 7.31, \"pvp\": 0.71, \"dy\": 17.8, \"liq\": 2818, \"ref\": \"2026-10-01\", \"var12\": -10.5, \"vp6\": -0.4, \"rtd\": -10.9, \"cnpj\": \"42479593000160\", \"seg\": null, \"sub\": \"T\\u00edtulos e Val. Mob.\", \"mand\": \"T\\u00edtulos e Valores Mobili\\u00e1rios\", \"adm\": \"INTRAG DISTRIBUIDORA DE T\\u00cdTULOS E VALORES MOBILI\\u00c1RIOS LTDA\", \"vac\": null, \"inad\": null, \"gest\": \"ITA\\u00da UNIBANCO ASSET MANAGEMENT LTDA\", \"cmp\": {\"cra\": 53.8, \"cri\": 0.6, \"cpr\": 1.3, \"cf\": 44.2}, \"cot\": 112101}"
   },
   "novos_diag": {
    "por_subtipo": {
@@ -1579,6 +1579,7 @@
     ]
    }
   },
+  "robo_versao": "v6",
   "fiagro_cov": {
    "fundos": 327,
    "campos_preenchidos": {
@@ -4874,13 +4875,12 @@
    "vac": null,
    "inad": null,
    "gest": "SUNO GESTORA DE RECURSOS LTDA",
-   "cls": "Tijolo, Híbrido, Gestão Ativa, Multicategoria",
-   "anx": "O anexo normativo aplicável é o Anexo Normativo III da Resolução CVM nº 175",
    "cmp": {
-    "imv": 6.0,
-    "rf": 0.7
+    "cra": 54.8,
+    "cri": 1.2,
+    "cf": 37.9,
+    "imv": 6.0
    },
-   "txg": 0.0,
    "cot": 149461
   },
   "RZAT11": {
@@ -6407,15 +6407,12 @@
    "inq1": 17.6,
    "setor1": "Outros",
    "setor1p": 26.5,
-   "gest": "BTG P. AGRO L. FUNDO DE I. NAS C. P. DO A. - F. R. LIMITADA",
-   "cls": null,
-   "anx": null,
+   "gest": "BTG Pactual",
    "cmp": {
-    "imv": 67.2,
-    "vm": 14.9,
-    "rf": 0.3
+    "cra": 10.7,
+    "cf": 7.2,
+    "imv": 67.2
    },
-   "txg": 0.08,
    "cot": 35486
   },
   "AFHI11": {
@@ -6546,12 +6543,11 @@
    "vac": null,
    "inad": null,
    "gest": "GALAPAGOS CAPITAL",
-   "cls": null,
-   "anx": "O anexo normativo aplicável é o Anexo Normativo III da Resolução CVM nº 175",
    "cmp": {
-    "rf": 3.6
+    "cra": 50.3,
+    "cri": 23.7,
+    "cf": 25.8
    },
-   "txg": 0.0,
    "cot": 6236
   },
   "BBFO11": {
@@ -6972,10 +6968,9 @@
    "vac": null,
    "inad": null,
    "gest": "HIGH GESTAO E INVESTIMENTOS LTDA",
-   "cls": null,
-   "anx": null,
-   "cmp": null,
-   "txg": 0.0,
+   "cmp": {
+    "cf": 100.0
+   },
    "cot": 927
   },
   "RZAG11": {
@@ -6996,12 +6991,10 @@
    "vac": null,
    "inad": null,
    "gest": "RIZA GESTORA DE RECURSOS LTDA.",
-   "cls": null,
-   "anx": "ANEXO III",
    "cmp": {
-    "rf": 0.4
+    "cra": 89.5,
+    "cf": 10.5
    },
-   "txg": 0.0,
    "cot": 88387
   },
   "ZAVI11": {
@@ -7119,14 +7112,12 @@
    "inq1": 3.9,
    "setor1": "Agropecuária",
    "setor1p": 4.3,
-   "gest": "BTG P. TERRAS A. FUNDO DE I. NAS C. P. DO A. R. LIMITADA",
-   "cls": null,
-   "anx": null,
+   "gest": "BTG Pactual",
    "cmp": {
-    "imv": 59.4,
-    "rf": 0.6
+    "cra": 5.1,
+    "cf": 35.5,
+    "imv": 59.4
    },
-   "txg": 0.09,
    "cot": 10857
   },
   "SNCI11": {
@@ -7238,14 +7229,12 @@
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
    "vac": null,
    "inad": null,
-   "gest": "VALORA CRA FUNDO DE I. NAS C. P. A. - FIAGRO R. LIMITADA",
-   "cls": null,
-   "anx": null,
+   "gest": "Valora",
    "cmp": {
-    "vm": 2.7,
-    "rf": 1.5
+    "cra": 68.2,
+    "cpr": 5.5,
+    "cf": 23.5
    },
-   "txg": 0.08,
    "cot": 174125
   },
   "APTO11": {
@@ -7346,13 +7335,11 @@
    "vac": null,
    "inad": null,
    "gest": "FAR - FATOR ADMINISTRAÇÃO DE RECURSOS LTDA",
-   "cls": "Papel, Híbrido, Gestão Ativa, Outros",
-   "anx": null,
    "cmp": {
-    "fin": 0.1,
-    "rf": 36.0
+    "cra": 31.6,
+    "cri": 4.5,
+    "cf": 63.8
    },
-   "txg": 0.0,
    "cot": 12682
   },
   "EGAF11": {
@@ -7373,12 +7360,10 @@
    "vac": null,
    "inad": null,
    "gest": "ECO GESTÃO",
-   "cls": null,
-   "anx": null,
    "cmp": {
-    "rf": 0.6
+    "cra": 95.0,
+    "cf": 5.0
    },
-   "txg": 0.13,
    "cot": 12265
   },
   "MMVE11": {
@@ -7457,12 +7442,11 @@
    "vac": null,
    "inad": null,
    "gest": "XP VISTA ASSET MANAGEMENT LTDA.",
-   "cls": null,
-   "anx": null,
    "cmp": {
-    "rf": 5.9
+    "cra": 69.1,
+    "cri": 1.6,
+    "cf": 29.4
    },
-   "txg": 0.0,
    "cot": 91960
   },
   "PLCA11": {
@@ -7483,12 +7467,11 @@
    "vac": null,
    "inad": null,
    "gest": "PLURAL GESTÃO DE RECURSOS LTDA",
-   "cls": null,
-   "anx": "ANEXO III",
    "cmp": {
-    "rf": 15.8
+    "cra": 77.8,
+    "cri": 3.7,
+    "cf": 18.5
    },
-   "txg": 0.0,
    "cot": 2389
   },
   "CFII11": {
@@ -7527,14 +7510,12 @@
    "vac": null,
    "inad": null,
    "gest": "KINEA INVESTIMENTOS LTDA",
-   "cls": "FIAGRO",
-   "anx": null,
    "cmp": {
-    "fin": 2.7,
-    "lca": 2.7,
-    "rf": 4.3
+    "cra": 63.8,
+    "cri": 7.6,
+    "cpr": 11.6,
+    "cf": 14.3
    },
-   "txg": 0.09,
    "cot": 92881
   },
   "CXCI11": {
@@ -7611,14 +7592,12 @@
    "vac": null,
    "inad": null,
    "gest": "FG/A GESTORA DE RECURSOS LTDA",
-   "cls": "SIM",
-   "anx": null,
    "cmp": {
-    "fin": 5.2,
-    "lca": 5.2,
-    "rf": 4.7
+    "cra": 63.6,
+    "cri": 2.9,
+    "cpr": 27.8,
+    "cf": 0.5
    },
-   "txg": 0.0009,
    "cot": 49400
   },
   "KCRE11": {
@@ -7659,12 +7638,11 @@
    "vac": null,
    "inad": null,
    "gest": "Vectis Capital Solutions",
-   "cls": "FIAGRO",
-   "anx": null,
    "cmp": {
-    "rf": 6.4
+    "cra": 94.2,
+    "cri": 2.8,
+    "cf": 3.0
    },
-   "txg": 0.01,
    "cot": 9518
   },
   "RPRI11": {
@@ -7704,13 +7682,12 @@
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
    "vac": null,
    "inad": null,
-   "gest": "CAPITANIA AGRO S. FUNDO DE I. NAS C. P. DO A. R. LIMITADA",
-   "cls": null,
-   "anx": null,
+   "gest": "Capitânia",
    "cmp": {
-    "rf": 22.8
+    "cra": 66.9,
+    "cri": 9.4,
+    "cf": 23.7
    },
-   "txg": 0.08,
    "cot": 21107
   },
   "BBGO11": {
@@ -7731,14 +7708,10 @@
    "vac": null,
    "inad": null,
    "gest": "BB GESTAO DE RECURSOS DTVM S.A.",
-   "cls": "FIAGRO",
-   "anx": null,
    "cmp": {
-    "fin": 4.9,
-    "lca": 4.7,
-    "rf": 49.2
+    "cra": 94.2,
+    "cf": 0.9
    },
-   "txg": 0.04,
    "cot": 11384
   },
   "LSAG11": {
@@ -7759,12 +7732,10 @@
    "vac": null,
    "inad": null,
    "gest": "LESTE FINANCIAL SERVICES GESTÃO DE RECURSOS LTDA.",
-   "cls": null,
-   "anx": "ANEXO III",
    "cmp": {
-    "rf": 1.8
+    "cra": 89.8,
+    "cf": 10.2
    },
-   "txg": 0.0,
    "cot": 2471
   },
   "IAAG11": {
@@ -7785,12 +7756,11 @@
    "vac": null,
    "inad": null,
    "gest": "INTER ASSET GESTÃO DE RECURSOS LTDA",
-   "cls": null,
-   "anx": "Anexo Normativo I",
    "cmp": {
-    "rf": 7.0
+    "cra": 91.9,
+    "cpr": 3.2,
+    "cf": 4.8
    },
-   "txg": 0.0,
    "cot": 15750
   },
   "KNPR11": {
@@ -7895,12 +7865,10 @@
    "vac": null,
    "inad": null,
    "gest": "JGP GESTÃO DE CREDITO LTDA",
-   "cls": null,
-   "anx": null,
    "cmp": {
-    "rf": 5.0
+    "cra": 92.6,
+    "cf": 7.4
    },
-   "txg": 0.08,
    "cot": 5391
   },
   "DCRA11": {
@@ -7921,12 +7889,10 @@
    "vac": null,
    "inad": null,
    "gest": "DEVANT ASSET INVESTIMENTOS LTDA",
-   "cls": null,
-   "anx": null,
    "cmp": {
-    "rf": 36.4
+    "cra": 84.5,
+    "cf": 15.5
    },
-   "txg": 0.07,
    "cot": 13797
   },
   "MANA11": {
@@ -8094,12 +8060,11 @@
    "vac": null,
    "inad": null,
    "gest": "EXES GESTORA DE RECURSOS LTDA",
-   "cls": null,
-   "anx": "ANEXO III",
    "cmp": {
-    "rf": 30.3
+    "cra": 86.3,
+    "cpr": 0.9,
+    "cf": 12.7
    },
-   "txg": 0.0,
    "cot": 19437
   },
   "TRXY11": {
@@ -8181,13 +8146,9 @@
    "ix_ipca": 100.0,
    "inq1": 100.0,
    "gest": "TANE CAPITAL LTDA",
-   "cls": null,
-   "anx": null,
    "cmp": {
-    "imv": 100.0,
-    "rf": 3.2
+    "imv": 100.0
    },
-   "txg": 0.05,
    "cot": 16
   },
   "AAZQ11": {
@@ -8208,12 +8169,12 @@
    "vac": null,
    "inad": null,
    "gest": "AZ QUEST AGRO LTDA.",
-   "cls": null,
-   "anx": null,
    "cmp": {
-    "rf": 7.3
+    "cra": 71.6,
+    "cri": 1.3,
+    "cpr": 5.5,
+    "cf": 21.6
    },
-   "txg": 0.0,
    "cot": 29354
   },
   "AROA11": {
@@ -8353,13 +8314,11 @@
    "vac": null,
    "inad": null,
    "gest": "GREENWICH GESTÃO DE RECURSOS LTDA",
-   "cls": null,
-   "anx": null,
    "cmp": {
-    "vm": 1.2,
-    "rf": 27.5
+    "cra": 74.2,
+    "cri": 3.3,
+    "cf": 21.3
    },
-   "txg": 0.05,
    "cot": 2103
   },
   "CPSH11": {
@@ -8407,13 +8366,12 @@
    "adm": "BTG PACTUAL SERVICOS FINANCEIROS S/A DTVM",
    "vac": null,
    "inad": null,
-   "gest": "SPARTA FIAGRO FUNDO DE I. NAS CADEIAS P. A. R. LIMITADA",
-   "cls": null,
-   "anx": null,
+   "gest": "Sparta",
    "cmp": {
-    "fin": 2.3
+    "cra": 95.3,
+    "cri": 1.2,
+    "cpr": 1.2
    },
-   "txg": 0.08,
    "cot": 10784
   },
   "CPOF11": {
@@ -8529,13 +8487,9 @@
    "vac": 0.0,
    "inad": 0.0,
    "gest": "TANE CAPITAL LTDA.",
-   "cls": null,
-   "anx": null,
    "cmp": {
-    "imv": 100.0,
-    "rf": 1.3
+    "imv": 100.0
    },
-   "txg": 0.04,
    "cot": 129
   },
   "BLOG11": {
@@ -8663,12 +8617,10 @@
    "vac": null,
    "inad": null,
    "gest": "KINEA INVESTIMENTOS LTDA",
-   "cls": "FIAGRO",
-   "anx": null,
    "cmp": {
-    "rf": 2.0
+    "cra": 76.0,
+    "cf": 24.0
    },
-   "txg": 0.17,
    "cot": 3365
   },
   "KDOL11": {
@@ -8689,12 +8641,9 @@
    "vac": null,
    "inad": null,
    "gest": "KINEA INVESTIMENTOS LTDA",
-   "cls": "FIAGRO",
-   "anx": null,
    "cmp": {
-    "rf": 2.2
+    "cf": 100.0
    },
-   "txg": 0.08,
    "cot": 1496
   },
   "SAPI11": {
@@ -8797,12 +8746,10 @@
    "vac": null,
    "inad": null,
    "gest": "NEX GESTAO",
-   "cls": null,
-   "anx": null,
    "cmp": {
-    "rf": 2.3
+    "cra": 45.7,
+    "cf": 54.3
    },
-   "txg": 0.08,
    "cot": 666
   },
   "ZAVC11": {
@@ -9122,13 +9069,10 @@
    "vac": null,
    "inad": null,
    "gest": "SUNO GESTORA DE RECURSOS LTDA",
-   "cls": "Tijolo, Híbrido, Gestão Ativa, Multicategoria",
-   "anx": "O anexo normativo aplicável é o Anexo Normativo III da Resolução CVM nº 175",
    "cmp": {
-    "imv": 49.4,
-    "rf": 0.8
+    "cra": 50.6,
+    "imv": 49.4
    },
-   "txg": 0.0,
    "cot": 17037
   },
   "HGBL11": {
@@ -9993,13 +9937,11 @@
    "adm": null,
    "vac": null,
    "inad": null,
-   "gest": "BTG PACTUAL CRÉDITO AGRÍCOLA FIAGRO R. LIMITADA",
-   "cls": null,
-   "anx": null,
+   "gest": "BTG Pactual",
    "cmp": {
-    "rf": 13.5
+    "cra": 23.9,
+    "cf": 76.1
    },
-   "txg": 0.08,
    "cot": 4202
   },
   "RURA11": {
@@ -10020,12 +9962,12 @@
    "vac": null,
    "inad": null,
    "gest": "ITAÚ UNIBANCO ASSET MANAGEMENT LTDA",
-   "cls": "FIAGRO",
-   "anx": null,
    "cmp": {
-    "rf": 6.7
+    "cra": 53.8,
+    "cri": 0.6,
+    "cpr": 1.3,
+    "cf": 44.2
    },
-   "txg": 0.0,
    "cot": 112101
   },
   "ROCA11": {
@@ -10045,13 +9987,11 @@
    "adm": null,
    "vac": null,
    "inad": null,
-   "gest": "CERES RENDA AGRO FUNDO DE I. NAS C. P. DO A. R. LIMITADA",
-   "cls": null,
-   "anx": null,
+   "gest": "Ceres",
    "cmp": {
-    "rf": 0.4
+    "cra": 92.3,
+    "cf": 7.7
    },
-   "txg": 0.08,
    "cot": 449
   }
  },
