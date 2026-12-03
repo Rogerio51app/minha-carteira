@@ -1,688 +1,675 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Minha carteira</title>
-<style>
-:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#6b7683;--pr:#0b6e4f;--pr2:#e3f4ed;--ok:#0b8a4f;--wa:#b7791f;--ba:#c0392b;--bd:#e2e6ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#1a222d;--tx:#e8edf3;--mu:#97a3b1;--pr:#3ccf91;--pr2:#17332a;--ok:#3ccf91;--wa:#f0b429;--ba:#ff6b5b;--bd:#2a3441}}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,Segoe UI,Roboto,sans-serif}
-.w{max-width:760px;margin:0 auto;padding:14px}
-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:6px 0 14px}
-h1{margin:0;font-size:1.7rem;color:var(--pr)}header span{color:var(--mu);font-size:.95rem}
-h2{font-size:1.1rem;margin:0 0 8px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.m{background:var(--pr2);border-radius:10px;padding:10px}.m>b{display:block;font-size:1.25rem}.g3{display:grid;grid-template-columns:1.9fr 1fr 1fr;gap:8px}.g3b{grid-template-columns:1fr 1fr .8fr}.g3 .m{padding:8px;min-width:0}.g3 .m>b{font-size:clamp(.85rem,3.9vw,1.15rem);white-space:nowrap}.g3 .m small{display:block;font-size:.72rem;line-height:1.15}.g3 button{padding:6px 4px;font-size:.8rem}.m small{color:var(--mu)}
-.big{grid-column:1/-1}
-.bt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-button,.btn{font:inherit;border:0;border-radius:12px;padding:14px 8px;background:var(--pr);color:#fff;font-weight:600;cursor:pointer}
-button.s{background:var(--pr2);color:var(--pr)}button.d{background:transparent;color:var(--ba);padding:6px}
-.bt button{font-size:1.02rem;padding:18px 8px}
-input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
-label{display:block;font-size:.85rem;color:var(--mu);margin-top:8px}
-.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd)}
-.r:last-child{border:0}.t{padding:2px 9px;border-radius:99px;font-size:.8rem;font-weight:700;color:#fff}
-.ok{background:var(--ok)}.wa{background:var(--wa)}.ba{background:var(--ba)}
-.bar{height:8px;border-radius:5px;background:var(--bd);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--pr)}
-.v{display:none}.v.on{display:block}.mu{color:var(--mu);font-size:.9rem}
-.vd{padding:12px;border-radius:12px;font-weight:700;margin-bottom:10px}
-</style></head><body><div class="w">
-<header><h1>Minha carteira</h1><span>By Rogério Moraes - investimentos</span></header>
+# Robo gratuito: baixa dados oficiais (CVM e B3) e gera data/mercado.json
+import io, re, csv, json, zipfile, datetime as dt, requests
 
-<div id="home" class="v on">
-<div class="card"><h2>Resumo da carteira</h2><div class="g3" id="res"></div></div><div class="card"><h2>Dividendos</h2><div class="g3 g3b" id="dm"></div></div><div class="card"><h2>Qualidade da carteira</h2><div style="display:flex;gap:10px"><button onclick="go('bh')" style="flex:1">📊 Buy and Hold</button><div id="nq" style="display:none;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px 12px;text-align:center;font-size:.8rem;line-height:1.25;min-width:118px"></div></div><div id="cn" style="margin-top:10px"></div></div>
-<div id="al"></div>
-<button class="s" onclick="go('ge')" style="width:100%;margin-bottom:12px">⚙️ Dados e sincronização</button>
-<div id="inf" class="mu" style="font-size:.85rem;line-height:1.55"></div>
-</div>
+HOJE = dt.date.today()
+ISIN2T = {}
+NOMES = {}
 
-<div id="bh" class="v"><button class="s" onclick="go('home')">← Voltar</button><div class="card" style="margin-top:12px"><h2>Buy and Hold: qualidade da carteira</h2><div id="bhr"></div></div></div>
+def norm(x):
+    import unicodedata
+    x = unicodedata.normalize("NFD", x.upper())
+    return re.sub(r"[^A-Z0-9]", "", "".join(c for c in x if not unicodedata.combining(c)))
+TICKER_CNPJ = {"RURA11": "42.479.593/0001-60"}
+MEUS = ["AAZQ11","AGRX11","CPTR11","FGAA11","GARE11","GGRC11","LIFE11","MANA11","MCRE11","RURA11","RZAG11","SNEL11","VGIA11","WHGR11","XPCA11"]
+ST = {}
+FX_DADOS = {}
 
-<div id="re" class="v"><button class="s" onclick="go('home')">← Voltar</button><div class="card" style="margin-top:12px"><h2>Reinvestir meus dividendos</h2>
-<p id="rvh" class="mu" style="margin:0 0 8px"></p><label>Quanto você tem para investir (R$)</label><input id="vl" type="text" inputmode="decimal" placeholder="Ex.: 1500,00">
-<button style="width:100%;margin-top:10px" onclick="reinv()">Analisar</button><div id="rer" style="margin-top:12px"></div></div></div>
+def baixar(url):
+    r = requests.get(url, timeout=300, headers={"User-Agent": "Mozilla/5.0"})
+    r.raise_for_status()
+    return r.content
 
-<div id="op" class="v"><button class="s" onclick="go('home')">← Voltar</button><div class="card" style="margin-top:12px"><h2>Oportunidades (ranking)</h2><div id="opn"></div><div id="opr"></div></div></div>
+def num(x):
+    try:
+        return float(str(x).replace(",", "."))
+    except Exception:
+        return None
 
-<div id="dv" class="v"><button class="s" onclick="go('home')">← Voltar</button><div class="card" style="margin-top:12px"><h2>Dividendos: mês anterior x mês atual</h2><div class="g" id="dv2"></div></div></div>
-<div id="gd" class="v"><button class="s" onclick="go('bh')">← Voltar</button><div class="card" style="margin-top:12px"><h2>ℹ️ Como o app avalia a sua carteira</h2>
-<p class="mu">Tudo que o app indica (Buy and Hold, Reinvestir e Oportunidades) usa os mesmos critérios abaixo.</p>
-<h2 style="margin-top:14px">A nota de 0 a 100</h2>
-<p>Soma de quatro partes: <b>P/VP</b> (até 30), <b>DY 12m</b> (até 30), <b>vacância e renda</b> (até 20: vacância e inadimplência dos imóveis para fundos de tijolo, quando a CVM informa; senão, sinais indiretos de renda e patrimônio) e <b>liquidez</b> (até 20). Verde: 75 ou mais. Amarelo: 60 a 74. Vermelho: abaixo de 60.</p>
-<h2 style="margin-top:14px">Indicadores e faixas ideais</h2>
-<p><b>P/VP (ideal 0,80 a 1,05).</b> Preço da cota dividido pelo valor patrimonial. Abaixo de 1 você compra com desconto. Muito abaixo de 0,80 o mercado está desconfiando (inadimplência, ativos ruins), então investigue o motivo. Acima de 1,05 você paga ágio.</p>
-<p><b>DY 12m (ideal 10% a 20%).</b> Quanto o fundo pagou nos últimos 12 meses em relação à cotação. Abaixo de 10% rende pouco. Acima de 20% costuma indicar que o mercado cobra um prêmio de risco ou que o pagamento pode não se sustentar. Com asterisco (*), o app calculou pelo que você recebeu por cota.</p>
-<p><b>Liquidez diária (ideal a partir de R$ 500 mil).</b> Quanto o fundo negocia por dia. Se for baixa, fica difícil vender sem derrubar o preço.</p>
-<p><b>Vacância e inadimplência (sinais indiretos).</b> Esses dois números ficam nos relatórios gerenciais em PDF, que o app não consegue ler sozinho. Por isso ele olha o que esses problemas costumam causar, em dados oficiais da CVM. <b>R (renda):</b> os proventos por cota dos últimos 3 meses comparados aos 3 anteriores. Se caíram mais de 10%, fica vermelho. <b>P (patrimônio):</b> o valor patrimonial da cota em 6 meses. Se caiu mais de 3%, fica vermelho (provisões por calote ou reavaliação de imóveis). Cada um vale até 10 pontos na nota. Vermelho não prova que há vacância ou calote, só indica onde investigar. Cinza = ainda sem dados suficientes. <b>Fundos de tijolo:</b> quando o informe trimestral da CVM traz a vacância dos imóveis de renda, ela vale até 20 pontos (até 5%: 20; até 10%: 16; até 20%: 8; acima: 0). Inadimplência acima de 2% tira 3 pontos e acima de 5% tira 6. O app nunca usa um número só para melhorar a nota: se renda ou patrimônio estiverem vermelhos, o teto é o dos sinais. Vacância de shoppings que a CVM grava errada (95% ou mais) é descartada. Quem fica vermelho ganha um aviso na tela Atenção, com os passos para ler o relatório gerencial.</p>
-<p><b>Alertas de tijolo e papel.</b> Cada alerta tem um cartão em Atenção dizendo o que fazer: vacância acima de 20% ou inadimplência acima de 5%; mais de 40% da receita com contratos vencendo em 12 meses; mais de 40% da receita em um só setor; mais de 60% do tijolo em um subtipo; mais de 70% da receita do tijolo em um só indexador; e, nos fundos de papel, um único ativo acima de 20% do fundo. Quando há candidatos que corrigem o problema e passam em todos os filtros, o cartão os cita pelo nome.</p>
-<p><b>Descontos na nota da carteira (tijolo e papel).</b> Além dos descontos de concentração e do indexador do crédito: indexador do tijolo acima de 70% da receita dos contratos tira 1 ponto a cada 5 pontos percentuais acima (máx. 3); um subtipo acima de 60% do tijolo (com 3 ou mais fundos de tijolo) tira 1 ponto a cada 10 pontos percentuais acima (máx. 3); contratos vencendo em 12 meses acima de 40%, um só setor acima de 40% ou um só ativo acima de 20% do fundo de papel tiram 1 ponto a cada 2 pontos percentuais de patrimônio, ponderados pela gravidade (máx. 3). O desconto total é limitado a 20 pontos. Em Buy and Hold, a caixa Onde a carteira perde pontos mostra cada desconto, quanto aportar para recuperá-lo e os candidatos que ajudam.</p>
-<p><b>Faixas da nota da carteira.</b> Ruim: 0 a 59 · Boa: 60 a 74 · Ótima: 75 a 84 (a meta de 75 é a entrada nesta faixa) · Excelente: 85 ou mais. Boa significa ativos bons com algum limite de concentração estourado; Ótima, ativos bons e descontos pequenos; Excelente exige média dos ativos de 85 ou mais e praticamente nenhum desconto. Quando o app ganha um critério novo, a nota pode cair sem a carteira ter piorado: o relatório de versões registra cada mudança de régua.</p>
-<p><b>Metas sem desconto.</b> O tijolo deve ter pelo menos 25% do patrimônio. Enquanto estiver abaixo, o app mostra a meta em Buy and Hold e um cartão em Atenção com o valor a aportar e os candidatos, mas não tira pontos da nota: os aportes fora de crédito que recuperam os pontos de crédito levam o tijolo à meta ao mesmo tempo.</p>
-<p><b>Outras metas mínimas (sem desconto).</b> Crédito imobiliário (papel) com pelo menos 10% do patrimônio e pelo menos 4 fontes de risco com 5% ou mais cada (agro, papel, híbrido, tijolo, energia). Não há mínimo para Fiagros, híbridos nem energia: eles já são limitados pelos tetos de 50% por fonte e 60% de crédito. A tabela Composição e metas, em Buy and Hold, mostra todos os limites de uma vez. O Histórico da nota, logo abaixo, registra a nota a cada dia e versão do app e explica se a mudança veio da carteira, do mercado ou de um critério novo.</p>
-<p><b>Gestoras e devedores ou inquilinos.</b> A CVM não informa esses dados, então o pedido de análise passou a pedir a gestora e os três maiores devedores (papel, híbrido, agro) ou inquilinos (tijolo). O app lê as linhas "Gestora" e "Maiores devedores ou inquilinos" da resposta, soma pelos pesos da carteira e mostra a caixa Gestoras e devedores em Buy and Hold. Limites sugeridos, sem desconto de pontos: uma gestora até 25% do patrimônio e um devedor ou inquilino até 3% da carteira (peso do fundo × participação do devedor no fundo).</p>
-<p><b>Preço 12m.</b> Variação do preço da cota em 12 meses (sem contar dividendos). Verde se positiva. Queda forte pode ser o mercado reprecificando o risco. É informativo e não entra na nota.</p><p><b>Estab.</b> Regularidade dos proventos mensais nos últimos meses. Verde: regulares. Laranja: um pico ou um mês bem abaixo do normal (pode ser pagamento extraordinário e distorcer o DY). Vermelho: proventos irregulares. Cinza: sem série mensal do robô. Informativo, não entra na nota.</p><p><b>Fonte de risco.</b> Agrupa os ativos pelo que sustenta o rendimento: crédito agro (Fiagros), crédito imobiliário (papel), híbridos com crédito, tijolo (renda urbana e logística) e energia solar. Mostra quanto da carteira depende de cada fonte. Acima de 50% em uma única fonte, o app avisa e desconta pontos da nota da carteira: cerca de 1 ponto a cada 2 pontos percentuais acima do limite (mínimo 1, máximo 10). A soma de crédito (agro, papel e híbridos com crédito) tem limite sugerido de 60%, com desconto de cerca de 1 ponto a cada 3 pontos percentuais acima (máximo 8). O desconto total pela concentração nunca passa de 15 pontos. Os limites vêm de referências de mercado (carteiras recomendadas costumam ter de 30% a 50% em papel) e não de um padrão oficial. Vale para fonte de risco e para tipo (FII ou Agro); o maior excesso é o que conta. Você pode ajustar a classificação de cada ativo em "Ajustar classificação dos ativos".</p><p><b>Próximo passo.</b> Na tela inicial, o app resume o que fazer: quanto falta aportar fora de crédito para sair dos limites e quais ativos da carteira são os melhores destinos agora. A tela Reinvestir aceita qualquer valor e mostra o efeito da compra na concentração.</p><p><b>Indexadores.</b> Quando você registra a análise do relatório gerencial com as linhas Indexador principal e Indexadores (o pedido de análise já pede isso), o app soma a exposição da carteira de crédito a CDI, IPCA, IGP-M, pré-fixado e outros, pelos pesos dos ativos. Se um indexador passar de 70% do crédito analisado (e as análises cobrirem pelo menos metade do crédito), a nota da carteira perde de 1 a 5 pontos.</p><p><b>Retorno 12m.</b> Estimativa do retorno total em 12 meses: DY de 12 meses somado à variação do preço da cota. Mostra se os proventos compensaram a queda (ou a alta) da cota. É uma aproximação, sem reinvestimento. Informativo, não entra na nota.</p>
-<p><b>Preço médio (PM) e vs PM.</b> PM é quanto você pagou em média por cota. O <b>vs PM</b> compara a cotação de hoje com o PM e mostra o seu resultado em cada cota, sem contar os dividendos. Verde = lucro, vermelho = prejuízo. Ele <b>não mede a qualidade do fundo</b>. Serve para duas coisas: a regra de <b>não indicar venda no prejuízo</b> e lembrar que lucro na venda de FII paga 20% de imposto.</p>
-<p><b>Peso do ativo.</b> Parte do patrimônio em cada ativo. A faixa ideal vai de metade até uma vez e meia a divisão igual (com 15 ativos: de 3,3% a 10%), limitada a 15%. Muito acima concentra risco, muito abaixo é uma posição que quase não influencia o resultado.</p>
-<h2 style="margin-top:14px">Regras da carteira</h2>
-<p>Mínimo de 8 ativos. Nenhum tipo (FII ou Agro) acima de 50% do patrimônio. Nunca indicar venda de ativo abaixo do seu preço médio.</p>
-<h2 style="margin-top:14px">Preço de venda</h2><p>Quando o app indica avaliar, manter ou reduzir um ativo, o aviso traz uma calculadora: você digita a cotação de agora e o lucro líquido que quer. O app calcula o preço mínimo para não ter prejuízo e o preço da ordem limitada que entrega esse lucro, já descontando custo de venda (0,05%, estimativa) e imposto de 20% sobre o ganho. Ele não prevê o preço: mostra o que precisa acontecer para você atingir o seu objetivo.</p>
-<h2 style="margin-top:14px">Como cada botão usa isso</h2>
-<p><b>Buy and Hold:</b> dá a nota da carteira (média ponderada pelos pesos) e aponta o que precisa de atenção: notas baixas, pesos fora da faixa, tipo concentrado, poucos ativos.</p>
-<p><b>Reinvestir meus dividendos:</b> escolhe até 3 ativos seus que <b>não tenham nenhum aviso de atenção</b> (nota baixa, peso acima da meta, proventos ou patrimônio em queda), sem ágio e fora do tipo que já pesa mais de 50%. Se não houver 3 nessas condições, completa com ativos novos da lista de Oportunidades e explica o motivo de cada um. Ativo com aviso de atenção nunca é indicado para compra. Também não são indicados fundos com P/VP abaixo de 0,80 ou DY acima de 20%.</p>
-<p><b>Oportunidades:</b> varre os fundos da B3 com cota de R$ 5 a R$ 13, liquidez a partir de R$ 500 mil e P/VP até 1,15. Só indica os de nota igual ou maior que a média da sua carteira e dá preferência ao tipo que está faltando.</p>
-<p class="mu">Os números vêm de dados oficiais (CVM e B3), atualizados pelo robô. Isto é uma ferramenta de apoio e não uma recomendação de investimento.</p></div></div>
-<div id="hs" class="v"><button class="s" onclick="go('ma')">← Voltar</button><div class="card" style="margin-top:12px"><h2>📜 Histórico de compras e vendas</h2><div id="hsr"></div></div></div>
-<div id="iv" class="v"><button class="s" onclick="go('at')">← Voltar</button><div class="card" style="margin-top:12px"><h2>📚 Histórico de investigações</h2><div id="ivr"></div></div></div>
-<div id="ma" class="v"><button class="s" onclick="go('home')">← Voltar</button><div class="card" style="margin-top:12px"><h2>📦 Meus ativos</h2><div id="mar"></div></div></div>
-<div id="rl" class="v"><button class="s" onclick="go('home')">← Voltar</button><h2 style="margin-top:12px">📄 Relatórios que o app precisa</h2><div id="rlr"></div></div>
-<div id="at" class="v"><button class="s" onclick="go('home')">← Voltar</button><h2 style="margin-top:12px">⚠️ Atenção: o que fazer</h2><div id="atb"></div><div id="atr"></div></div>
-<div id="ge" class="v"><button class="s" onclick="go('home')">← Voltar</button>
-<div class="card" style="margin-top:12px"><h2>Sincronizar notebook e celular</h2><p class="mu">Mantém os dois aparelhos iguais, sozinho. Preencha uma vez em cada aparelho.</p><label>Repositório privado (usuario/nome)</label><input id="syr" placeholder="usuario/repositorio"><label>Token do GitHub</label><input id="syt" type="password"><button style="width:100%;margin-top:10px" onclick="sy()">Salvar e sincronizar</button><button class="s" style="width:100%;margin-top:8px" onclick="tst()">Testar conexão (diagnóstico)</button><button class="s" style="width:100%;margin-top:8px" onclick="est()">Ver estado dos dados</button><p id="sy" class="mu"></p></div>
-<div class="card"><h2>Backup e troca de aparelho</h2><p class="mu">Alternativa manual, caso a sincronização falhe: para levar os dados ao outro aparelho, copie o código abaixo e cole no outro, em “Restaurar”.</p>
-<button class="s" style="width:100%" onclick="bk()">Gerar código de backup</button><textarea id="bx" rows="3" style="margin-top:8px"></textarea><button class="s" style="width:100%;margin-top:8px" onclick="rs()">Restaurar a partir do código</button><button class="s" style="width:100%;margin-top:8px" onclick="bkDown()">💾 Baixar cópia de segurança (arquivo)</button><button class="s" style="width:100%;margin-top:8px" onclick="bkUndo()">↩️ Desfazer a última atualização vinda da nuvem</button><p class="mu" style="margin-top:8px">Backup automático: uma vez por dia, antes de sobrescrever a nuvem, o app guarda uma cópia na pasta <b>backup</b> do repositório (as últimas 14). Para recuperar uma delas, abra o arquivo no GitHub, copie o conteúdo e cole em <b>carteira.json</b>.</p></div></div>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script>
-var K="mcart1",S={a:[],d:[],c:[]};
-try{var z=localStorage.getItem(K);if(z)S=JSON.parse(z)}catch(e){}
-var CF={},lj="",tm=null;try{CF=JSON.parse(localStorage.getItem("mcsync")||"{}")}catch(e){}
-function sj(){return JSON.stringify(S,function(k,v){if(k=="upd"||k=="f"||k=="c"||k=="cd"||k=="dy2"||k=="price"||k=="pvp"||k=="liq"||k=="var12"||k=="dyi"||k=="cnpj"||k=="vp6"||k=="rtd"||k=="rtd2"||(k=="dy"&&!this.dyM))return undefined;return v})}
-function mg(A,B){var bp=(B.imp&&B.imp.p)||"",ap=(A.imp&&A.imp.p)||"",wB=bp>ap||(bp==ap&&(B.upd||"")>(A.upd||"")),M={};[A.d||[],B.d||[]].forEach(function(L,li){L.forEach(function(e){if(e.tr&&((li==1)!=wB))return;var k=e.t+"|"+e.dt+"|"+e.v.toFixed(2),o=M[k];if(o){if(o.pc==null&&e.pc!=null)o.pc=e.pc}else M[k]=JSON.parse(JSON.stringify(e))})});return Object.keys(M).map(function(k){return M[k]})}
-function sv(){var j=sj();if(j!=lj){lj=j;S.upd=new Date().toISOString();clearTimeout(tm);tm=setTimeout(push,2500)}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-lj=sj();
-function gh(m,b){return fetch("https://api.github.com/repos/"+CF.rp+"/contents/carteira.json",{method:m,headers:{Authorization:"Bearer "+CF.tk},body:b?JSON.stringify(b):undefined})}
-function mgNh(a,b){var M={};(a||[]).concat(b||[]).forEach(function(e){var k=e.d+"|"+e.v,o=M[k];if(!o||(e.t||"")>(o.t||""))M[k]=e});return Object.keys(M).map(function(k){return M[k]}).sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:(x.v<y.v?-1:1)}).slice(-60)}
-function nhRec(){if(!M.fundos||!S.a||!S.a.length)return;var w=pesos(),d=perdas(w),pn=d.pn,hj=new Date().toISOString().slice(0,10),e={d:hj,v:VER,n:d.nf,r:d.raw,p:pn.p,k:[pn.p1,pn.p2,pn.p3,pn.p4,pn.p5,pn.p6],a:S.a.length,t:new Date().toISOString()};
- S.nh=S.nh||[];if(!S.nh.length){S.nh=[{d:"2026-11-28",v:"22/11-ad",n:66,r:81,p:15,k:[7,8,0,0,0,0],a:15,h:1,t:"2026-11-28"},{d:"2026-12-01",v:"22/11-ag",n:63,r:81,p:18,k:[7,8,0,3,0,0],a:15,h:1,t:"2026-12-01"}]}
- var i=-1;S.nh.forEach(function(z,j){if(z.d==hj&&z.v==VER)i=j});
- if(i<0)S.nh.push(e);else{var z=S.nh[i];if(z.n==e.n&&z.r==e.r&&z.p==e.p&&z.a==e.a&&z.k.join()==e.k.join())return;S.nh[i]=e}
- S.nh=mgNh(S.nh,[]);sv()}
-function nhBox(){var L=(S.nh||[]).slice(-8),NM=["concentração","crédito","indexador do crédito","indexador do tijolo","subtipo do tijolo","contratos, setor ou ativo"],fd=function(s){return s.slice(8,10)+"/"+s.slice(5,7)};if(L.length<1)return"";
- var rows=L.map(function(e,i){var pv=i>0?L[i-1]:null,nb=nfBand(e.n),ch="",cs="";if(pv){var dn=e.n-pv.n,ps=[];if(e.r!=pv.r)ps.push("média dos ativos: "+(e.r>pv.r?"+":"")+(e.r-pv.r));var ef=function(k){return [Math.min(15,(k[0]||0)+(k[1]||0)),k[2]||0,k[3]||0,k[4]||0,k[5]||0]},NE=["concentração e crédito (juntos, limitados a 15)","indexador do crédito","indexador do tijolo","subtipo do tijolo","contratos, setor ou ativo"],a1=ef(e.k),a0=ef(pv.k);a1.forEach(function(v,j){var dk=v-a0[j];if(dk)ps.push("desconto de "+NE[j]+": "+(dk>0?"−"+dk:"+"+(-dk))+" na nota")});ch=(dn>0?"+":"")+dn;cs=dn==0&&!ps.length?"sem mudança":ps.join("; ")+(ps.length?(e.v!=pv.v?" · a versão do app mudou: pode incluir critério novo":" · carteira ou mercado"):"")}return '<tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:6px">'+fd(e.d)+'<br><small class="mu">'+e.v+(e.h?" · informado":"")+'</small></td><td><b>'+e.n+'</b><br><small class="mu">'+nb.k+'</small></td><td style="text-align:left;font-size:.74rem;color:var(--mu)">'+(ch?'<b style="color:var(--'+(ch.charAt(0)=="-"?"ba":ch=="0"?"mu":"ok")+')">'+ch+'</b> '+cs:"primeiro registro")+'</td></tr>'}).reverse().join("");
- return '<h2 style="margin-top:14px">Histórico da nota</h2><div style="overflow-x:auto"><table style="min-width:340px;width:100%;border-collapse:collapse;font-size:.82rem"><tr class="mu" style="text-align:right;font-size:.72rem"><th style="text-align:left;padding:4px 6px">Data e versão</th><th>Nota</th><th style="text-align:left">O que mudou</th></tr>'+rows+'</table></div><p class="mu" style="margin:6px 0 0">A nota pode cair quando o app ganha um critério novo, sem a carteira ter piorado. Aqui você vê, a cada mudança, se o motivo foi a carteira ou o mercado, ou um critério novo.</p>'}
-function bkLocal(){if(!S.a||!S.a.length)return;try{localStorage.setItem("mcbkL",JSON.stringify({t:new Date().toISOString(),s:S}))}catch(e){}}
-function bkUndo(){var z=null;try{z=localStorage.getItem("mcbkL")}catch(e){}if(!z){syst("Não há cópia local anterior para restaurar.");return}var o=JSON.parse(z);if(!confirm("Restaurar o estado que este aparelho tinha antes da última atualização vinda da nuvem ("+o.t.slice(0,16).replace("T"," ")+")? O estado atual será substituído."))return;S=o.s;S.upd=new Date().toISOString();lj="";sav();if(M.fundos)aplica();home();syst("Estado anterior restaurado. Ele será enviado à nuvem.");push()}
-function bkDown(){var b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="minha-carteira-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();document.body.removeChild(a);syst("Cópia de segurança baixada.")}
-function bkPrune(){var H={Authorization:"Bearer "+CF.tk};return fetch("https://api.github.com/repos/"+CF.rp+"/contents/backup",{headers:H}).then(function(r){return r.ok?r.json():[]}).then(function(L){if(!Array.isArray(L))return;L=L.filter(function(f){return /^carteira-\d{4}-\d{2}-\d{2}\.json$/.test(f.name)}).sort(function(a,b){return a.name<b.name?-1:1});var ex=L.slice(0,Math.max(0,L.length-14));return ex.reduce(function(p,f){return p.then(function(){return fetch("https://api.github.com/repos/"+CF.rp+"/contents/backup/"+f.name,{method:"DELETE",headers:H,body:JSON.stringify({message:"limpeza de backup",sha:f.sha})})})},Promise.resolve())}).catch(function(){})}
-function bkCloud(g){if(!g||!g.content)return Promise.resolve();var hj=new Date().toISOString().slice(0,10);try{if(localStorage.getItem("mcbk")==hj)return Promise.resolve()}catch(e){}
- return fetch("https://api.github.com/repos/"+CF.rp+"/contents/backup/carteira-"+hj+".json",{method:"PUT",headers:{Authorization:"Bearer "+CF.tk},body:JSON.stringify({message:"backup "+hj,content:String(g.content).replace(/\n/g,"")})}).then(function(r){if(r.ok||r.status==422){try{localStorage.setItem("mcbk",hj)}catch(e){}}if(r.ok)return bkPrune()}).catch(function(){})}
-function syst(t){var e=$("sy");if(e)e.textContent=t}
-function push(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then(function(r){return r.status==404?null:r.json()}).then(function(g){return bkCloud(g).then(function(){return g})}).then(function(g){if(!S.upd)S.upd=new Date().toISOString();var b={message:"sync",content:btoa(unescape(encodeURIComponent(JSON.stringify(S))))};if(g&&g.sha)b.sha=g.sha;return gh("PUT",b)}).then(function(r){syst(r.ok?"Sincronizado \u00e0s "+new Date().toLocaleTimeString("pt-BR"):"Erro ao enviar ("+r.status+"). Confira o token e o reposit\u00f3rio.")}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-function mgl(a,b,kf){var M={},o=[];(a||[]).concat(b||[]).forEach(function(e){var k=kf(e);if(!(k in M)){M[k]=o.length;o.push(e)}else{var q=o[M[k]];if((e.s=="btg"&&q.s!="btg")||(e.del&&!q.del))o[M[k]]=e}});return o}
-function kiv(e){return e.t+"|"+e.d+"|"+e.x.length+"|"+e.x.slice(0,30)}
-function sig(o){return cnt(o.d||[])+"|"+(o.ops||[]).length+"|"+(o.inv||[]).length+"|"+(o.inv||[]).filter(function(e){return e.del}).length}
-function cnt(L){return L.length+"/"+L.filter(function(e){return e.pc!=null}).length}
-function sav(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-function pull(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then(function(r){if(r.status==404)return push();if(!r.ok){syst("Erro ao ler ("+r.status+"). Confira o token e o reposit\u00f3rio.");return}return r.json().then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,""))))),rc=sig(R),L0=S;S.nh=R.nh=mgNh(S.nh,R.nh);
- if((R.upd||"")>(S.upd||"")){bkLocal();S=R;S.d=mg(L0,R);S.ops=mgl(L0.ops,R.ops,kop);S.inv=mgl(L0.inv,R.inv,kiv);lj=sj();sav();if(M.fundos)aplica();home();syst("Dados atualizados a partir do outro aparelho.");if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}}
- else if((R.upd||"")<(S.upd||"")){S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();return push()}
- else{S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}syst("Sincronizado.")}})}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-var VER="22/11-aq";
-function est(){$("sy").textContent="Sincronizando...";pull().then(est2)}
-function est2(){var L=function(o,n){var d=o.d||[];return "<b>"+n+"</b>: vers\u00e3o "+VER+" \u00b7 ativos "+(o.a||[]).length+" \u00b7 proventos "+d.length+" (com valor por cota: "+d.filter(function(e){return e.pc!=null}).length+") \u00b7 a receber: "+d.filter(function(e){return e.tr}).length+" \u00b7 extrato importado em "+((o.imp&&o.imp.p)||"nunca")+" \u00b7 alterado em "+(o.upd||"\u2014")},t=L(S,"Este aparelho");$("sy").innerHTML=t;
- if(!CF.tk||!CF.rp)return;gh("GET").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,"")))));$("sy").innerHTML=t+"<br><br>"+L(R,"Nuvem")}).catch(function(e){$("sy").innerHTML=t+"<br><br>Nuvem: "+e.message})}
-function tst(){var o=[],tk=$("syt").value.trim(),rp=$("syr").value.trim(),hd={Authorization:"Bearer "+tk},
- st=function(n,u,x,f){return fetch(u,{headers:x||{}}).then(function(r){o.push(n+": HTTP "+r.status);return f&&r.ok?r.json().then(f):0}).catch(function(e){o.push(n+": FALHOU ("+(e&&e.message)+")")})};
- $("sy").textContent="Testando...";
- st("1) GitHub sem token","https://api.github.com/zen")
- .then(function(){return st("2) Com o token","https://api.github.com/rate_limit",hd)})
- .then(function(){return st("3) Repositório informado ("+rp+")","https://api.github.com/repos/"+rp,hd)})
- .then(function(){return st("4) Repositório público do app, sem token","https://api.github.com/repos/Rogerio51app/minha-carteira")})
- .then(function(){return st("5) Seu usuário","https://api.github.com/user",hd,function(j){o.push("&nbsp;&nbsp;usuário: "+j.login)})})
- .then(function(){return st("6) Repositórios que o token enxerga","https://api.github.com/user/repos?per_page=30",hd,function(j){o.push("&nbsp;&nbsp;"+(j.map(function(x){return x.full_name}).join(", ")||"nenhum"))})})
- .then(function(){$("sy").innerHTML=o.join("<br>")})}
-function sy(){CF={tk:$("syt").value.trim(),rp:$("syr").value.trim()};if(!/^[\w.-]+\/[\w.-]+$/.test(CF.rp)){syst("Preencha o repositório no formato usuario/nome, por exemplo: Rogerio51app/carteira-dados");return}if(CF.tk.length<20){syst("Cole o token do GitHub no campo Token.");return}try{localStorage.setItem("mcsync",JSON.stringify(CF))}catch(e){}syst("Conectando...");pull()}
-document.addEventListener("visibilitychange",function(){if(!document.hidden)pull()});
-setInterval(function(){if(!document.hidden)pull()},60000);
-var $=function(i){return document.getElementById(i)};
-function n(v){v=String(v==null?"":v).replace(",",".");return v===""||isNaN(v)?null:parseFloat(v)}
-function R(v){return (v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
-function pr(x){return x.price||x.pm||0}
-function go(i){document.querySelectorAll(".v").forEach(function(e){e.classList.remove("on")});$(i).classList.add("on");scrollTo(0,0);({home:home,bh:bh,op:op,ge:ge,rl:fRl,at:fAt,re:fRe,hs:fHs,iv:fIv,ma:fMa,ind:fInd,dv:dvs,vz:function(){$("vf").innerHTML=""}}[i]||function(){})()}
-function iso(d){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
-function nqUp(){var e=$("nq");if(!e)return;if(!S.a.length){e.style.display="none";return}var w=pesos(),m=0;S.a.forEach(function(x,i){m+=sc(x).s*w[i]/100});m=Math.max(0,Math.round(m)-rkPen(w).p);e.style.display="block";e.innerHTML='<span class="mu">Qualidade</span><br><b style="font-size:1.2rem;color:var(--'+(m>=75?"ok":m>=60?"wa":"ba")+')">'+m+'</b><span class="mu">/100 · '+nfBand(m).k+' · meta 75</span>';nhRec()}
-function home(){dyp();S.f=S.f||{ate:[],opp:0,rel:0};S.imp=S.imp||{p:null,d:null};if(S.a.length){ate(pesos());oppUp()}alertas();infoUp();nqUp();cnUp();
- var t=new Date(),hj=iso(t),a1=new Date(t);a1.setFullYear(t.getFullYear()-1);
- var pat=0,q=0;S.a.forEach(function(x){pat+=x.q*pr(x);q+=x.q});
- var m12=0,tr=0,ul=0,pm=new Date(t.getFullYear(),t.getMonth()-1,1).toISOString().slice(0,7);
- S.d.forEach(function(d){if(d.dt>hj)tr+=d.v;else{if(d.dt>iso(a1))m12+=d.v;if(d.dt.slice(0,7)===pm)ul+=d.v}});
- $("res").innerHTML='<div class="m"><small>Patrimônio</small><b>'+R(pat)+'</b></div><div class="m" style="cursor:pointer" onclick="go(\'ma\')"><small>Qtde ativos ›</small><b>'+S.a.length+'</b></div><div class="m" style="cursor:pointer" onclick="go(\'ma\')"><small>Total de cotas ›</small><b>'+q+'</b></div>';$("dm").innerHTML='<div class="m"><small>Média mensal (12 meses)</small><b>'+R(m12/12)+'</b>'+(m12>0?'<small style="display:block;margin-top:4px;font-size:.72rem">Se cair 20%: <b style="display:inline;font-size:.72rem">'+R(m12/12*.8)+'</b><br>Se cair 30%: <b style="display:inline;font-size:.72rem">'+R(m12/12*.7)+'</b></small>':'')+'</div><div class="m"><small>Último mês</small><b>'+R(ul)+'</b></div><div class="m" style="cursor:pointer" onclick="go(\'dv\')"><small>Comparativo ›</small><b>'+(function(){var n=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],t=new Date();return "💰 "+n[(t.getMonth()+11)%12]+" X "+n[t.getMonth()]+" 💰"})()+'</b></div>';}
-function dms(t){var dg=M&&((M.status&&M.status.diag)||M.diag),g=dg&&dg[t];if(typeof g!="string")return null;var m=g.match(/dy_mensal_%=\[([^\]]*)\]/);if(!m)return null;var a=m[1].split(",").map(parseFloat).filter(function(v){return isFinite(v)});return a.length>=4?a:null}
-function estab(x){var a=dms(x.t);if(!a)return null;var s=a.slice().sort(function(p,q){return p-q}),n=a.length,md=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;if(!(md>0))return null;var me=a.reduce(function(p,q){return p+q},0)/n,sd=Math.sqrt(a.reduce(function(p,q){return p+(q-me)*(q-me)},0)/n),cv=sd/me,pk=a.filter(function(v){return v>md*1.5}).length,lw=a.filter(function(v){return v<md*.6}).length;
- if(lw>=2||cv>.4)return{c:"nok",t:"Proventos irregulares: "+(lw>=2?lw+" meses com cerca de metade do normal":"oscilação alta")+" nos últimos "+n+" meses."};
- if(pk>=1||lw==1||cv>.25)return{c:"wa",t:(pk?"Pico isolado, acima de 1,5 vez o normal (possível pagamento extraordinário)":"Um mês bem abaixo do normal")+" nos últimos "+n+" meses. O DY pode estar inflado ou reduzido por isso."};
- return{c:"ok",t:"Proventos regulares nos últimos "+n+" meses."}}
-function dotE(x){var e=estab(x);return e?'<span style="color:var(--'+(e.c=="ok"?"ok":e.c=="wa"?"wa":"ba")+')">●</span>':'<span class="mu">●</span>'}
-function estTx(x){var e=estab(x);return e?"<br>"+e.t:""}
-var RKL={agro:"Crédito agro (Fiagros)",papel:"Crédito imobiliário (papel)",hib:"Híbrido com crédito",tij:"Tijolo (renda urbana e logística)",sol:"Energia solar",na:"A classificar"},RKD={AAZQ11:"agro",AGRX11:"agro",CPTR11:"agro",FGAA11:"agro",RURA11:"agro",RZAG11:"agro",VGIA11:"agro",XPCA11:"agro",MANA11:"papel",MCRE11:"papel",WHGR11:"hib",LIFE11:"hib",GARE11:"tij",GGRC11:"tij",SNEL11:"sol",MXRF11:"papel",PORD11:"papel",HREC11:"papel",ALZR11:"tij",CYCR11:"papel",AZPL11:"hib"};
-var SBL={log:"Logística",urb:"Renda urbana (lojas, varejo, saúde)",shop:"Shoppings",laje:"Lajes corporativas",res:"Residencial",hosp:"Hospitais",hot:"Hotéis",mult:"Multiuso (contratos atípicos)",out:"A classificar"},SBD={GGRC11:"log",GARE11:"urb",ALZR11:"mult",CPUR11:"urb",BTLG11:"log",HGRU11:"urb",FATN11:"laje"},SBC={"Logística":"log","Shoppings":"shop","Escritórios":"laje","Residencial":"res","Hospital":"hosp","Hotel":"hot","Varejo":"urb"};
-var NFB=[["Ruim",0,"ba"],["Boa",60,"wa"],["Ótima",75,"ok"],["Excelente",85,"ok"]];
-function nfBand(n){var b=NFB[0],i=0;NFB.forEach(function(z,k){if(n>=z[1]){b=z;i=k}});var nx=NFB[i+1];return{k:b[0],c:b[2],i:i,nx:nx?nx[0]:null,fl:nx?nx[1]-n:0}}
-function nfBar(n){var cs=["ba","wa","ok","pr"],ws=[60,15,10,15],nm=[["Ruim","0–59"],["Boa","60–74"],["Ótima","75–84"],["Excelente","85+"]],h='<div style="display:flex;height:8px;border-radius:5px;overflow:hidden;margin:10px 0 0">';ws.forEach(function(wd,k){h+='<div style="width:'+wd+'%;background:var(--'+cs[k]+')"></div>'});h+='</div><div style="position:relative;height:12px"><div style="position:absolute;left:'+Math.min(98,Math.max(2,n))+'%;transform:translateX(-50%);font-size:.7rem;line-height:12px">▲</div></div><div class="mu" style="display:flex;font-size:.62rem;line-height:1.2">';ws.forEach(function(wd,k){h+='<div style="width:'+wd+'%;text-align:center"><b>'+nm[k][0]+'</b><br>'+nm[k][1]+'</div>'});return h+'</div>'}
-function isTij(x){return rkOf(x)=="tij"}
-function subOf(x){var k=x.sbu&&SBL[x.sbu]?x.sbu:SBD[x.t]||(isTij(x)&&SBC[x.sub])||"out";return k}
-var MKF=["gest","anx","cls","cmp","txg","cot","sub","adm","vac","inad","ix_igpm","ix_ipca","ix_inpc","ix_incc","venc12","setor1","setor1p","inq1","ativo1","emis1"];
-function cpf(o,m){MKF.forEach(function(k){o[k]=m[k]==null?null:m[k]})}
-function pc1(v){return v==null?"—":v.toFixed(1).replace(".",",")+"%"}
-function ixAsset(x){if([x.ix_ipca,x.ix_igpm,x.ix_inpc,x.ix_incc].some(function(v){return v!=null}))return{ipca:x.ix_ipca||0,igpm:x.ix_igpm||0,inpc:x.ix_inpc||0,incc:x.ix_incc||0,src:"CVM"};var L=(S.inv||[]).filter(function(e){return e.t==x.t&&!e.del&&e.ix&&e.ix.cdi!=null}).sort(function(p,q){return p.d<q.d?-1:1}),e=L[L.length-1];return e?{ipca:e.ix.ipca||0,igpm:e.ix.igpm||0,inpc:0,incc:0,src:"análise"}:null}
-function ixTij(x){var o=ixAsset(x);if(!o)return[];return[["IPCA",o.ipca],["IGP-M",o.igpm],["INPC",o.inpc],["INCC",o.incc]].filter(function(z){return z[1]!=null&&z[1]>0.4}).sort(function(p,q){return q[1]-p[1]})}
-function ixTxt(x){var a=ixTij(x);return a.length?a.map(function(z){return z[0]+" "+z[1].toFixed(0)+"%"}).join(" · "):"—"}
-function tijAgg(w){var g={ipca:0,igpm:0,inpc:0,incc:0},cov=0,tot=0,fa=[];S.a.forEach(function(x,i){if(!isTij(x))return;tot+=w[i];var o=ixAsset(x);if(!o){fa.push(x.t);return}cov+=w[i];g.ipca+=w[i]*o.ipca/100;g.igpm+=w[i]*o.igpm/100;g.inpc+=w[i]*o.inpc/100;g.incc+=w[i]*o.incc/100});var p={},mx=0,mk="",NM={ipca:"IPCA",igpm:"IGP-M",inpc:"INPC",incc:"INCC"};Object.keys(g).forEach(function(q){p[q]=cov>0?g[q]/cov*100:0;if(p[q]>mx){mx=p[q];mk=q}});return{p:p,cov:tot>0?cov/tot*100:0,tot:tot,mx:mx,mk:NM[mk]||"",fa:fa}}
-function subW(w){var g={},T=0;S.a.forEach(function(x,i){if(!isTij(x))return;var k=subOf(x);g[k]=(g[k]||0)+w[i];T+=w[i]});return{g:g,T:T}}
-function tijAl(w){var A=[],sw=subW(w),ta=tijAgg(w);S.a.forEach(function(x,i){var k=rkOf(x);if(k=="tij"){if(x.venc12!=null&&x.venc12>40)A.push(x.t+": "+x.venc12.toFixed(0)+"% da receita com contratos vencendo em até 12 meses");if(x.setor1p!=null&&x.setor1p>40&&x.setor1p<=100&&x.setor1)A.push(x.t+": "+x.setor1p.toFixed(0)+"% da receita em um só setor ("+x.setor1+")")}if((k=="papel"||k=="hib")&&x.ativo1!=null&&x.ativo1>20)A.push(x.t+": o maior ativo pesa "+x.ativo1.toFixed(0)+"% da carteira do fundo")});
- if(ta.cov>=70&&ta.mx>70)A.push("Tijolo: "+ta.mx.toFixed(0)+"% da receita dos contratos em "+ta.mk+" (sugerido até 70%)");
- metaOut(w).forEach(function(m){A.push(m.t)});
- gdAl(w).forEach(function(a){A.push(a)});
- var tm=tijMeta(w);if(tm.pct<TJMIN)A.push("Tijolo: "+tm.pct.toFixed(0)+"% da carteira (meta mínima de "+TJMIN+"%)");
- S.a.forEach(function(x){if(isTij(x)&&subOf(x)=="out")A.push(x.t+": subtipo não definido (ajuste em Buy and Hold)")});
- if(sw.T>0&&S.a.filter(isTij).length>=3){Object.keys(sw.g).forEach(function(k){if(k!="out"&&sw.g[k]/sw.T>.6)A.push("Tijolo concentrado em "+SBL[k]+": "+(sw.g[k]/sw.T*100).toFixed(0)+"% do tijolo")})}
- return A}
-var TJMIN=25;
-function tijMeta(w){var o=rkVal(),T=o.T,pct=subW(w).T,tj=T*pct/100,f=function(v){return "R$ "+(Math.round(v/100)*100).toLocaleString("pt-BR")},A=T>0&&pct<TJMIN?(T*TJMIN/100-tj)/(1-TJMIN/100):0,cr=(o.g.agro||0)+(o.g.papel||0)+(o.g.hib||0),A2=T>0&&cr/T>.6?cr/.6-T:0;return{pct:pct,A:f(A),A2:A2>0?f(A2):"",p2:A2>0?(tj+A2)/(T+A2)*100:pct}}
-var PPMIN=10,FDMIN=4,FDPC=5,GMAX=25,DMAX=3,PCT=120,PCO=50;
-function metaOut(w){var o=rkVal(),T=o.T,r=[],f=function(v){return "R$ "+(Math.round(v/100)*100).toLocaleString("pt-BR")};if(!(T>0))return r;
- var vp=o.g.papel||0,pp=vp/T*100;if(pp<PPMIN)r.push({k:"papel",t:"Crédito imobiliário (papel): "+pp.toFixed(0)+"% da carteira (meta mínima de "+PPMIN+"%)",A:f((T*PPMIN/100-vp)/(1-PPMIN/100)),mis:["papel"]});
- var ks=["agro","papel","hib","tij","sol"],mis=ks.filter(function(k){return (o.g[k]||0)/T*100<FDPC}),nf=ks.length-mis.length;
- if(nf<FDMIN){var vmax=Math.max.apply(null,mis.map(function(k){return o.g[k]||0}));r.push({k:"div",t:"Poucas fontes de risco: "+nf+" com "+FDPC+"% ou mais (meta mínima de "+FDMIN+")",A:f((T*FDPC/100-vmax)/(1-FDPC/100)),fa:mis.map(function(k){return RKL[k]}).join(", "),mis:mis})}
- return r}
-function metaH(m,cr){var h=[];if(m.k=="papel")h.push("Aporte cerca de "+m.A+" em fundos de papel (crédito imobiliário) para chegar a "+PPMIN+"% da carteira.");else h.push("Aporte cerca de "+m.A+" em uma das fontes que faltam ("+m.fa+") para ela chegar a "+FDPC+"% da carteira; repita nas outras para chegar a "+FDMIN+" fontes.");if(cr>60)h.push("Enquanto o crédito total passar de 60%, aporte primeiro em tijolo ou energia; depois direcione parte do crédito para papel.");return h}
-function composBox(w){var g=rkW(w),wt={},n=S.a.length,cr=(g.agro||0)+(g.papel||0)+(g.hib||0),mf=0,mfn="",mt=0,mtn="";S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i]});
- Object.keys(g).forEach(function(k){if(k!="na"&&g[k]>mf){mf=g[k];mfn=RKL[k]}});Object.keys(wt).forEach(function(k){if(wt[k]>mt){mt=wt[k];mtn=k}});
- var nf=["agro","papel","hib","tij","sol"].filter(function(k){return (g[k]||0)>=FDPC}).length,f0=function(v){return v.toFixed(0)+"%"},
- R2=[["Crédito total (agro + papel + híbrido)","até 60%",f0(cr),cr<=60,1],["Maior fonte de risco"+(mfn?" ("+mfn+")":""),"até 50%",f0(mf),mf<=50,1],["Maior tipo"+(mtn?" ("+mtn+")":""),"até 50%",f0(mt),mt<=50,1],["Tijolo","mínimo "+TJMIN+"%",f0(g.tij||0),(g.tij||0)>=TJMIN,0],["Crédito imobiliário (papel)","mínimo "+PPMIN+"%",f0(g.papel||0),(g.papel||0)>=PPMIN,0],["Fontes de risco com "+FDPC+"% ou mais","mínimo "+FDMIN,String(nf),nf>=FDMIN,0],["Número de ativos","mínimo 8",String(n),n>=8,0]];var go=gdAgg(w),Gs=Object.keys(go.G).map(function(k){return go.G[k]}).sort(function(a,b){return b.w-a.w}),Ds=Object.keys(go.D).map(function(k){return go.D[k]}).sort(function(a,b){return b.w-a.w});if(Gs.length)R2.push(["Maior gestora ("+Gs[0].n+")","até "+GMAX+"%",f0(Gs[0].w),Gs[0].w<=GMAX,0]);if(Ds.length)R2.push(["Maior devedor ou inquilino ("+Ds[0].n+")","até "+DMAX+"%",Ds[0].w.toFixed(1).replace(".",",")+"%",Ds[0].w<=DMAX,0]);
- return '<h2 style="margin-top:14px">Composição e metas</h2><div style="overflow-x:auto"><table style="min-width:360px;width:100%;border-collapse:collapse;font-size:.82rem"><tr class="mu" style="text-align:right;font-size:.72rem"><th style="text-align:left;padding:4px 6px">Item</th><th>Meta</th><th>Hoje</th><th></th></tr>'+R2.map(function(r){return '<tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:6px">'+r[0]+(r[4]?'':' <small class="mu">(sem desconto)</small>')+'</td><td class="mu">'+r[1]+'</td><td><b>'+r[2]+'</b></td><td>'+(r[3]?"✅":"⚠️")+'</td></tr>'}).join("")+'</table></div><p class="mu" style="margin:6px 0 0">Limites de máximo tiram pontos da nota quando estourados. Metas de mínimo só avisam e mostram quanto aportar.</p>'}
-function nrm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\b(s\.?\s?a\.?|ltda|cia|companhia|grupo|do|da|de)\b/g," ").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
-function lastM(tx,re){var m,l=null,g=new RegExp(re.source,"gi");while((m=g.exec(tx)))l=m;return l}
-function lerGD(tx){var o={g:null,dv:[]},m=lastM(tx,/gestora\s*:\s*([^\n]*)/);if(m){var g=m[1].replace(/[*_\[\]]/g,"").split(";")[0].trim();if(g&&!/^(n\/a|n[aã]o|sem|-)/i.test(g))o.g=g.slice(0,60)}
- var d=lastM(tx,/maiores?\s*(?:devedores?|inquilinos?)[^:\n]*:([^\n]*)/);if(d){var re=/([^·;|\n]+?)\s*[\[(]?\s*(\d+(?:[.,]\d+)?)\s*%/g,q;while((q=re.exec(d[1]))&&o.dv.length<5){var n=q[1].replace(/[*_\[\]()]/g,"").replace(/^[\s,:\-]+|[\s,:\-]+$/g,"").trim(),p=parseFloat(q[2].replace(",","."));if(n&&p>0&&p<=100&&!/^(n\/a|outros?)$/i.test(n))o.dv.push({n:n.slice(0,50),p:p})}}
- return o}
-function gdLast(t){var L=(S.inv||[]).filter(function(e){return e.t==t&&!e.del&&(e.g||(e.dv&&e.dv.length))}).sort(function(a,b){return a.d<b.d?1:-1});return L[0]||null}
-function gdKey(M,n){var k=nrm(n)||n,ek;for(ek in M){if(ek==k||k.indexOf(ek+" ")==0||ek.indexOf(k+" ")==0)return ek}return k}
-function gdAgg(w){var G={},D={},cov=0,covd=0,N=0,semG=[],semD=[];S.a.forEach(function(x,i){N++;var e=gdLast(x.t),gn=(e&&e.g)?e.g:(x.gest||null),dv=(e&&e.dv)?e.dv:[];
- if(gn){cov+=w[i];var k=gdKey(G,gn);G[k]=G[k]||{n:gn,w:0,a:[]};G[k].w+=w[i];G[k].a.push(x.t)}else semG.push({t:x.t,w:w[i]});
- if(dv.length){covd+=w[i];dv.forEach(function(d){var k=gdKey(D,d.n);D[k]=D[k]||{n:d.n,w:0,a:[]};D[k].w+=w[i]*d.p/100;if(D[k].a.indexOf(x.t)<0)D[k].a.push(x.t)})}else semD.push({t:x.t,w:w[i]})});
- var so=function(x,y){return y.w-x.w};semG.sort(so);semD.sort(so);return{G:G,D:D,cov:cov,covd:covd,N:N,sem:semG,semD:semD,nG:N-semG.length,nD:N-semD.length}}
-function gdAl(w){var o=gdAgg(w),A=[];if(o.cov>=50)Object.keys(o.G).forEach(function(k){var g=o.G[k];if(g.w>GMAX)A.push("Gestora "+g.n+": "+g.w.toFixed(0)+"% do patrimônio (limite sugerido de "+GMAX+"%)")});Object.keys(o.D).forEach(function(k){var d=o.D[k];if(d.w>DMAX)A.push("Devedor ou inquilino "+d.n+": "+d.w.toFixed(1).replace(".",",")+"% da carteira (limite sugerido de "+DMAX+"%)")});return A}
-function gdBox(w){var o=gdAgg(w),h='<h2 style="margin-top:14px">Gestoras e devedores ou inquilinos</h2>',G=Object.keys(o.G).map(function(k){return o.G[k]}).sort(function(a,b){return b.w-a.w}),D=Object.keys(o.D).map(function(k){return o.D[k]}).sort(function(a,b){return b.w-a.w}),c1=function(v){return v.toFixed(1).replace(".",",")+"%"},tb=function(hd,rows){return '<div style="overflow-x:auto"><table style="min-width:360px;width:100%;border-collapse:collapse;font-size:.82rem"><tr class="mu" style="text-align:right;font-size:.72rem"><th style="text-align:left;padding:4px 6px">'+hd[0]+'</th><th>'+hd[1]+'</th><th>Ativos</th></tr>'+rows+'</table></div>'};
- if(!o.cov&&!o.covd)return h+'<p class="mu">Ainda sem dados. A CVM não informa gestora nem devedores. Use o pedido de análise (agora com essas perguntas) e registre a análise de cada ativo: o app soma pelos pesos da carteira.</p>';
- h+='<p class="mu" style="margin-top:0">Gestora: '+o.nG+' de '+o.N+' ativos ('+o.cov.toFixed(0)+'% do patrimônio; a CVM informa a gestora dos Fiagros). Devedores ou inquilinos: '+o.nD+' de '+o.N+' ativos ('+o.covd.toFixed(0)+'% do patrimônio, só pela análise registrada).</p>';
- if(G.length)h+=tb(["Gestora","% do patrimônio"],G.slice(0,8).map(function(g){return '<tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:6px">'+esc(g.n)+'</td><td style="'+(g.w>GMAX?"color:var(--ba)":"")+'"><b>'+c1(g.w)+'</b></td><td class="mu">'+g.a.join(", ")+'</td></tr>'}).join(""));
- if(D.length)h+='<p class="mu" style="margin:10px 0 0"><b>Maiores devedores ou inquilinos</b> (exposição em % da carteira inteira)</p>'+tb(["Devedor ou inquilino","% da carteira"],D.slice(0,8).map(function(d){return '<tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:6px">'+esc(d.n)+'</td><td style="'+(d.w>DMAX?"color:var(--ba)":"")+'"><b>'+c1(d.w)+'</b></td><td class="mu">'+d.a.join(", ")+'</td></tr>'}).join(""));
- return h+'<p class="mu" style="margin:6px 0 0">Limites sugeridos, sem desconto de pontos: gestora até '+GMAX+'% do patrimônio; devedor ou inquilino único até '+DMAX+'% da carteira. Exposição ao devedor = peso do fundo × participação do devedor no fundo (é um mínimo: só entram os maiores que o relatório cita).</p>'}
-function funil(){dyp();var c1=function(z){return z==null?"—":z.toFixed(2).replace(".",",")},nd=rkNeed(),lm=function(v){return String(v).replace(".",",")},
- G=[["nota abaixo de 70",function(x){return sc(x).s>=70},function(x){return "nota "+sc(x).s}],
- ["P/VP fora de "+lm(ID.pvp[0])+" a "+lm(ID.pvp[1]),function(x){return x.pvp!=null&&x.pvp>=ID.pvp[0]&&x.pvp<=ID.pvp[1]},function(x){return "P/VP "+c1(x.pvp)}],
- ["DY acima de "+ID.dy[1]+"%",function(x){var d=dyv(x);return d==null||d<=ID.dy[1]},function(x){return "DY "+c1(dyv(x))+"%"}],
- ["liquidez abaixo do mínimo",function(x){return x.liq!=null&&x.liq>=ID.liq},function(x){return "liquidez R$ "+(x.liq||0)+" mil"}],
- ["retorno de 12 meses negativo",function(x){var r=rt12(dyv(x),x);return r==null||r>=0},function(x){var r=rt12(dyv(x),x);return "retorno 12m "+c1(r)+"%"}],
- ["sinal de queda nos proventos ou no patrimônio",function(x){var g=sinais(x);return g.r!="nok"&&g.v!="nok"},function(x){var g=sinais(x);return g.r=="nok"?"proventos em queda":"patrimônio em queda"}],
- ["tijolo com vacância acima de 15% ou inadimplência acima de 5%",function(x){return !(isTij(x)&&((x.vac!=null&&x.vac>15)||(x.inad!=null&&x.inad>5)))},function(x){return "vacância "+c1(x.vac)+"%"}],
- ["crédito bloqueado (a carteira está acima dos limites de crédito)",function(x){var k=rkOf(x);return !(nd&&nd.n>0&&(k=="na"||k=="agro"||k=="papel"||k=="hib"))},function(x){return "é de crédito ou de tipo desconhecido"}],
- ["a compra não melhora a nota da carteira",function(x){return simGain(x)>0},function(x){return "a compra não melhora a nota"}]],
- P=S.c.map(function(x){var f=[];G.forEach(function(g,i){if(!g[1](x))f.push(i)});return{x:x,f:f}}),np=P.length,rows=[],pas=P.slice();
- G.forEach(function(g,i){pas=pas.filter(function(p){return p.f.indexOf(i)<0});var so=P.filter(function(p){return p.f.length==1&&p.f[0]==i}).length;rows.push([g[0],pas.length,so])});
- var q=P.filter(function(p){return p.f.length==1}).sort(function(a,b){return sc(b.x).s-sc(a.x).s}).slice(0,6).map(function(p){return{t:p.x.t,s:sc(p.x).s,m:G[p.f[0]][2](p.x),g:G[p.f[0]][0]}});
- return{n:(S.cd&&S.cd.n)||0,pool:np,rows:rows,q:q,ok:pas.length}}
-function funilBox(){if(!S.c||!S.c.length)return"";var o=funil();
- return '<details style="margin:10px 0"><summary><b>🔎 Por que só aparecem estes fundos?</b></summary><p class="mu" style="margin:6px 0">Dos '+o.n+' fundos do mercado, '+o.pool+' passaram nos filtros básicos (preço de R$ 5 a R$ '+PCO+' por cota, ou até R$ '+PCT+' para tijolo, liquidez, P/VP até 1,15 e DY de 6% ou mais; os 250 de maior nota entram na análise). Cada etapa abaixo tira os que não passam; a coluna da direita mostra quantos só são barrados por aquela etapa.</p><div style="overflow-x:auto"><table style="min-width:340px;width:100%;border-collapse:collapse;font-size:.8rem"><tr class="mu" style="text-align:right;font-size:.72rem"><th style="text-align:left;padding:4px 6px">Etapa</th><th>Restam</th><th>Barrados só aqui</th></tr><tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:6px">Fundos analisados</td><td><b>'+o.pool+'</b></td><td></td></tr>'+o.rows.map(function(r){return '<tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:6px">'+r[0]+'</td><td><b>'+r[1]+'</b></td><td class="mu">'+r[2]+'</td></tr>'}).join("")+'</table></div>'+(o.q.length?'<p class="mu" style="margin:8px 0 2px"><b>Quase passaram</b> (reprovados em uma única etapa):</p>'+o.q.map(function(z){return '<div class="mu" style="font-size:.82rem">• <b>'+z.t+'</b> (nota '+z.s+'): '+z.g+' ('+z.m+')</div>'}).join(""):'<p class="mu" style="margin:8px 0 0">Nenhum fundo ficou a uma única etapa de passar.</p>')+'<p class="mu" style="margin:8px 0 0">Se quiser mais opções, diga qual etapa podemos flexibilizar. Os filtros existem para não indicar fundos ruins.</p></details>'}
-function rkTjC(w){var ta=tijAgg(w),sw=subW(w),n=S.a.filter(isTij).length,c=0;if(ta.cov>=70&&ta.mx>70)c+=Math.min(3,(ta.mx-70)/5);if(sw.T>0&&n>=3){var ms=0;Object.keys(sw.g).forEach(function(k){if(k!="out"){var s=sw.g[k]/sw.T*100;if(s>ms)ms=s}});if(ms>60)c+=Math.min(3,(ms-60)/10)}return c}
-function rkTj(w){var ta=tijAgg(w),sw=subW(w),n=S.a.filter(isTij).length,p4=0,p5=0,ks="",ms=0,f6=0,L6=[];
- if(ta.cov>=70&&ta.mx>70)p4=Math.min(3,Math.max(1,Math.round((ta.mx-70)/5)));
- if(sw.T>0&&n>=3)Object.keys(sw.g).forEach(function(k){var s=sw.g[k]/sw.T*100;if(k!="out"&&s>ms){ms=s;ks=k}});
- if(ms>60)p5=Math.min(3,Math.max(1,Math.round((ms-60)/10)));
- S.a.forEach(function(x,i){var k=rkOf(x),sev=0,mt="";
-  if(k=="tij"){if(x.venc12!=null&&x.venc12>40){sev=(x.venc12-40)/40;mt=x.venc12.toFixed(0)+"% da receita vence em 12 meses"}if(x.setor1&&x.setor1p!=null&&x.setor1p>40&&x.setor1p<=100&&(x.setor1p-40)/40>sev){sev=(x.setor1p-40)/40;mt=x.setor1p.toFixed(0)+"% da receita em um só setor ("+x.setor1+")"}}
-  if((k=="papel"||k=="hib")&&x.ativo1!=null&&x.ativo1>20){sev=(x.ativo1-20)/20;mt="o maior ativo pesa "+x.ativo1.toFixed(0)+"% do fundo"}
-  if(sev>0){sev=Math.min(1,sev);f6+=w[i]*sev;L6.push({x:x,w:w[i],sev:sev,m:mt})}});
- return{ta:ta,sw:sw,p4:p4,p5:p5,p6:Math.min(3,Math.round(f6/2)),ks:ks,ms:ms,f6:f6,L6:L6}}
-function fixN(n){if(/vacância/.test(n))return "confira a vacância por imóvel no relatório gerencial (cartão em Atenção)";if(/inadimpl/.test(n))return "confira a inadimplência no relatório gerencial (cartão em Atenção)";if(/proventos em queda/.test(n))return "descubra no relatório gerencial por que os proventos caíram; se não for pontual, avalie trocar o ativo";if(/patrimônio/.test(n))return "veja no relatório gerencial a causa da queda do patrimônio por cota";if(/liquidez/.test(n))return "a liquidez só melhora com o mercado: não aumente a posição";if(/P\/VP muito baixo/.test(n))return "P/VP muito baixo costuma refletir risco: investigue antes de aportar (Atenção)";if(/P\/VP acima/.test(n))return "com ágio, não aporte: espere o P/VP voltar para até 1,05";if(/DY muito alto/.test(n))return "DY muito alto pode ser prêmio de risco: investigue o fundo";if(/sem DY|DY baixo|DY moderado/.test(n))return "confira se o fundo suspendeu ou reduziu proventos; se for estrutural, avalie trocar";return null}
-function perdas(w){var pn=rkPen(w),T=rkVal().T,tj=pn.tj,P=[],pbb=pband(S.a.length),RK=[],raw=0;try{RK=rank()}catch(e){}
- S.a.forEach(function(x,i){raw+=sc(x).s*w[i]/100});raw=Math.round(raw);
- var A=function(v){return "R$ "+(Math.round(v/100)*100).toLocaleString("pt-BR")},
- dest=function(f){var o=RK.filter(f).slice(0,3);return o.length?"Candidatos de hoje que passam em todos os filtros: "+o.map(function(z){return z.x.t+" (nota "+z.s+(isTij(z.x)?", "+SBL[z.sb]:"")+")"}).join(", ")+".":"Nenhum candidato do mercado passa nos filtros agora; o app reavalia a cada atualização do robô."},
- own=elg(w,pbb).L.map(function(o){return o.x.t}).slice(0,3).join(", ");
- if(pn.p1>0)P.push({pts:pn.p1,t:"Concentração: "+pn.t,y:"Um tipo ou fonte de risco passa de 50% do patrimônio (a cada 2 pontos percentuais acima, perde 1 ponto).",h:["Aporte cerca de "+A(T*pn.mt/50)+" fora desse grupo para voltar a 50% e recuperar +"+pn.p1+" ponto(s).",dest(function(z){return true}),own?"Ativos seus em condições de receber aporte: "+own+" (veja Reinvestir).":"Nenhum ativo seu está em condições de receber aporte agora.","Não venda para equilibrar se estiver no prejuízo."]});
- if(pn.p2>0)P.push({pts:pn.p2,t:"Exposição a crédito: "+pn.cr.toFixed(0)+"% da carteira",y:"Agro, papel e híbridos com crédito passam de 60% (a cada 3 pontos percentuais acima, perde 1 ponto).",h:["Aporte cerca de "+A(T*(pn.cr/60-1))+" em tijolo ou energia para o crédito voltar a 60% e recuperar +"+pn.p2+" ponto(s).",dest(function(z){return true}),"Não venda crédito para equilibrar se estiver no prejuízo: dilua com os próximos aportes."]});
- if(pn.p3>0)P.push({pts:pn.p3,t:"Indexador do crédito: "+pn.ix.mk+" = "+pn.ix.mx.toFixed(0)+"%",y:"Mais de 70% do crédito analisado depende de um mesmo indexador.",h:["Ao aportar em crédito, prefira fundos de outro indexador (por exemplo, IPCA se hoje a carteira é CDI).","Registre a análise dos fundos de crédito que faltam: com mais cobertura, o percentual pode cair sozinho.","Recupera +"+pn.p3+" ponto(s) quando nenhum indexador passar de 70%."]});
- if(pn.p4>0){var tt=tj.ta,wc=T*tt.tot/100*tt.cov/100,fx={"IPCA":"ipca","IGP-M":"igpm","INPC":"inpc","INCC":"incc"}[tt.mk],sh=function(z){var o=ixAsset(z.x);return o?o[fx]:null},cd=RK.filter(function(z){return isTij(z.x)&&sh(z)!=null&&sh(z)<60})[0],ap=cd?wc*(tt.mx-70)/(70-sh(cd)):0;P.push({pts:pn.p4,t:"Indexador do tijolo: "+tt.mk+" = "+tt.mx.toFixed(0)+"%",y:"Mais de 70% da receita de aluguel do seu tijolo (com dado) é corrigida pelo mesmo indexador (a cada 5 pontos percentuais acima, perde 1 ponto).",h:[cd?"Aporte cerca de "+A(ap)+" em "+cd.x.t+" ("+tt.mk+" em "+sh(cd).toFixed(0)+"% dos contratos) para voltar a 70% e recuperar +"+pn.p4+" ponto(s). Com um fundo sem "+tt.mk+", bastariam cerca de "+A(wc*(tt.mx/70-1))+".":"Aporte cerca de "+A(wc*(tt.mx/70-1))+" em um fundo de tijolo com contratos fora de "+tt.mk+" para voltar a 70% e recuperar +"+pn.p4+" ponto(s).",dest(function(z){return isTij(z.x)&&sh(z)!=null&&sh(z)<60}),"Confirme o indexador no relatório gerencial antes de comprar (cartão Analisar em Atenção)."]})}
- if(pn.p5>0)P.push({pts:pn.p5,t:"Subtipo do tijolo: "+SBL[tj.ks]+" = "+tj.ms.toFixed(0)+"% do tijolo",y:"Mais de 60% do tijolo está em um só subtipo (a cada 10 pontos percentuais acima, perde 1 ponto).",h:["Aporte cerca de "+A(T*tj.sw.T/100*(tj.ms/60-1))+" em tijolo de outro subtipo para voltar a 60% e recuperar +"+pn.p5+" ponto(s).",dest(function(z){return isTij(z.x)&&z.sb!=tj.ks&&z.sb!="out"}),"Se algum tijolo estiver como A classificar, defina o subtipo em Buy and Hold."]});
- if(pn.p6>0)P.push({pts:pn.p6,t:"Contratos, setor ou ativo concentrados",y:"Ativos com sinal de concentração (contratos vencendo, um só setor ou um só ativo grande), ponderados pelo peso e pela gravidade: "+tj.L6.map(function(o){return o.x.t+" ("+o.m+")"}).join("; ")+".",h:["Resolva os cartões desses ativos em Atenção: confirmando renovações, devedor sólido e garantias, o risco cai.","O desconto some quando o dado da CVM melhora no próximo informe trimestral ou quando o peso desses ativos diminui.","Recupera +"+pn.p6+" ponto(s)."]});
- P.sort(function(a,b){return b.pts-a.pts});
- var M=[],tm=tijMeta(w);if(tm.pct<TJMIN)M.push({t:"Tijolo: "+tm.pct.toFixed(0)+"% da carteira (meta mínima de "+TJMIN+"%)",y:"É uma meta de composição e não tira pontos da nota.",h:["Aporte cerca de "+tm.A+" em tijolo para chegar a "+TJMIN+"%.",tm.A2?"Se o aporte que faz o crédito voltar a 60% ("+tm.A2+") for todo em tijolo, o tijolo vai a "+tm.p2.toFixed(0)+"% da carteira.":"",dest(function(z){return isTij(z.x)})].filter(Boolean)});
- metaOut(w).forEach(function(m){M.push({t:m.t,y:"É uma meta de composição e não tira pontos da nota.",h:metaH(m,pn.cr).concat([dest(function(z){return m.mis.indexOf(rkOf(z.x))>-1})])})});
- var C=S.a.map(function(x,i){var r=sc(x);return{x:x,s:r.s,n:r.n,l:w[i]*(100-r.s)/100,w:w[i]}}).sort(function(a,b){return b.l-a.l}).slice(0,4);
- return{pn:pn,raw:raw,nf:Math.max(0,raw-pn.p),P:P,C:C,M:M}}
-function perdasBox(w){var d=perdas(w),c1=function(v){return v.toFixed(1).replace(".",",")},h='<h2 style="margin-top:14px">Onde a carteira perde pontos e como recuperar</h2><p class="mu" style="margin-top:0">Nota <b>'+d.nf+'</b> = média dos ativos <b>'+d.raw+'</b> − descontos <b>'+d.pn.p+'</b>. Meta: 75'+(d.nf<75?' (faltam '+(75-d.nf)+' ponto(s)).':'.')+'</p>';
- if(!d.P.length)h+='<p>✅ Nenhum desconto de concentração agora.</p>';
- d.P.forEach(function(o){h+='<div style="background:var(--pr2);border-radius:12px;padding:10px;margin:8px 0"><div style="font-size:.95rem;font-weight:700"><span style="color:var(--ba)">−'+o.pts+' ponto(s)</span> · '+o.t+'</div><div class="mu" style="font-size:.8rem;margin-top:2px">'+o.y+'</div><ol style="margin:6px 0 0;padding-left:18px;font-size:.85rem">'+o.h.map(function(s){return "<li>"+s+"</li>"}).join("")+'</ol></div>'});
- if(d.pn.p>=20)h+='<p class="mu">O desconto total é limitado a 20 pontos.</p>';
- if(d.M.length)h+='<h2 style="margin-top:12px;font-size:1rem">Metas que ainda não tiram pontos</h2>'+d.M.map(function(o){return '<div style="background:var(--pr2);border-radius:12px;padding:10px;margin:8px 0"><div style="font-size:.95rem;font-weight:700"><span style="color:var(--wa)">Meta</span> · '+o.t+'</div><div class="mu" style="font-size:.8rem;margin-top:2px">'+o.y+'</div><ol style="margin:6px 0 0;padding-left:18px;font-size:.85rem">'+o.h.map(function(s){return "<li>"+s+"</li>"}).join("")+'</ol></div>'}).join("");
- h+='<details style="margin-top:8px"><summary><b>Ativos que mais puxam a média para baixo</b></summary>'+d.C.filter(function(o){return o.l>0.05}).map(function(o){var fx=[];o.n.forEach(function(t){var f=fixN(t);if(f&&fx.indexOf(f)<0)fx.push(f)});return '<div class="r" style="align-items:flex-start"><div><b>'+o.x.t+'</b> · nota '+o.s+' · custa '+c1(o.l)+' ponto(s) da média<br><small class="mu">'+(o.n.length?o.n.join("; "):"sem observações")+'</small>'+(fx.length?'<br><small>O que fazer: '+fx.slice(0,2).join("; ")+'.</small>':'')+'</div></div>'}).join("")+'<p class="mu">A média sobe quando ativos de nota alta ganham peso: use Reinvestir e Oportunidades para direcionar os aportes. Ativo que não melhora em dois relatórios gerenciais seguidos é candidato à troca (cartão em Atenção).</p></details>';
- return h}
-function tijBox(w){var L=S.a.map(function(x,i){return{x:x,w:w[i]}}).filter(function(o){return isTij(o.x)}),P=S.a.map(function(x,i){return{x:x,w:w[i]}}).filter(function(o){var k=rkOf(o.x);return(k=="papel"||k=="hib")&&(o.x.ativo1!=null||o.x.emis1!=null)}).sort(function(a,b){return b.w-a.w}),h="";
- if(!L.length&&!P.length)return"";
- var cl=function(v,a,b){return v==null?"":v>b?"color:var(--ba)":v>a?"color:var(--wa)":"color:var(--ok)"};
- if(L.length){L.sort(function(a,b){return b.w-a.w});var sw=subW(w),ks=Object.keys(sw.g).sort(function(a,b){return sw.g[b]-sw.g[a]}),ta=tijAgg(w);
-  h+='<h2 style="margin-top:14px">Tijolo por subtipo</h2>'+ks.map(function(k){var p=sw.T>0?sw.g[k]/sw.T*100:0,bad=k!="out"&&p>60;return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:.9rem"><span>'+SBL[k]+'</span><b style="color:var(--'+(bad?"ba":"ok")+')">'+p.toFixed(0)+'%</b></div><div style="height:6px;background:var(--pr2);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+Math.min(p,100)+'%;background:var(--'+(bad?"ba":"pr")+')"></div></div><small class="mu">'+L.filter(function(o){return subOf(o.x)==k}).map(function(o){return o.x.t}).join(" · ")+'</small></div>'}).join("")+'<p class="mu" style="margin:8px 0 4px">Tijolo pesa <b>'+sw.T.toFixed(0)+'%</b> da carteira (meta mínima de '+TJMIN+'%); as barras mostram a divisão dentro do tijolo. O subtipo vem de um mapa próprio do app (pesquisado fundo a fundo) ou, na falta dele, do informe da CVM. Sugestão: nenhum subtipo acima de 60% do tijolo.</p>';
-  h+='<h2 style="margin-top:14px">Qualidade dos imóveis (tijolo)</h2><div style="overflow-x:auto"><table style="min-width:560px;width:100%;border-collapse:collapse;font-size:.8rem"><tr class="mu" style="text-align:right;font-size:.72rem"><th style="text-align:left;padding:4px 6px">Ativo</th><th>Vacância</th><th>Inadimpl.</th><th>Contratos vencem em 12m</th><th>Indexador da receita</th><th>Maior setor</th></tr>'+L.map(function(o){var x=o.x;return '<tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:6px"><b>'+x.t+'</b></td><td style="'+cl(x.vac,10,20)+'">'+pc1(x.vac)+'</td><td style="'+cl(x.inad,2,5)+'">'+pc1(x.inad)+'</td><td style="'+cl(x.venc12,25,40)+'">'+pc1(x.venc12)+'</td><td class="mu">'+ixTxt(x)+'</td><td class="mu">'+(x.setor1&&x.setor1p!=null?x.setor1+" "+pc1(x.setor1p):"—")+'</td></tr>'}).join("")+'</table></div>';
-  h+='<p class="mu" style="margin:8px 0 4px">Dados do informe trimestral da CVM (atrasam até 3 meses). "—" = o fundo não informou ou o dado não é confiável. Vacância e inadimplência entram na nota do ativo quando existem.'+(ta.cov>0?' Indexador do tijolo (ponderado, '+ta.cov.toFixed(0)+'% do tijolo com dado): '+[["ipca","IPCA"],["igpm","IGP-M"],["inpc","INPC"],["incc","INCC"]].filter(function(z){return ta.p[z[0]]>0.4}).map(function(z){return z[1]+" "+ta.p[z[0]].toFixed(0)+"%"}).join(" · ")+'.':'')+(ta.cov<70&&ta.fa.length?' O indexador do tijolo só entra na nota quando os dados cobrem 70% do tijolo. Faltam dados de '+ta.fa.join(", ")+': registre a análise (o pedido de análise já pede os indexadores).':'')+'</p>'}
- if(P.length){h+='<h2 style="margin-top:14px">Concentração dos fundos de papel</h2><div style="overflow-x:auto"><table style="min-width:380px;width:100%;border-collapse:collapse;font-size:.8rem"><tr class="mu" style="text-align:right;font-size:.72rem"><th style="text-align:left;padding:4px 6px">Ativo</th><th>Maior ativo</th><th>Maior emissor</th></tr>'+P.map(function(o){var x=o.x;return '<tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:6px"><b>'+x.t+'</b></td><td style="'+cl(x.ativo1,10,20)+'">'+pc1(x.ativo1)+'</td><td class="mu">'+pc1(x.emis1)+'</td></tr>'}).join("")+'</table></div><p class="mu" style="margin:8px 0 4px">Maior ativo = o maior CRI ou cota, em % do valor dos ativos listados pelo fundo. Maior emissor = a maior securitizadora ou fundo emissor (não é o devedor: o devedor só aparece no relatório gerencial). Acima de 20% em um único ativo, o app avisa.</p>'}
- return h}
-function rkOf(x){return x.rk&&RKL[x.rk]?x.rk:RKD[x.t]||(x.seg&&RKL[x.seg]?x.seg:null)||(x.tp=="Agro"?"agro":"na")}
-function rkW(w){var g={};S.a.forEach(function(x,i){var k=rkOf(x);g[k]=(g[k]||0)+w[i]});return g}
-function ixCart(w){var IK=["cdi","ipca","igpm","pre","out"],g={cdi:0,ipca:0,igpm:0,pre:0,out:0},tot=0,cov=0,n=0,N=0,sem=[];
- S.a.forEach(function(x,i){var k=rkOf(x);if(k!="agro"&&k!="papel"&&k!="hib")return;N++;tot+=w[i];var E=(S.inv||[]).filter(function(e){return e.t==x.t&&!e.del&&e.ix&&e.ix.cdi!=null}).sort(function(a,b){return a.d<b.d?1:-1});
-  if(!E.length){sem.push(x.t);return}n++;cov+=w[i];IK.forEach(function(q){g[q]+=w[i]*(E[0].ix[q]||0)/100})});
- var p={},mx=0,mk="";IK.forEach(function(q){p[q]=cov>0?g[q]/cov*100:0;if(p[q]>mx){mx=p[q];mk=q}});
- var cv=tot>0?cov/tot*100:0,pen=cv>=50&&mx>70?Math.min(5,Math.max(1,Math.round((mx-70)/5))):0,NM={cdi:"CDI",ipca:"IPCA",igpm:"IGP-M",pre:"Pré",out:"Outros"};
- return{p:p,n:n,N:N,cv:cv,pen:pen,mk:NM[mk]||"",mx:mx,sem:sem}}
-function ixBox(w){var o=ixCart(w);if(!o.N)return"";var NM=[["cdi","CDI"],["ipca","IPCA"],["igpm","IGP-M"],["pre","Pré"],["out","Outros"]],H='<h2 style="margin-top:14px">Indexadores do crédito</h2>';
- if(!o.n)return H+'<p class="mu">Ainda sem dados. Use o pedido de análise do relatório gerencial (agora com perguntas de indexador) e registre a análise de cada fundo de crédito: o app soma pelos pesos da carteira.</p>';
- return H+NM.filter(function(z){return o.p[z[0]]>0.4}).sort(function(a,b){return o.p[b[0]]-o.p[a[0]]}).map(function(z){var p=o.p[z[0]],bad=o.cv>=50&&p>70&&z[0]!="out";return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:.9rem"><span>'+z[1]+'</span><b style="color:var(--'+(bad?"ba":"ok")+')">'+p.toFixed(0)+'%</b></div><div style="height:6px;background:var(--pr2);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+Math.min(p,100)+'%;background:var(--'+(bad?"ba":"pr")+')"></div></div></div>'}).join("")+'<p class="mu" style="margin:8px 0 4px">Baseado em '+o.n+' de '+o.N+' ativos de crédito com análise registrada ('+o.cv.toFixed(0)+'% do crédito). Limite sugerido por indexador: 70%.'+(o.sem.length?' Faltam: '+o.sem.join(", ")+'.':'')+'</p>'}
-function rkPen(w){var g=rkW(w),t={},m=0,tx="";S.a.forEach(function(x,i){t[x.tp]=(t[x.tp]||0)+w[i]});Object.keys(g).forEach(function(k){if(k!="na"&&g[k]-50>m){m=g[k]-50;tx=RKL[k]+" "+g[k].toFixed(0)+"%"}});Object.keys(t).forEach(function(k){if(t[k]-50>m){m=t[k]-50;tx=k+" "+t[k].toFixed(0)+"%"}});var p1=m>0?Math.min(10,Math.max(1,Math.round(m/2))):0,cr=(g.agro||0)+(g.papel||0)+(g.hib||0),p2=cr>60?Math.min(8,Math.max(1,Math.round((cr-60)/3))):0;var ix=ixCart(w),p3=ix.pen,tj=rkTj(w);return{p:Math.min(20,Math.min(15,p1+p2)+p3+tj.p4+tj.p5+tj.p6),p1:p1,p2:p2,p3:p3,p4:tj.p4,p5:tj.p5,p6:tj.p6,tj:tj,ix:ix,cr:cr,t:tx,mt:m,g:g}}
-function elg(w,pb){var wt={},ig=100/S.a.length,c1=function(z){return z.toFixed(1).replace(".",",")},E=[],L=[];S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i]});var wr=rkW(w),cr=(wr.agro||0)+(wr.papel||0)+(wr.hib||0);
- S.a.forEach(function(x,i){var s=sc(x).s,m=atn(x,w[i],pb);
-  if(!m.length){var gk=rkOf(x);if(gk!="na"&&wr[gk]>50&&!(gk=="agro"&&wt[x.tp]>50))m.push(RKL[gk]+" já pesa "+c1(wr[gk])+"% da carteira (limite 50%)");if(cr>60&&(gk=="agro"||gk=="papel"||gk=="hib"))m.push("o crédito já pesa "+c1(cr)+"% da carteira (limite 60%): aporte em tijolo ou energia");if(wt[x.tp]>50)m.push(x.tp+" já pesa "+c1(wt[x.tp])+"% da carteira (limite 50%)");if(x.pvp>1.1)m.push("P/VP "+x.pvp.toFixed(2).replace(".",",")+" acima de 1,10 (ágio)");if(s<70)m.push("nota "+s+" abaixo de 70");if(x.pvp!=null&&x.pvp<ID.pvp[0])m.push("P/VP "+x.pvp.toFixed(2).replace(".",",")+" abaixo de 0,80: o mercado está desconfiando");var dd2=dyv(x);if(dd2!=null&&dd2>ID.dy[1])m.push("DY "+c1(dd2)+"% acima de 20%: possível prêmio de risco")}
-  if(m.length)E.push({x:x,m:m});else L.push({x:x,s:s,w:w[i],r:s+(w[i]<ig?10:0)+(w[i]<pb.lo?5:0)})});
- L.sort(function(a,b){return b.r-a.r});L=L.slice(0,3);
- return{E:E,L:L}}
-function rkVal(){var g={},T=0;S.a.forEach(function(x){var v=x.q*pr(x);T+=v;var k=rkOf(x);g[k]=(g[k]||0)+v});return{g:g,T:T}}
-function rkNeed(){var o=rkVal(),T=o.T,g=o.g,cr=(g.agro||0)+(g.papel||0)+(g.hib||0),n=0,tx=[];if(!T)return null;if(cr/T>.6){n=Math.max(n,cr/.6-T);tx.push("o crédito ir de "+(cr/T*100).toFixed(0)+"% para 60%")}
- Object.keys(g).forEach(function(k){if(k!="na"&&g[k]/T>.5){n=Math.max(n,g[k]/.5-T);if(!(k=="agro"&&cr/T>.6))tx.push(RKL[k]+" ir de "+(g[k]/T*100).toFixed(0)+"% para 50%")}});return{n:Math.round(n/100)*100,tx:tx}}
-function efeito(AL){var o=rkVal();if(!o.T)return"";var g={},add=0;Object.keys(o.g).forEach(function(k){g[k]=o.g[k]});AL.forEach(function(a){var x=S.a.filter(function(y){return y.t==a[0]})[0];if(x){var k=rkOf(x);g[k]=(g[k]||0)+a[1];add+=a[1]}});if(!(add>0))return"";var T2=o.T+add,c0=((o.g.agro||0)+(o.g.papel||0)+(o.g.hib||0))/o.T*100,c2=((g.agro||0)+(g.papel||0)+(g.hib||0))/T2*100,f=function(z){return z.toFixed(1).replace(".",",")},t='<p style="margin:10px 0 4px"><b>Efeito na carteira:</b> crédito '+f(c0)+'% → <b>'+f(c2)+'%</b> (limite 60%)';if(o.g.agro)t+=' · Fiagros '+f(o.g.agro/o.T*100)+'% → <b>'+f((g.agro||0)/T2*100)+'%</b> (limite 50%)';return t+'.</p>'}
-function cnUp(){var e=$("cn");if(!e)return;if(!S.a.length){e.innerHTML="";return}var w=pesos(),pb=pband(S.a.length),nd=rkNeed(),el=elg(w,pb),pn=rkPen(w),raw=0;S.a.forEach(function(x,i){raw+=sc(x).s*w[i]/100});raw=Math.round(raw);var nf=Math.max(0,raw-pn.p),R2=function(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")};
- var h='<div style="background:var(--pr2);border-radius:12px;padding:10px;font-size:.88rem;line-height:1.45"><b>🧭 Próximo passo</b>';
- if(nd&&nd.n>0)h+='<br>1º Aportar <b>fora de crédito</b> (tijolo, energia): faltam cerca de <b>'+R2(nd.n)+'</b> para '+nd.tx.join(" e ")+'.';else h+=nf<75?'<br>1º Nota '+nf+' abaixo da meta de 75: revise os ativos em Atenção.':'<br>✅ Carteira dentro dos limites de concentração. Mantenha aportes equilibrados.';
- h+=el.L.length?'<br>2º Melhores destinos agora: <b>'+el.L.map(function(o){return o.x.t}).join(", ")+'</b>.':'<br>2º Nenhum ativo da carteira está em condições de receber aporte agora: aguarde a atualização ou veja Oportunidade.';
- var ixo=ixCart(w);if(ixo.N>0&&ixo.n<ixo.N)h+='<br>Registre a análise de '+(ixo.N-ixo.n)+' ativo(s) de crédito para medir a exposição por indexador.';var tal=tijAl(w);if(tal.length)h+='<br>Imóveis e crédito: '+tal.length+' ponto(s) de atenção (vacância, contratos, indexador, subtipo). Veja o passo a passo em <b>Atenção</b>.';if(pn.p>0)h+='<br>3º Ao sair dos limites, a nota da carteira recupera até <b>'+pn.p+'</b> pontos (de '+nf+' para '+(nf+pn.p)+'). Veja em <b>Buy and Hold</b> onde cada ponto foi perdido e como recuperar.';
- e.innerHTML=h+'</div>'}
-function sbSet(t,v){var x=S.a.filter(function(a){return a.t==t})[0];if(x){x.sbu=v;sv();bh()}}
-function rkSet(t,v){var x=S.a.filter(function(a){return a.t==t})[0];if(x){x.rk=v;sv();bh()}}
-function rkBox(w){var g=rkW(w),ks=Object.keys(RKL).filter(function(k){return g[k]>0}).sort(function(a,b){return g[b]-g[a]}),cr=(g.agro||0)+(g.papel||0)+(g.hib||0);
- return '<h2 style="margin-top:14px">Concentração por fonte de risco</h2>'+ks.map(function(k){var p=g[k],bad=k!="na"&&p>50;return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:.9rem"><span>'+RKL[k]+'</span><b style="color:var(--'+(bad?"ba":"ok")+')">'+p.toFixed(0)+'%</b></div><div style="height:6px;background:var(--pr2);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+Math.min(p,100)+'%;background:var(--'+(bad?"ba":"pr")+')"></div></div><small class="mu">'+S.a.filter(function(x){return rkOf(x)==k}).map(function(x){return x.t}).join(" · ")+'</small></div>'}).join("")+'<p class="mu" style="margin:8px 0 4px">Ligado a crédito (agro, papel e híbridos com crédito): <b style="color:var(--'+(cr>60?"ba":"ok")+')">'+cr.toFixed(0)+'%</b> (limite sugerido: 60%). Por fonte de risco, o limite sugerido é 50%. Acima dos limites, a nota da carteira perde pontos.</p><details><summary class="mu" style="cursor:pointer">Ajustar classificação dos ativos</summary>'+S.a.map(function(x){return '<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0"><span>'+x.t+'</span><select onchange="rkSet(\''+x.t+'\',this.value)">'+Object.keys(RKL).map(function(k){return '<option value="'+k+'"'+(rkOf(x)==k?" selected":"")+'>'+RKL[k]+'</option>'}).join("")+'</select></div>'+(isTij(x)?'<div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 6px 12px"><small class="mu">subtipo</small><select onchange="sbSet(\''+x.t+'\',this.value)"><option value=""'+(x.sbu?"":" selected")+'>Automático (mapa do app)</option>'+Object.keys(SBL).map(function(k){return '<option value="'+k+'"'+(x.sbu==k?" selected":"")+'>'+SBL[k]+'</option>'}).join("")+'</select></div>':'')}).join("")+'</details>'+ixBox(w)}
-function rt12(d,x){return d!=null&&x.var12!=null?d+x.var12:null}
-function sc(x){
- var s=0,nt=[],p=x.pvp,d=x.dy2!=null?x.dy2:x.dy,v=(x.vac!=null&&isTij(x))?x.vac:null,l=x.liq;
- if(p==null){s+=15;nt.push("sem P/VP")}else if(p<0.8){s+=18;nt.push("P/VP muito baixo ("+p+"): investigue o motivo")}else if(p<=1){s+=30}else if(p<=1.05){s+=26}else if(p<=1.1){s+=16;nt.push("P/VP acima de 1,05")}else{s+=5;nt.push("caro: P/VP "+p)}
- if(d==null){s+=10;nt.push("sem DY")}else if(d>=12)s+=(d>20?20:30);else if(d>=10)s+=25;else if(d>=8){s+=15;nt.push("DY moderado ("+d.toFixed(1)+"%)")}else{s+=5;nt.push("DY baixo ("+d.toFixed(1)+"%)")}
- if(v==null){var sg=sinais(x);s+=(sg.r=="ok"?10:sg.r=="nok"?0:5)+(sg.v=="ok"?10:sg.v=="nok"?0:5);if(sg.r=="nok")nt.push("proventos em queda ("+sg.tr.toFixed(0)+"% nos últimos 3 meses)");if(sg.v=="nok")nt.push("patrimônio por cota caiu "+Math.abs(sg.vp).toFixed(1)+"% em 6 meses")}else{var vp=v<=5?20:v<=10?16:v<=20?8:0,g2=sinais(x),fm=function(z){return String(z).replace(".",",")};if(g2.r!=null||g2.v!=null)vp=Math.min(vp,(g2.r=="ok"?10:g2.r=="nok"?0:5)+(g2.v=="ok"?10:g2.v=="nok"?0:5));var ia=x.inad;if(ia!=null){if(ia>5){vp=Math.max(0,vp-6);nt.push("inadimplência alta ("+fm(ia)+"%)")}else if(ia>2){vp=Math.max(0,vp-3);nt.push("inadimplência "+fm(ia)+"%")}}if(v>20)nt.push("vacância alta ("+fm(v)+"%)");else if(v>10)nt.push("vacância "+fm(v)+"%");if(g2.r=="nok")nt.push("proventos em queda ("+g2.tr.toFixed(0)+"% nos últimos 3 meses)");if(g2.v=="nok")nt.push("patrimônio por cota caiu "+Math.abs(g2.vp).toFixed(1)+"% em 6 meses");s+=vp}
- if(l==null)s+=10;else if(l>=2000)s+=20;else if(l>=1000)s+=16;else if(l>=500){s+=10;nt.push("liquidez média")}else{s+=4;nt.push("liquidez baixa")}
- if(d!=null&&d>20)nt.push("DY muito alto ("+d.toFixed(1)+"%): o mercado pode estar precificando risco (perde 10 pontos de DY)");
- s=Math.max(0,s);return{s:s,n:nt}}
-function tg(s){return '<span class="t '+(s>=75?"ok":s>=60?"wa":"ba")+'">'+s+'</span>'}
-function pesos(){var T=0;S.a.forEach(function(x){T+=x.q*pr(x)});return S.a.map(function(x){return T?x.q*pr(x)/T*100:0})}
-function tabBH(w,pb){var L=S.a.map(function(x,i){return{x:x,w:w[i],s:sc(x).s}}).sort(function(a,b){return b.w-a.w}),sd=0,wd=0,sp=0,wp=0;
- L.forEach(function(o){var d=dyv(o.x);if(d!=null){sd+=o.w*d;wd+=o.w}if(o.x.pvp!=null){sp+=o.w*o.x.pvp;wp+=o.w}});
- var c1=function(v){return v.toFixed(1).replace(".",",")},f2=function(v){return v.toFixed(2).replace(".",",")},
- fl=function(v){return v==null?"—":"R$ "+(v>=1000?c1(v/1000)+" M":v+" mil")},
- sg=function(v){return v==null?"":v>=0?"color:var(--ok)":"color:var(--ba)"},sn=function(v){return v==null?"—":(v>0?"+":"")+c1(v)+"%"},
- dot=function(v){return v=="ok"?'<span style="color:var(--ok)">●</span>':v=="nok"?'<span style="color:var(--ba)">●</span>':'<span class="mu">●</span>'},
- st='position:sticky;left:0;background:var(--card);text-align:left;padding:6px',
- h='<p class="mu" style="margin:12px 0 2px">DY médio ponderado: <b>'+(wd?c1(sd/wd)+"%":"—")+'</b> · P/VP médio: <b>'+(wp?f2(sp/wp):"—")+'</b></p><p class="mu" style="margin:0 0 6px">Faixas ideais: P/VP 0,80–1,05 · DY 10–20% · Liquidez ≥ R$ 500 mil · Peso '+c1(pb.lo)+"–"+c1(pb.hi)+"% por ativo ("+S.a.length+' ativos). Verde = dentro da faixa, vermelho = fora. Toque numa linha para ver como o DY foi calculado. Se preferir, gire o celular na horizontal para ver todas as colunas.</p><div style="overflow-x:auto"><table style="min-width:800px;width:100%;border-collapse:collapse;font-size:.8rem"><tr class="mu" style="text-align:right;font-size:.72rem"><th style="position:sticky;left:0;background:var(--card);text-align:left;padding:4px 6px">Ativo</th><th>Tipo</th><th>Peso</th><th>Cotação</th><th>PM</th><th>vs PM</th><th>DY 12m</th><th>Preço 12m</th><th>Retorno 12m</th><th>P/VP</th><th>Liq./dia</th><th>Renda</th><th>Patr.</th><th>Estab.</th><th>Nota</th></tr>';
- L.forEach(function(o){var x=o.x,d=dyv(x),p=pr(x),r=x.pm&&p?(p/x.pm-1)*100:null,g=sinais(x),wl=o.w<pb.lo?"meta ≥ "+c1(pb.lo)+"%":o.w>pb.hi?"meta ≤ "+c1(pb.hi)+"%":"";
-  h+='<tr onclick="dt(\''+x.t+'\')" style="cursor:pointer;border-top:1px solid var(--bd);text-align:right"><td style="'+st+'"><b>'+x.t+'</b></td><td class="mu">'+x.tp+'</td><td style="'+okc(o.w,pb.lo,pb.hi)+'">'+c1(o.w)+"%"+(wl?'<br><small style="color:var(--ba)">'+wl+"</small>":"")+"</td><td>"+R(p)+'</td><td class="mu">'+(x.pm?R(x.pm):"—")+'</td><td style="'+sg(r)+'">'+sn(r)+'</td><td style="'+okc(d,ID.dy[0],ID.dy[1])+'">'+(d!=null?c1(d)+"%"+(x.dy2!=null?"*":""):"—")+'</td><td style="'+sg(x.var12)+'">'+sn(x.var12)+'</td><td style="'+sg(rt12(d,x))+'">'+sn(rt12(d,x))+'</td><td style="'+okc(x.pvp,ID.pvp[0],ID.pvp[1])+'">'+(x.pvp!=null?f2(x.pvp):"—")+'</td><td style="'+okc(x.liq,ID.liq,1e12)+'">'+fl(x.liq)+"</td><td>"+dot(g.r)+"</td><td>"+dot(g.v)+"</td><td>"+dotE(x)+"</td><td>"+tg(o.s)+"</td></tr>"+dd(x)});
- return h+'</table></div><p class="mu">* DY calculado pelos seus recebimentos (por cota). PM = seu preço médio. vs PM = cotação comparada ao PM. Preço 12m = variação do preço da cota em 12 meses. Renda e Patr. = sinais indiretos de vacância e inadimplência: Renda = proventos por cota dos últimos 3 meses contra os 3 anteriores (vermelho se caíram mais de 10%); Patr. = valor patrimonial da cota em 6 meses (vermelho se caiu mais de 3%); cinza = dados insuficientes. P/VP, DY (CVM), liquidez e preço 12m vêm do robô, atualizado em '+(M.atualizado?M.atualizado.split("-").reverse().join("/"):"—")+".</p>"}
-function bh(){dyp();
- if(!S.a.length){$("bhr").innerHTML='<p class="mu">Importe o seu extrato do BTG em Relatórios para ver a análise.</p>';return}
- var w=pesos(),tot=0,al=[],med=0,pb=pband(S.a.length),lw=[];
- S.a.forEach(function(x,i){var r=sc(x);med+=r.s*w[i]/100;if(r.s<60)al.push(x.t+": qualidade baixa");if(w[i]>pb.hi)al.push(x.t+": concentração de "+w[i].toFixed(1)+"% da carteira (meta até "+pb.hi.toFixed(1)+"%)");if(w[i]<pb.lo)lw.push(x.t+": "+w[i].toFixed(1)+"% (meta a partir de "+pb.lo.toFixed(1)+"%)");r.n.forEach(function(t){if(r.s<75)al.push(x.t+": "+t)})});
- med=Math.round(med);var raw=med,pn=rkPen(w);med=Math.max(0,med-pn.p);var mx=Math.max.apply(null,w),div=S.a.length<8;
- var wt={};S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i]});Object.keys(wt).forEach(function(k){if(wt[k]>50)al.push(k+": "+wt[k].toFixed(0)+"% da carteira (sugerido até 50%)")});var wr=rkW(w);Object.keys(wr).forEach(function(k){if(k!="na"&&wr[k]>50&&!(k=="agro"&&wt.Agro>50))al.push(RKL[k]+": "+wr[k].toFixed(0)+"% da carteira (sugerido até 50% por fonte de risco)")});var crp=rkPen(w);if(crp.p2>0)al.push("Exposição total a crédito: "+crp.cr.toFixed(0)+"% da carteira (sugerido até 60%)");if(crp.p3>0)al.push("Indexador "+crp.ix.mk+": "+crp.ix.mx.toFixed(0)+"% do crédito analisado (sugerido até 70%)");var tAl=tijAl(w);tAl.forEach(function(a){al.push(a)});var tpx=tAl.length>0||Object.keys(wt).some(function(k){return wt[k]>50})||Object.keys(wr).some(function(k){return k!="na"&&wr[k]>50})||crp.p2>0||crp.p3>0||crp.p4>0||crp.p5>0||crp.p6>0,ok=med>=75&&mx<=pb.hi&&!div&&!tpx,md=med>=60;
- var nb=nfBand(med),h='<div class="vd '+(ok?"ok":nb.c=="ba"?"ba":"wa")+'" style="color:#fff">'+(ok?"✅ ":nb.c=="ba"?"❌ ":"⚠️ ")+"Qualidade da carteira: "+nb.k+(ok||nb.c=="ba"?"":nb.i>=2?" (com pontos de atenção)":", com pontos de atenção")+" (nota "+med+"/100)</div>"+nfBar(med)+'<p class="mu" style="margin:6px 0 0">'+(nb.nx?"Faltam "+nb.fl+" ponto(s) para "+nb.nx+".":"Você está na faixa máxima.")+"</p>";
- if(pn.p>0)h+='<p class="mu">Nota média dos ativos: <b>'+raw+'</b>.'+(pn.p1>0?' Desconto por concentração: <b>−'+pn.p1+'</b> ('+pn.t+'; limite de 50%).':'')+(pn.p2>0?' Desconto por exposição a crédito: <b>−'+pn.p2+'</b> (crédito '+pn.cr.toFixed(0)+'%; limite sugerido de 60%).':'')+(pn.p3>0?' Desconto por concentração de indexador: <b>−'+pn.p3+'</b> ('+pn.ix.mk+' '+pn.ix.mx.toFixed(0)+'% do crédito analisado; limite de 70%).':'')+(pn.p4>0?' Desconto por indexador do tijolo: <b>−'+pn.p4+'</b> ('+pn.tj.ta.mk+' '+pn.tj.ta.mx.toFixed(0)+'% da receita dos contratos; limite de 70%).':'')+(pn.p5>0?' Desconto por concentração de subtipo: <b>−'+pn.p5+'</b> ('+SBL[pn.tj.ks]+' '+pn.tj.ms.toFixed(0)+'% do tijolo; limite de 60%).':'')+(pn.p6>0?' Desconto por contratos, setor ou ativo concentrados: <b>−'+pn.p6+'</b>.':'')+'</p>';if(div)h+='<p class="mu">Poucos ativos ('+S.a.length+"): busque diversificar (8 ou mais).</p>";
- h+=perdasBox(w);h+=composBox(w);h+=nhBox();h+=tabBH(w,pb);h+=rkBox(w);h+=tijBox(w);h+=gdBox(w);
- if(al.length)h+='<h2 style="margin-top:14px">Pontos de atenção</h2>'+al.slice(0,12).map(function(a){return '<div class="r">• '+a+"</div>"}).join("")+(al.length>12?'<p class="mu">+'+(al.length-12)+' ponto(s) a mais na tela Atenção.</p>':"")+'<button class="s" style="width:100%;margin-top:8px" onclick="go(\'at\')">🛠️ Ver o que fazer em cada ponto (Atenção)</button>';
- if(lw.length)h+='<h2 style="margin-top:14px">Abaixo da meta de peso</h2>'+lw.map(function(a){return '<div class="r">• '+a+"</div>"}).join("")+'<p class="mu">Não são avisos: mostram onde faz sentido aportar, desde que o ativo não esteja em Atenção.</p>';
- h+='<button class="s" style="width:100%;margin-top:12px" onclick="go(\'gd\')">ℹ️ Entenda a nota, os indicadores e as faixas ideais</button>';
- $("bhr").innerHTML=h;ate(w);fresh()}
-function vres(x,p,g){var q=x.q,pm=x.pm,f=0.0005,c=function(v){return R(v)},pc=function(v){return v.toFixed(1).replace(".",",")+"%"},up=function(v){return Math.ceil(v*100-1e-9)/100},
- be=up(pm/(1-f)),al=up(pm*(1+g/100/0.8)/(1-f)),br=(p*(1-f)-pm)*q,im=br>0?br*0.2:0,lq=(al*(1-f)-pm)*q,ln=lq>0?lq*0.8:lq,vp=x.pvp>0?pr(x)/x.pvp:null,h="";
- h+="• Na cotação de "+c(p)+": "+(br>0?"lucro bruto "+c(br)+", imposto de 20% "+c(im)+", <b>lucro líquido "+c(br-im)+"</b>.":"<b>prejuízo</b> de "+c(-br)+".")+"<br>";
- h+="• Preço mínimo para não ter prejuízo: <b>"+c(be)+"</b>"+(be>p?" (+"+pc((be/p-1)*100)+" sobre a cotação)":" (a cotação já está acima)")+".<br>";
- h+="• <b>Preço sugerido para a ordem limitada: "+c(al)+"</b>, que dá lucro líquido de cerca de "+c(ln)+" ("+pc(g)+" sobre o que você pagou) depois de taxas e imposto"+(al>p?", "+pc((al/p-1)*100)+" acima da cotação.":". A cotação já está acima dele: você pode vender agora com ordem limitada no preço atual.")+"<br>";
- if(vp)h+="• Valor patrimonial por cota: <b>"+c(vp)+"</b> "+(al>=vp?"(o preço sugerido já está acima dele).":"(o preço sugerido está abaixo dele).")+"<br>";
- return h+'<small class="mu">No BTG, programe uma ordem limitada de venda de '+q+' cotas a '+c(al)+'. Custo de venda estimado em 0,05% e imposto de 20% sobre o ganho (FII e Fiagro): confirme com seu contador. O app não prevê o preço: ele calcula o mínimo necessário para atingir o lucro que você escolheu.</small>'}
-function vcalc(t){var x=S.a.filter(function(y){return y.t==t})[0],p=n($("vp_"+t).value),g=n($("vg_"+t).value);if(!x)return;if(!(p>0)){$("vr_"+t).innerHTML='<small class="mu">Digite a cotação atual do ativo.</small>';return}if(g==null||g<0)g=0;$("vr_"+t).innerHTML=vres(x,p,g)}
-function venda(x){var p=pr(x),t=x.t;if(!(x.pm>0&&x.q>0&&p>0))return"";
- return '<b>💲 Calcular o preço de venda</b><div class="mu" style="font-size:.8rem">Digite a cotação de agora (a que vem preenchida é o último fechamento) e o lucro líquido que você quer.</div><div class="g" style="margin-top:6px"><div><label>Cotação agora (R$)</label><input id="vp_'+t+'" value="'+p.toFixed(2).replace(".",",")+'" inputmode="decimal" oninput="vcalc(\''+t+'\')"></div><div><label>Lucro líquido desejado (%)</label><input id="vg_'+t+'" value="5" inputmode="decimal" oninput="vcalc(\''+t+'\')"></div></div><div id="vr_'+t+'" style="margin-top:8px">'+vres(x,p,5)+"</div>"}
-function atn(x,w,pb){var r=[],s=sc(x).s,g=sinais(x);
- if(s<60)r.push("nota baixa ("+s+")");
- if(w>pb.hi)r.push("peso acima da meta ("+w.toFixed(1).replace(".",",")+"%, meta até "+pb.hi.toFixed(1).replace(".",",")+"%)");
- if(g.r=="nok")r.push("proventos por cota em queda ("+Math.abs(g.tr).toFixed(0)+"% em 3 meses)");
- if(isTij(x)&&x.vac!=null&&x.vac>20)r.push("vacância alta ("+x.vac.toFixed(1).replace(".",",")+"%)");
- if(isTij(x)&&x.inad!=null&&x.inad>5)r.push("inadimplência alta ("+x.inad.toFixed(1).replace(".",",")+"%)");
- if(g.v=="nok")r.push("valor patrimonial da cota em queda ("+Math.abs(g.vp).toFixed(1).replace(".",",")+"% em 6 meses)");
- return r}
-function rkPenC(w){var g=rkW(w),t={},m=0;S.a.forEach(function(x,i){t[x.tp]=(t[x.tp]||0)+w[i]});Object.keys(g).forEach(function(k){if(k!="na"&&g[k]-50>m)m=g[k]-50});Object.keys(t).forEach(function(k){if(t[k]-50>m)m=t[k]-50});var cr=(g.agro||0)+(g.papel||0)+(g.hib||0);return Math.max(0,m)/2+Math.max(0,cr-60)/3+rkTjC(w)}
-function simGain(x){if(!S.a.length||!x.price)return 0;var vs=S.a.map(function(a){return a.q*pr(a)}),T=vs.reduce(function(p,q){return p+q},0);if(!(T>0))return 0;var A=T*.05,T2=T+A,sa=S.a,g=0;
- try{var cx={t:x.t,tp:x.tp,q:A/x.price,price:x.price,pvp:x.pvp,dy:x.dy,liq:x.liq,rtd:x.rtd,vp6:x.vp6,var12:x.var12,seg:x.seg,rk:x.rk,vac:x.vac,inad:x.inad,sub:x.sub,ix_ipca:x.ix_ipca,ix_igpm:x.ix_igpm,ix_inpc:x.ix_inpc,ix_incc:x.ix_incc,venc12:x.venc12,setor1:x.setor1,setor1p:x.setor1p,ativo1:x.ativo1};
-  var w0=vs.map(function(v){return v/T*100}),r0=0;sa.forEach(function(a,i){r0+=sc(a).s*w0[i]/100});var f0=r0-rkPenC(w0);
-  S.a=sa.concat([cx]);var w1=vs.map(function(v){return v/T2*100}).concat([A/T2*100]),r1=0;S.a.forEach(function(a,i){r1+=sc(a).s*w1[i]/100});g=(r1-rkPenC(w1))-f0}catch(e){g=0}finally{S.a=sa}
- return g}
-function cand(x){var d=dyv(x),r=rt12(d,x),nd=rkNeed(),k=rkOf(x);
- if(sc(x).s<70)return false;
- if(x.pvp==null||x.pvp<ID.pvp[0]||x.pvp>ID.pvp[1])return false;
- if(d!=null&&d>ID.dy[1])return false;
- if(x.liq==null||x.liq<ID.liq)return false;
- if(r!=null&&r<0)return false;
- if(isTij(x)&&((x.vac!=null&&x.vac>15)||(x.inad!=null&&x.inad>5)))return false;
- if(nd&&nd.n>0&&(k=="na"||k=="agro"||k=="papel"||k=="hib"))return false;
- return simGain(x)>0}
-function rank(all){dyp();var w=pesos(),wt={},md=0,have={};S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i];md+=sc(x).s*w[i]/100;if(isTij(x))have[subOf(x)]=1});
- return S.c.filter(function(x){var g=sinais(x);return g.r!="nok"&&g.v!="nok"&&!(x.pvp!=null&&x.pvp<ID.pvp[0])&&!(x.dy!=null&&x.dy>ID.dy[1])&&(!S.a.length||sc(x).s>=70)&&(all||cand(x))}).map(function(x){var s=sc(x).s,v=wt[x.tp]||0,aj=v>50?-12:(v<35?6:0);var gg=simGain(x),sb=isTij(x)?subOf(x):"out",nb=(sb!="out"&&!have[sb])?4:0;return{x:x,i:S.c.indexOf(x),s:s,r:s+aj+Math.round(gg*3)+nb,aj:aj,v:v,g:gg,sb:sb,nb:nb}}).sort(function(a,b){return b.r-a.r})}
-function motN(o){var x=o.x,g=sinais(x),c1=function(z){return z.toFixed(1).replace(".",",")},m=["nota "+o.s+(o.g>0?", a compra melhora a nota da carteira em cerca de +"+c1(o.g)+" ponto(s)":"")];
- if(o.nb>0)m.push("subtipo novo na carteira: "+SBL[o.sb]);else if(o.sb&&o.sb!="out")m.push("subtipo: "+SBL[o.sb]);
- if(isTij(x)&&x.vac!=null)m.push("vacância "+c1(x.vac)+"%"+(x.inad!=null&&x.inad>0?" e inadimplência "+c1(x.inad)+"%":""));
- if(isTij(x)&&ixTij(x).length)m.push("contratos: "+ixTxt(x));
- if(o.aj>0)m.push(x.tp+" pesa só "+c1(o.v)+"% da sua carteira, então ajuda a equilibrar");
- if(x.pvp!=null)m.push("P/VP "+x.pvp.toFixed(2).replace(".",",")+(x.pvp<=1?" (abaixo do valor patrimonial)":""));
- if(x.dy!=null)m.push("DY 12m "+c1(x.dy)+"%");
- if(x.price>PCO)m.push("cota de R$ "+c1(x.price)+": um aporte pequeno compra poucas cotas");
- if(x.liq!=null)m.push("liquidez R$ "+(x.liq>=1000?c1(x.liq/1000)+" M":x.liq+" mil")+" por dia");
- m.push(g.r=="ok"&&g.v=="ok"?"sem sinal de queda nos proventos nem no patrimônio":"sinais de renda e patrimônio sem dados suficientes");return m}
-function reinv(){dyp();
- var v=n($("vl").value);if(!v||!S.a.length){$("rer").innerHTML='<p class="mu">Informe um valor e tenha ativos cadastrados.</p>';return}S.rv={d:hoje()};sv();
- var w=pesos(),pb=pband(S.a.length),wt={},ig=100/S.a.length,c1=function(z){return z.toFixed(1).replace(".",",")},E=[],L=[],h="";
- S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i]});
- var el=elg(w,pb);E=el.E;L=el.L;
- var N=[],tot=L.length+N.length,AL=[];
- if(!tot)h='<p><b>Nenhum ativo em condições de receber aporte agora.</b> Todos os seus ativos têm algum aviso de atenção ou estão fora dos critérios abaixo. Atualize o robô de mercado e o extrato e tente de novo. Ativos novos aparecem na tela de Oportunidade.</p>';
- else{var p=v/tot,sob=0,k=0;
-  h='<p class="mu">'+(L.length?L.length+" da sua carteira":"Nenhum ativo da sua carteira está em condições")+(N.length?(L.length?" e ":", então indico ")+N.length+" ativo(s) novo(s)":"")+". Valor dividido em "+tot+" parte(s):</p>";
-  var lin=function(t,cp,pc,mot,nv,pm){var dp=pm>0&&pc?(pc/pm-1)*100:null,pmt=pm>0?' · PM '+R(pm)+(dp!=null?' ('+(Math.abs(dp)<.05?'cota igual ao PM':'cota '+c1(Math.abs(dp))+'% '+(dp<0?'abaixo':'acima')+' do PM')+')':''):'';var q=pc?Math.floor(p/pc):0;AL.push([t,q*pc]);sob+=pc?p-q*pc:p;k++;return '<div class="r" style="align-items:flex-start"><div><b>'+k+'º '+t+'</b> '+(nv?'<span class="t ok">ativo novo</span>':'')+'<br><small class="mu">'+cp+' · '+R(pc)+pmt+'</small><br><small class="mu">'+mot+'</small></div><div style="text-align:right;white-space:nowrap"><b>'+q+' cotas</b><br><small class="mu">'+R(q*pc)+'</small></div></div>'};
-  L.forEach(function(o){var x=o.x,d=dyv(x);h+=lin(x.t,x.tp,pr(x),"nota "+o.s+" · peso "+c1(o.w)+"% (meta "+c1(pb.lo)+"–"+c1(pb.hi)+"%)"+(x.pvp!=null?" · P/VP "+x.pvp.toFixed(2).replace(".",","):"")+(d!=null?" · DY "+c1(d)+"%":"")+" · sem avisos de atenção",0,x.pm)});
-  N.forEach(function(o){h+=lin(o.x.t,o.x.tp,o.x.price,motN(o).join(" · "),1)});
-  h+=efeito(AL)+'<p class="mu">Sobra estimada: '+R(sob)+'. Só entram ativos sem aviso de atenção, sem ágio, com P/VP a partir de 0,80, DY até 20% e fora do tipo e da fonte de risco que já pesam mais de 50%. Enquanto o crédito total passar de 60%, só entram ativos fora de crédito.</p>'}
- if(E.length)h+='<h2 style="margin-top:14px">Não indicados agora</h2>'+E.map(function(e){return '<div class="r" style="align-items:flex-start"><div><b>'+e.x.t+'</b><br><small class="mu">'+e.m.join("; ")+"</small></div></div>"}).join("");
- $("rer").innerHTML=h}
-function op(){var on=$("opn"),nd0=rkNeed();if(on)var oc=rank(true).length-rank().length;if(on)on.innerHTML=(nd0&&nd0.n>0?'<p class="mu">Sua carteira está acima dos limites de crédito: o app procura no mercado e só mostra fundos <b>fora de crédito</b> (tijolo, energia) com segmento conhecido. Fundos de segmento desconhecido ficam ocultos.</p>':'')+(oc>0?'<p class="mu">'+oc+' fundo(s) ocultos por não ajudarem a qualidade da carteira.</p>':'')+funilBox();
- var L=rank();
- $("opr").innerHTML=L.length?L.map(function(o,k){var own=S.a.some(function(a){return a.t===o.x.t});return '<div class="r"><div><b>'+(k+1)+'º '+o.x.t+'</b> '+(own?'<small class="mu">(já na carteira)</small>':'')+'<br><small class="mu">'+o.x.tp+' \u00b7 '+R(o.x.price)+'</small><br><small class="mu">'+motN(o).join(' \u00b7 ')+'</small>'+(own?'':'<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--wa);color:#fff;font-size:.8rem;line-height:1.35">📄 Antes de comprar: analise o último Relatório Gerencial. O passo a passo está em <a style="color:#fff;text-decoration:underline;cursor:pointer" onclick="go(\'at\')">Atenção</a>.</div>')+'</div><div>'+tg(o.s)+'<button class="d" onclick="S.c.splice('+o.i+',1);sv();op()">✕</button></div></div>'}).join("")+(L.length>=3?"":'<p class="mu">Poucos fundos do mercado passam nos filtros agora. O app procura sozinho e só mostra o que atende a todos os critérios.</p>'):'<p class="mu">Nenhum fundo passou nos filtros de qualidade da carteira: nota 70 ou mais, P/VP de 0,80 a 1,05, DY até 20%, liquidez de R$ 500 mil ou mais, retorno 12m não negativo, fora de crédito enquanto o limite estiver estourado e compra que melhore a nota da carteira. '+(S.cd?'Base: '+S.cd.n+' fundos; com liquidez ok: '+S.cd.l+'; com DY: '+S.cd.d+'.':'Dados de mercado não carregados (confira data/mercado.json e recarregue com Ctrl+F5).')+'</p>';
- S.f.opp=L.length&&L[0].s>=75?1:0;sv();fresh()}
-function form(m,x){x=x||{};var sel=function(i,l,v){return '<div><label>'+l+'</label><select id="'+m+i+'"><option value="">—</option><option value="ok"'+(v=="ok"?" selected":"")+'>OK</option><option value="nok"'+(v=="nok"?" selected":"")+'>NÃO OK</option></select></div>'};var f=function(i,l,v){return '<div><label>'+l+'</label><input id="'+m+i+'" value="'+(v==null?"":v)+'" inputmode="decimal"></div>'};
- return '<div class="g"><div><label>Código</label><input id="'+m+'t" value="'+(x.t||"")+'" placeholder="MXRF11"></div><div><label>Tipo</label><select id="'+m+'tp"><option'+(x.tp=="Agro"?"":" selected")+'>FII</option><option'+(x.tp=="Agro"?" selected":"")+'>Agro</option></select></div>'+(m=="a"?f("q","Quantidade de cotas",x.q)+f("pm","Preço médio (R$)",x.pm):"")+f("price","Cotação atual (R$)",x.price)+f("pvp","P/VP",x.pvp)+f("dy","DY 12 meses (%)",x.dy)+f("vac","Vacância (%) opcional",x.vac)+f("liq","Liquidez diária (R$ mil)",x.liq)+'</div><button style="width:100%;margin-top:10px" onclick="sf(\''+m+'\')">Salvar</button>'}
-function rd(m){var g=function(i){return n($(m+i).value)};return{t:$(m+"t").value.trim().toUpperCase(),tp:$(m+"tp").value,price:g("price"),pvp:g("pvp"),dy:g("dy"),vac:g("vac"),liq:g("liq"),q:m=="a"?g("q"):0,pm:m=="a"?g("pm"):0}}
-var ed=-1;
-function sf(m){var o=rd(m);if(!o.t){alert("Informe o código");return}
- if(m=="a"){if(!o.q){alert("Informe a quantidade");return}var ol=ed>=0?S.a[ed]:null;o.dyM=o.dy!=null&&(!ol||o.dy!==ol.dy)?1:(ol&&o.dy!=null?ol.dyM:0);if(ed>=0)S.a[ed]=o;else S.a.push(o);ed=-1}else{delete o.q;delete o.pm;S.c.push(o)}
- sv();m=="a"?ge():op()}
-function ge(){if($("syr")){$("syr").value=CF.rp||"Rogerio51app/carteira-dados";$("syt").value=CF.tk||""}}
-function bk(){$("bx").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
-function rs(){try{S=JSON.parse(decodeURIComponent(escape(atob($("bx").value.trim()))));sv();alert("Dados restaurados!");go("home")}catch(e){alert("Código inválido")}}
-function voz(){var C=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!C){$("vm").textContent="Este navegador não suporta voz. Preencha manualmente abaixo.";conf({});return}
- var r=new C();r.lang="pt-BR";$("vm").textContent="Ouvindo...";
- r.onresult=function(e){var t=e.results[0][0].transcript;$("vm").textContent="Entendi: “"+t+"”";ps(t)};
- r.onerror=function(){$("vm").textContent="Não consegui usar o microfone. Preencha manualmente abaixo.";conf({})};
- try{r.start()}catch(e){conf({})}}
-function ps(t){var u=t.toUpperCase().replace(/\bONZE\b/g,"11"),k=u.replace(/[^A-Z0-9]/g,"").match(/([A-Z]{4})11/),
- s=u.replace(/([A-Z]\s*){4}\s*11/,"").replace(/(\d),(\d)/g,"$1.$2"),nm=s.match(/\d+(\.\d+)?/g)||[];
- conf({op:/VEND/.test(u)?"venda":"compra",t:k?k[1]+"11":"",q:nm[0],p:nm[1]})}
-function conf(o){$("vf").innerHTML='<div class="g"><div><label>Operação</label><select id="vo"><option value="compra"'+(o.op=="venda"?"":" selected")+'>Compra</option><option value="venda"'+(o.op=="venda"?" selected":"")+'>Venda</option></select></div><div><label>Código</label><input id="vt" value="'+(o.t||"")+'"></div><div><label>Quantidade</label><input id="vq" value="'+(o.q||"")+'" inputmode="decimal"></div><div><label>Preço (R$)</label><input id="vp" value="'+(o.p||"")+'" inputmode="decimal"></div></div><button style="width:100%;margin-top:10px" onclick="cf()">✅ Confirmar registro</button>'}
-function cf(){var o=$("vo").value,t=$("vt").value.trim().toUpperCase(),q=n($("vq").value),p=n($("vp").value);if(!t||!q){alert("Confira código e quantidade");return}
- var x=S.a.filter(function(a){return a.t===t})[0];
- if(o=="compra"){if(x){x.pm=((x.q*x.pm)+(q*(p||x.pm)))/(x.q+q);x.q+=q}else S.a.push({t:t,tp:"FII",q:q,pm:p||0,price:p,pvp:null,dy:null,vac:null,liq:null})}
- else{if(!x){alert("Ativo não está na carteira");return}x.q-=q;if(x.q<=0)S.a.splice(S.a.indexOf(x),1)}
- addOp({d:hoje(),k:o=="compra"?"COMPRA":"VENDA",t:t,q:q,p:p||0,v:q*(p||0),s:"app"});sv();alert("Registrado!");go("home")}
-var dvO=0;
-function dvs(){var t=new Date(),hj=iso(t),mc=hj.slice(0,7),dp=new Date(t.getFullYear(),t.getMonth()-1,1),mp=dp.toISOString().slice(0,7),NM=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],P={},A={},PC={},AC={},pd={},es={},PD={},AD={},pend=[],
- fm=function(i){return i.slice(8)+"/"+i.slice(5,7)},ud=function(L){return (L||[]).filter(function(v,i,r){return r.indexOf(v)==i}).sort()};
- S.d.forEach(function(d){var m=d.dt.slice(0,7);
-  if(m==mp){P[d.t]=(P[d.t]||0)+d.v;if(d.pc)PC[d.t]=(PC[d.t]||0)+d.pc;(PD[d.t]=PD[d.t]||[]).push(d.dt)}
-  else if(m==mc){A[d.t]=(A[d.t]||0)+d.v;(AD[d.t]=AD[d.t]||[]).push(d.dt);if(d.pc)AC[d.t]=(AC[d.t]||0)+d.pc;else if(d.tr){var qa=qEst(d.t);if(qa>0){AC[d.t]=(AC[d.t]||0)+d.v/qa;es[d.t]=1}}if(d.dt>hj){pd[d.t]=1;pend.push(d)}}});
- var ks=Object.keys(P).concat(Object.keys(A)).concat(S.a.map(function(a){return a.t})).filter(function(k,i,r){return r.indexOf(k)==i}).sort();
- if(dvO)ks.sort(function(a,b){var x=ud(AD[a])[0]||"9999",y=ud(AD[b])[0]||"9999";return x!=y?(x<y?-1:1):(a<b?-1:1)});
- var f=function(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})},f3=function(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:3,maximumFractionDigits:3})},ds='<span class="mu">—</span>',
- vr=function(p,a){if(a==null)return ds;if(p==null)return '<span class="mu">novo</span>';var d=a-p;if(Math.abs(d)<0.0005)return "=";return '<span style="color:var('+(d>0?"--ok":"--ba")+')">'+(d>0?"▲ +":"▼ ")+(d/p*100).toFixed(0)+"%</span>"},
- dt2=function(L){return '<br><small class="mu">'+ud(L).map(fm).join(", ")+"</small>"},
- tp=0,ta=0,fa=0,m1=NM[dp.getMonth()],m2=NM[t.getMonth()],
- x='<div class="m" style="grid-column:1/-1;overflow-x:auto;padding:6px">';
- if(pend.length){pend.sort(function(a,b){return a.dt<b.dt?-1:1});var tt=0;x+='<p style="margin:0 0 8px;font-size:.85rem"><b>🕒 A receber:</b> '+pend.map(function(d){tt+=d.v;return fm(d.dt)+" "+d.t+" R$ "+f(d.v)}).join(" · ")+" · <b>total R$ "+f(tt)+"</b></p>"}
- x+='<button class="s" style="padding:6px 10px;font-size:.8rem;margin-bottom:8px" onclick="dvO=1-dvO;dvs()">↕ Ordenar por '+(dvO?"ativo (A–Z)":"data de pagamento")+'</button><table style="width:100%;border-collapse:collapse;font-size:.78rem"><tr class="mu" style="text-align:right;font-size:.7rem;line-height:1.15"><th style="text-align:left">Ativo</th><th>'+m1+"<br>R$ · data</th><th>"+m1+"<br>por cota</th><th>"+m2+"<br>R$ · data</th><th>"+m2+"<br>por cota</th><th>Var.</th></tr>";
- ks.forEach(function(k){var p=P[k],a=A[k],pc=PC[k],ac=AC[k],b=(pc!=null&&ac!=null)?[pc,ac]:[p,a];if(p!=null)tp+=p;if(a!=null)ta+=a;else if(p!=null)fa++;
-  x+='<tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:5px 2px"><b>'+k+"</b></td><td>"+(p!=null?f(p)+dt2(PD[k]):ds)+"</td><td>"+(pc!=null?f3(pc):ds)+"</td><td>"+(a!=null?f(a)+(pd[k]?" 🕒":" ✅")+dt2(AD[k]):ds)+"</td><td>"+(ac!=null?(es[k]?"~":"")+f3(ac):ds)+"</td><td>"+vr(b[0],b[1])+"</td></tr>"});
- x+='<tr style="border-top:2px solid var(--bd);text-align:right"><td style="text-align:left"><b>Total</b></td><td><b>'+f(tp)+"</b></td><td></td><td><b>"+f(ta)+"</b></td><td></td><td></td></tr></table>"+(S.d.length?'<p class="mu" style="margin:8px 0 0">✅ pago · 🕒 a pagar · "—" ainda sem registro no extrato (pagamentos recebidos hoje só aparecem depois da próxima importação). A data abaixo do valor é a data do pagamento. A variação usa o valor por cota quando existe nos dois meses, para não ser distorcida por compras ou vendas. ~ = estimado pela quantidade de cotas que você tinha até 7 dias atrás (pagamento ainda a receber).'+(S.d.some(function(e){return e.pc!=null})?"":" Reimporte o extrato do BTG para ver o valor por cota.")+(fa?" "+fa+" ativo(s) que pagaram no mês passado ainda não pagaram neste mês.":"")+"</p>":'<p class="mu">Sem registros. Importe o extrato do BTG em Relatórios.</p>')+"</div>";
- $("dv2").innerHTML=x}
-function dyp(){var t=new Date(),mc=iso(t).slice(0,7),pm=new Date(t.getFullYear(),t.getMonth()-1,1),py=pm.getFullYear(),pn=pm.getMonth(),
- lo=new Date(py,pn-11,1).toISOString().slice(0,7),T={},F0={},K={},ix=function(m){return +m.slice(0,4)*12+ +m.slice(5,7)-1};
- S.d.forEach(function(d){var m=d.dt.slice(0,7);if(m<mc&&m>=lo&&d.pc>0){T[d.t]=(T[d.t]||0)+d.pc;K[d.t]=K[d.t]||{};K[d.t][m]=(K[d.t][m]||0)+d.pc;if(!F0[d.t]||m<F0[d.t])F0[d.t]=m}});
- S.a.forEach(function(x){x.dy2=null;x.dyi=null;var v=T[x.t],p=pr(x);if(x.dyM||!v||!(p>0))return;
-  var sp=py*12+pn-ix(F0[x.t])+1,k=Object.keys(K[x.t]).length,o=v/sp*12/p*100;
-  x.dyi={sp:sp,k:k,s:v,o:o,m:K[x.t],f:F0[x.t]};
-  var vl=Object.keys(K[x.t]).map(function(m){return K[x.t][m]}),mx=Math.max.apply(null,vl),mn=Math.min.apply(null,vl),av=v/k*12/p*100;
-  if(o<60&&(!x.dy||x.dy*2<o||(sp>=3&&k>=Math.ceil(0.8*sp))))x.dy2=o;else if(k>=6&&mx<=mn*1.3&&av<60){x.dy2=av;x.dyi.md=1}});
- var MS={},mk=function(k){return new Date(py,pn-k,1).toISOString().slice(0,7)};
- S.d.forEach(function(d){var m=d.dt.slice(0,7);if(m<mc&&d.pc>0){MS[d.t]=MS[d.t]||{};MS[d.t][m]=(MS[d.t][m]||0)+d.pc}});
- S.a.forEach(function(x){x.rtd2=null;var q=MS[x.t];if(!q||!F0[x.t]||F0[x.t]>mk(5))return;var r3=0,a3=0;for(var k=0;k<3;k++){r3+=q[mk(k)]||0;a3+=q[mk(k+3)]||0}if(a3>0)x.rtd2=(r3/a3-1)*100})}
-function dd(x){var i=x.dyi,f=function(v){return v.toFixed(1).replace(".",",")+"%"},g=function(v){return v.toFixed(3).replace(".",",")},mm=function(m){return m.slice(5)+"/"+m.slice(2,4)},
- ms=i?Object.keys(i.m).sort().reverse().map(function(m){return mm(m)+" "+g(i.m[m])}).join(" · "):"",
- tx=x.dyM?"Valor digitado por você: <b>"+f(x.dy)+"</b>.":i?"Usado: <b>"+(x.dy2!=null?f(x.dy2)+" (seu cálculo"+(i.md?", pela média dos meses pagos":"")+")":f(x.dy)+" (robô/CVM)")+"</b>. Seu cálculo: soma por cota R$ "+g(i.s)+" em "+i.k+" mês(es) com pagamento, de "+i.sp+" desde "+mm(i.f)+", projetada para 12 meses e dividida pela cotação = <b>"+f(i.o)+"</b>."+(x.dy!=null?" Robô (CVM): <b>"+f(x.dy)+"</b>.":" O robô não tem DY deste fundo.")+(x.dy2==null&&x.dy!=null?" Há meses sem pagamento no seu histórico (ou você ainda não tinha o fundo), então o app usou o do robô.":"")+(i.md?" Há meses sem registro (provavelmente você ainda não tinha o fundo). Como os pagamentos por cota são estáveis, o app usou a média por mês pago, projetada para 12 meses.":"")+" Pagamentos por cota: "+ms+".":"Sem histórico de pagamentos por cota no seu extrato. "+(x.dy!=null?"Usando o robô (CVM): <b>"+f(x.dy)+"</b>.":"Sem DY disponível.");
- return '<tr id="dd_'+x.t+'" style="display:none"><td colspan="15" style="text-align:left;padding:4px 6px 10px;font-size:.78rem;white-space:normal" class="mu">'+tx+estTx(x)+((S.inv||[]).filter(function(e){return e.t==x.t&&!e.del}).length?'<br>📝 <a style="color:var(--pr);text-decoration:underline;cursor:pointer" onclick="go(\'iv\')">'+(S.inv||[]).filter(function(e){return e.t==x.t&&!e.del}).length+" investigação(ões) registrada(s): ver histórico</a>":"")+"</td></tr>"}
-function dt(t){var e=document.getElementById("dd_"+t);if(e)e.style.display=e.style.display=="none"?"table-row":"none"}
-function dyv(x){return x.dy2!=null?x.dy2:x.dy}
-function fInd(){dyp();if(!S.a.length){$("indr").innerHTML='<p class="mu">Importe o seu extrato em Relatórios.</p>';return}
- var w=pesos(),pb=pband(S.a.length),L=S.a.map(function(x,i){return{x:x,w:w[i],s:sc(x).s}}).sort(function(a,b){return b.w-a.w}),sd=0,wd=0,sp=0,wp=0;
- L.forEach(function(o){var d=dyv(o.x);if(d!=null){sd+=o.w*d;wd+=o.w}if(o.x.pvp!=null){sp+=o.w*o.x.pvp;wp+=o.w}});
- var c1=function(v){return v.toFixed(1).replace(".",",")},f2=function(v){return v.toFixed(2).replace(".",",")},
- fl=function(v){return v==null?"—":"R$ "+(v>=1000?c1(v/1000)+" M":v+" mil")},
- sg=function(v){return v==null?"":v>=0?"color:var(--ok)":"color:var(--ba)"},sn=function(v){return v==null?"—":(v>0?"+":"")+c1(v)+"%"},
- dot=function(v){return v=="ok"?'<span style="color:var(--ok)">●</span>':v=="nok"?'<span style="color:var(--ba)">●</span>':'<span class="mu">●</span>'},
- h='<button class="s" style="width:100%;margin-bottom:8px" onclick="go(\'gd\')">ℹ️ Entenda os indicadores e as faixas ideais</button><p class="mu">DY médio ponderado: <b>'+(wd?c1(sd/wd)+"%":"—")+'</b> · P/VP médio: <b>'+(wp?f2(sp/wp):"—")+'</b></p><p class="mu" style="margin-top:0">Faixas ideais: P/VP 0,80–1,05 · DY 10–20% · Liquidez ≥ R$ 500 mil · Peso '+c1(pb.lo)+"–"+c1(pb.hi)+"% por ativo ("+S.a.length+' ativos). Verde = dentro da faixa, vermelho = fora.</p><table style="width:100%;border-collapse:collapse;font-size:.8rem"><tr class="mu" style="text-align:right;font-size:.7rem;line-height:1.2"><th style="text-align:left;padding:4px 2px">Ativo<br>Peso</th><th>Cotação<br>PM · vs PM</th><th>DY 12m<br>Preço 12m</th><th>P/VP<br>Liq./dia</th><th>Nota<br>Renda · Patr.</th></tr>';
- L.forEach(function(o){var x=o.x,d=dyv(x),p=pr(x),r=x.pm&&p?(p/x.pm-1)*100:null,wl=o.w<pb.lo?"meta ≥ "+c1(pb.lo)+"%":o.w>pb.hi?"meta ≤ "+c1(pb.hi)+"%":"";
-  h+='<tr onclick="dt(\''+x.t+'\')" style="cursor:pointer;border-top:1px solid var(--bd);text-align:right;vertical-align:top"><td style="text-align:left;padding:6px 2px"><b>'+x.t+'</b><br><small class="mu">'+x.tp+'</small><br><small style="'+okc(o.w,pb.lo,pb.hi)+'">'+c1(o.w)+"%</small>"+(wl?'<br><small style="color:var(--ba)">'+wl+"</small>":"")+'</td><td style="padding:6px 3px">'+R(p)+'<br><small class="mu">PM '+(x.pm?R(x.pm):"—")+'</small><br><small style="'+sg(r)+'">'+sn(r)+'</small></td><td style="padding:6px 3px"><span style="'+okc(d,ID.dy[0],ID.dy[1])+'">'+(d!=null?c1(d)+"%"+(x.dy2!=null?"*":""):"—")+'</span><br><small style="'+sg(x.var12)+'">'+sn(x.var12)+'</small></td><td style="padding:6px 3px"><span style="'+okc(x.pvp,ID.pvp[0],ID.pvp[1])+'">'+(x.pvp!=null?f2(x.pvp):"—")+'</span><br><small style="'+okc(x.liq,ID.liq,1e12)+'">'+fl(x.liq)+'</small></td><td style="padding:6px 2px">'+tg(o.s)+'<br><small>R '+dot(sinais(x).r)+" P "+dot(sinais(x).v)+"</small></td></tr>"+dd(x)});
- h+='</table><p class="mu">Toque na linha de um ativo para ver como o DY foi calculado. * DY calculado pelos seus recebimentos (últimos 12 meses completos, por cota). PM = seu preço médio. vs PM = cotação comparada ao PM. Preço 12m = variação do preço da cota em 12 meses. R e P são sinais indiretos de vacância e inadimplência: R = proventos por cota dos últimos 3 meses contra os 3 anteriores (vermelho se caíram mais de 10%); P = valor patrimonial da cota em 6 meses (vermelho se caiu mais de 3%). Cinza = dados insuficientes. P/VP, DY (CVM), liquidez e preço 12m vêm do robô, atualizado em '+(M.atualizado?M.atualizado.split("-").reverse().join("/"):"—")+".</p>";
- $("indr").innerHTML=h}
-function sinais(x){var tr=x.rtd2!=null?x.rtd2:x.rtd,vp=x.vp6;return{r:tr==null?null:tr<-10?"nok":"ok",v:vp==null?null:vp<-3?"nok":"ok",tr:tr,vp:vp}}
-function pband(n){var e=100/Math.max(n,1),hi=Math.min(15,e*1.5);return{lo:Math.min(e*0.5,hi/2),hi:hi}}
-var ID={pvp:[0.8,1.05],dy:[10,20],liq:500};
-function okc(v,lo,hi){return v==null?"":(v>=lo&&v<=hi)?"color:var(--ok)":"color:var(--ba)"}
-function days(s){return s?Math.floor((Date.now()-new Date(s))/864e5):999}
-function fresh(){S.f.rel=(!S.imp.p||S.imp.p<hoje())?1:0;sv()}
-function hoje(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
-function kop(e){return e.d+"|"+e.k+"|"+e.t+"|"+e.q+"|"+(e.p||0).toFixed(2)}
-function addOp(o){S.ops=S.ops||[];var ex=S.ops.filter(function(e){return kop(e)==kop(o)})[0];if(ex){if(o.s=="btg")ex.s="btg";return 0}
- if(o.s=="btg"){var m=S.ops.filter(function(e){return e.s=="app"&&e.t==o.t&&e.k==o.k&&e.q==o.q&&Math.abs((e.p||0)-o.p)<0.02&&Math.abs((new Date(e.d)-new Date(o.d))/864e5)<=4})[0];if(m){m.s="btg";m.d=o.d;m.p=o.p;m.v=o.v;return 0}}
- S.ops.push(o);return 1}
-function fd(i){return i.slice(8)+"/"+i.slice(5,7)+"/"+i.slice(2,4)}
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function fHs(){var L=(S.ops||[]).slice().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0}),f=$("hf")?$("hf").value:"",ts=[],R2=function(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})};
- L.forEach(function(e){if(ts.indexOf(e.t)<0)ts.push(e.t)});ts.sort();var pend=L.filter(function(e){return e.s=="app"}).length;
- var h='<p class="mu" style="margin-top:0">Último extrato importado: <b>'+(S.imp&&S.imp.p?fd(S.imp.p):"nunca")+"</b> · "+L.length+" operação(ões) registrada(s)"+(pend?' · <span style="color:var(--wa)"><b>'+pend+" ainda sem confirmação do BTG</b></span>":"")+'.</p>';
- if(!L.length)return $("hsr").innerHTML=h+'<p class="mu">Nenhuma operação guardada ainda. As compras e vendas entram quando você importa o extrato do BTG (use o período mais longo para trazer o histórico) ou quando registra por voz.</p>';
- h+='<select id="hf" onchange="fHs()" style="margin-bottom:8px"><option value="">Todos os ativos</option>'+ts.map(function(t){return '<option'+(t==f?" selected":"")+">"+t+"</option>"}).join("")+'</select><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.8rem"><tr class="mu" style="text-align:right;font-size:.72rem"><th style="text-align:left">Data</th><th style="text-align:left">Ativo</th><th>Qtde</th><th>Preço</th><th>Total</th><th></th></tr>';
- L.filter(function(e){return !f||e.t==f}).forEach(function(e){var c=e.k=="COMPRA";h+='<tr style="border-top:1px solid var(--bd);text-align:right"><td style="text-align:left;padding:5px 2px">'+fd(e.d)+'</td><td style="text-align:left"><b>'+e.t+'</b><br><small style="color:var('+(c?"--ok":"--ba")+')">'+(c?"COMPRA":"VENDA")+"</small></td><td>"+e.q+"</td><td>"+R2(e.p||0)+"</td><td>"+R2(e.v||0)+'</td><td title="'+(e.s=="btg"?"confirmado no extrato do BTG":"registrado no app, aguardando o extrato")+'">'+(e.s=="btg"?"✅":"📝")+"</td></tr>"});
- $("hsr").innerHTML=h+'</table></div><p class="mu">✅ confirmado no extrato do BTG · 📝 registrado por você no app e ainda não encontrado no extrato. Quando você importar um extrato que traga a operação, o 📝 vira ✅ sozinho.</p>'}
-function lerIx(tx){var M={cdi:"CDI",ipca:"IPCA",igpm:"IGP-M","pré":"Pré",pre:"Pré",misto:"Misto"},pm=tx.match(/indexador\s*principal[^:\n]{0,20}:\s*[*_\[]*\s*(cdi|ipca|igp-?m|pr[eé]|misto|n\/a|n[aã]o se aplica)/i),pr=pm?pm[1].toLowerCase().replace("-",""):null,o={cdi:0,ipca:0,igpm:0,pre:0,out:0},ln=tx.match(/indexadores\s*:([^\n]*)/i),ok=0;
- if(ln){var re=/(cdi|ipca|igp-?m|pr[eé]|outros)[^0-9\n]{0,14}?(\d+(?:[.,]\d+)?)\s*%/gi,m;while((m=re.exec(ln[1]))){var k=m[1].toLowerCase().replace("-","").replace("é","e"),v=parseFloat(m[2].replace(",","."));if(k=="outros")o.out+=v;else o[k]+=v;ok+=v}}
- var pn=pr&&M[pr]?M[pr]:null;
- if(ok<=0&&pn&&pn!="Misto"){var kk=pn=="CDI"?"cdi":pn=="IPCA"?"ipca":pn=="IGP-M"?"igpm":"pre";o[kk]=100;ok=100}
- if(ok<=0)return pn?{p:pn}:null;
- var f=100/ok;return{p:pn,cdi:o.cdi*f,ipca:o.ipca*f,igpm:o.igpm*f,pre:o.pre*f,out:o.out*f}}
-function lerAn(tx){var nrm=function(s){s=s.toLowerCase().replace(/\s+/g," ").trim();if(/n[aã]o\s*ok/.test(s))return"NÃO OK";if(/^ok\b/.test(s))return"OK";if(/acompanhar/.test(s))return"Acompanhar";if(/n[aã]o se aplica|n\/a/.test(s))return"N/A";return null},
- g=function(re){var m=tx.match(re);return m?nrm(m[1]):null},
- r={c:g(/conclus[aã]o\s*:?\s*[*_\[]*\s*(n[aã]o\s*ok|ok|acompanhar)/i),v:g(/vac[aâ]ncia[^:\n]{0,40}:\s*[*_\[]*\s*(n[aã]o\s*ok|ok|n[aã]o se aplica|n\/a)/i),i:g(/inadimpl[eê]ncia[^:\n]{0,50}:\s*[*_\[]*\s*(n[aã]o\s*ok|ok|n[aã]o se aplica|n\/a)/i),a:0,k:[],rm:mesRef(tx),ix:lerIx(tx)};
- if(!r.c&&(r.v||r.i)){if(r.v=="NÃO OK"||r.i=="NÃO OK")r.c="NÃO OK";else if(r.v=="OK"||r.i=="OK")r.c="OK";if(r.c)r.a=1}
- if(!r.c){var NG=[/inadimpl[eê]ncia (elevada|alta|crescente|acima)/i,/vencimento antecipado/i,/recupera[cç][aã]o judicial/i,/\bcalote/i,/\bdefault\b/i,/provis[aã]o|\bpdd\b/i,/vac[aâ]ncia (elevada|alta|crescente|acima)/i,/(redu[cç][aã]o|corte) (dos |de )?(rendimentos|proventos)/i,/renegocia[cç][aã]o/i],
-  PS=[/sem inadimpl[eê]ncia|inadimpl[eê]ncia (baixa|controlada|zero|zerada|nula)/i,/vac[aâ]ncia (baixa|zerada|controlada)/i],ng=0,ps=0;
-  NG.forEach(function(p){var m=tx.match(p);if(m){ng++;r.k.push(m[0].toLowerCase())}});PS.forEach(function(p){if(p.test(tx))ps++});
-  r.c=ng>=2?"NÃO OK":ng==1?"Acompanhar":ps>0?"OK":"Acompanhar";r.a=2}
- return r}
-function isv(t){var tx=$("it_"+t).value.trim(),c=$("ic_"+t).value;if(!tx){alert("Cole ou escreva a análise antes de salvar.");return}
- var an=lerAn(tx),gd=lerGD(tx),au=0,rd=($("id_"+t)||{}).value||"";if(!c){c=an.c;au=an.a}
- var cm=cmpInv(t,c,an.v,an.i),i=-1;S.a.forEach(function(y,j){if(y.t==t)i=j});var x=S.a[i],mt=x?atn(x,pesos()[i],pband(S.a.length)):[],xc=x||S.c.filter(function(y){return y.t==t})[0];
- S.inv=S.inv||[];S.inv.push({d:hoje(),t:t,c:c,x:tx,w:mt.join("; "),n:xc?sc(xc).s:null,dy:xc?dyv(xc):null,pv:xc?xc.pvp:null,v:an.v,i:an.i,a:au,k:an.k.slice(0,4),rd:rd,rm:an.rm||"",cp:cm,ix:an.ix||null,g:gd.g,dv:gd.dv});sv();var f=prv(t);
- alert("Registro salvo. Conclusão: "+c+(au==1?" (deduzida das linhas de vacância e inadimplência)":au==2?" (sugerida pelo app por palavras-chave, confira no texto)":"")+"."+(cm?"\n\nComparado com o registro de "+fd(cm.d)+" ("+(cm.c0||"—")+"): "+(cm.r=="melhorou"?"MELHOROU":cm.r=="piorou"?"PIOROU":"MANTEVE")+(cm.ch.length?" ("+cm.ch.join("; ")+")":"")+".":"")+(f?"\n\nPróximo relatório gerencial previsto: ~"+fd2(f.d)+".":""));fAt()}
-function ent(e,i,del){var c1=function(v){return v==null?"—":v.toFixed(1).replace(".",",")};
- return '<div style="border-top:1px solid var(--bd);padding:8px 0"><small class="mu">'+fd(e.d)+(e.c?' · <b style="color:var(--'+(e.c=="OK"?"ok":e.c=="NÃO OK"?"ba":"wa")+')">'+e.c+"</b>":"")+(e.rd?" · entrega "+fd(e.rd):"")+(e.rm?" · ref. "+e.rm.slice(5)+"/"+e.rm.slice(0,4):"")+(e.n!=null?" · nota "+e.n+" · DY "+c1(e.dy)+"% · P/VP "+(e.pv==null?"—":e.pv.toFixed(2).replace(".",",")):"")+(e.w?"<br>Aviso na época: "+esc(e.w):"")+((e.v||e.i)?"<br>Vacância: <b>"+(e.v||"—")+"</b> · Inadimplência: <b>"+(e.i||"—")+"</b>":"")+(e.ix&&e.ix.cdi!=null?"<br>Indexadores: <b>"+[["CDI",e.ix.cdi],["IPCA",e.ix.ipca],["IGP-M",e.ix.igpm],["Pré",e.ix.pre],["Outros",e.ix.out]].filter(function(z){return z[1]>0.4}).map(function(z){return z[0]+" "+Math.round(z[1])+"%"}).join(" · ")+"</b>":e.ix&&e.ix.p?"<br>Indexador principal: <b>"+e.ix.p+"</b>":"")+(e.g||(e.dv&&e.dv.length)?"<br>"+(e.g?"Gestora: <b>"+esc(e.g)+"</b>":"")+(e.g&&e.dv&&e.dv.length?" · ":"")+(e.dv&&e.dv.length?"Maiores: <b>"+e.dv.map(function(d){return esc(d.n)+" "+Math.round(d.p)+"%"}).join(" · ")+"</b>":""):"")+(e.a==1?"<br><i>Conclusão deduzida das linhas de vacância e inadimplência.</i>":e.a==2?"<br><i>Conclusão sugerida pelo app por palavras-chave"+(e.k&&e.k.length?" ("+esc(e.k.join(", "))+")":"")+": confira no texto.</i>":"")+cmpTxt(e)+(del?' · <a style="color:var(--ba);cursor:pointer" onclick="idl('+i+')">excluir</a>':"")+'</small><div style="white-space:pre-wrap;font-size:.85rem;margin-top:4px">'+esc(del||e.x.length<=420?e.x:e.x.slice(0,420)+"…")+"</div></div>"}
-function idl(i){if(confirm("Excluir este registro?")){S.inv[i].del=1;sv();fIv()}}
-function logBox(t){var L=(S.inv||[]).filter(function(e){return e.t==t&&!e.del}).sort(function(a,b){return a.d<b.d?1:-1}),
- h='<div class="m" style="margin-top:12px"><b>📝 Registro da investigação de '+t+'</b><div class="mu" style="font-size:.8rem">Cole a análise do relatório gerencial, eventos relevantes e as suas observações. Fica arquivado no histórico do ativo. Se o texto terminar com as linhas Vacância, Inadimplência, Indexadores e Conclusão, o app lê sozinho.</div><select id="ic_'+t+'" style="margin-top:6px"><option value="">Conclusão (opcional)</option><option>OK</option><option>NÃO OK</option><option>Acompanhar</option></select><textarea id="it_'+t+'" rows="5" placeholder="Cole aqui a análise do Claude e as suas observações..." style="margin-top:6px"></textarea><label style="margin-top:6px">Data de entrega do relatório no Fundos.NET (opcional; ajuda a prever o próximo)</label><input type="date" id="id_'+t+'">'+prvTxt(t)+'<button style="width:100%;margin-top:6px" onclick="isv(\''+t+'\')">💾 Salvar no histórico de '+t+"</button>";
- if(L.length)h+='<div style="margin-top:10px"><b>Registros anteriores ('+L.length+')</b></div>'+L.slice(0,2).map(function(e){return ent(e,0,0)}).join("")+(L.length>2?'<button class="s" style="width:100%;margin-top:6px" onclick="go(\'iv\')">Ver todos</button>':"");
- return h+"</div>"}
-function fIv(){var L=(S.inv||[]).map(function(e,i){return{e:e,i:i}}).filter(function(o){return !o.e.del}),h="";
- if(!L.length){$("ivr").innerHTML='<p class="mu">Nenhuma investigação registrada ainda. Quando um ativo entrar em Atenção, o aviso terá um campo para você guardar a análise.</p>';return}
- var ts=[];L.forEach(function(o){if(ts.indexOf(o.e.t)<0)ts.push(o.e.t)});ts.sort();
- ts.forEach(function(t){var Q=L.filter(function(o){return o.e.t==t}).sort(function(a,b){return a.e.d<b.e.d?1:-1});h+='<h2 style="margin-top:14px">'+t+" ("+Q.length+")</h2>"+prvTxt(t)+Q.map(function(o){return ent(o.e,o.i,1)}).join("")});
- $("ivr").innerHTML=h}
-var mo={};
-function fMa(){var w=pesos(),c1=function(v){return v.toFixed(1).replace(".",",")},tq=0,tv=0,L=S.a.map(function(x,i){tq+=x.q;tv+=x.q*pr(x);return{x:x,w:w[i]}}).sort(function(a,b){return b.w-a.w});
- var h='<p class="mu" style="margin-top:0">'+S.a.length+" ativos · "+tq+" cotas · patrimônio "+R(tv)+".<br>Último extrato importado: <b>"+(S.imp&&S.imp.p?fd(S.imp.p):"nunca")+"</b>. Para atualizar a carteira, importe o extrato do BTG em Relatórios.</p>";
- if(!L.length)h+='<p class="mu">Nenhum ativo ainda. Importe o extrato do BTG em Relatórios.</p>';
- var cb=(S.ops||[]).filter(function(e){return e.k=="COMPRA"&&e.q>0}),lb=cb.reduce(function(m,e){return e.d>m?e.d:m},"");
- if(lb){var li=addD(lb,-2),g={};cb.filter(function(e){return e.d>=li}).forEach(function(e){var z=g[e.t]||(g[e.t]={t:e.t,q:0,v:0,d:e.d});z.q+=e.q;z.v+=e.q*(e.p||0);if(e.d>z.d)z.d=e.d});
-  var GL=Object.keys(g).map(function(k){return g[k]}).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:a.t<b.t?-1:1});
-  h+='<div style="background:var(--pr2);border-radius:12px;padding:10px;margin:10px 0"><b>🛒 Últimas compras</b> <small class="mu">('+(li<GL[GL.length-1].d?fd(GL[GL.length-1].d)+" a ":"")+fd(lb)+")</small>"+GL.map(function(z){var x=S.a.filter(function(y){return y.t==z.t})[0],pm=x&&x.pm>0?x.pm:0,pp=z.q?z.v/z.q:0,dp=pm&&pp?(pp/pm-1)*100:null;
-   return '<div style="margin-top:6px;font-size:.9rem"><b>'+z.t+'</b> · '+z.q+' cota'+(z.q>1?"s":"")+' a '+R(pp)+' <small class="mu">('+R(z.v)+')</small><br><small class="mu">PM '+(pm?R(pm):"—")+'</small>'+(dp!=null?' · <small style="color:var(--'+(dp<=0?"ok":"ba")+')"><b>'+(Math.abs(dp)<.05?"pago igual ao PM":"pago "+c1(Math.abs(dp))+"% "+(dp<0?"abaixo":"acima")+" do PM")+"</b></small>":"")+"</div>"}).join("")+"</div>"}
- L.forEach(function(o){var x=o.x,ops=(S.ops||[]).filter(function(e){return e.t==x.t}).sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0}),sh=mo[x.t]?ops:ops.slice(0,4);
-  h+='<div style="border-top:1px solid var(--bd);padding:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>'+x.t+'</b> <small class="mu">'+x.tp+" · "+x.q+' cotas</small></div><div style="text-align:right"><b>'+R(x.q*pr(x))+'</b><br><small class="mu">PM '+(x.pm?R(x.pm):"—")+" · peso "+c1(o.w)+"%</small></div></div>"+
-  (ops.length?'<div style="margin-top:4px;font-size:.8rem"><span class="mu">Compras e vendas:</span><br>'+sh.map(function(e){var c=e.k=="COMPRA";return fd(e.d)+' <span style="color:var(--'+(c?"ok":"ba")+')"><b>'+(c?"compra":"venda")+"</b></span> "+e.q+" cotas a "+R(e.p||0)+(e.s=="app"?" 📝":"")}).join("<br>")+(ops.length>4&&!mo[x.t]?'<br><a style="color:var(--pr);text-decoration:underline;cursor:pointer" onclick="mo[\''+x.t+'\']=1;fMa()">ver todas ('+ops.length+")</a>":"")+"</div>":'<div class="mu" style="font-size:.8rem;margin-top:4px">Sem compras ou vendas guardadas. Importe um extrato com período mais longo para trazer o histórico.</div>')+"</div>"});
- $("mar").innerHTML=h+'<button class="s" style="width:100%;margin-top:12px" onclick="go(\'hs\')">📜 Ver o histórico completo de compras e vendas</button>'}
-function qEst(t){var x=S.a.filter(function(y){return y.t==t})[0];if(!x)return 0;var lim=new Date(Date.now()-7*864e5).toISOString().slice(0,10),q=x.q;(S.ops||[]).forEach(function(e){if(e.t==t&&e.d>=lim)q+=e.k=="COMPRA"?-e.q:e.q});return q>0?q:x.q}
-function oppUp(){var L=rank();S.f.opp=L.length&&L[0].s>=75?1:0}
-function fc(c){return c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5")}
-function cpy(t,b){var ok=function(){var o=b.textContent;b.textContent="✅ copiado";setTimeout(function(){b.textContent=o},2500)},
- fb=function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){alert(t)}document.body.removeChild(a)};
- try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
-function addM(s,k){var d=new Date(s+"T12:00:00"),dia=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+k);d.setDate(Math.min(dia,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)}
-function addD(s,n){var d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return iso(d)}
-function fd2(i){return i.slice(8)+"/"+i.slice(5,7)}
-function prv(t){var E=(S.inv||[]).filter(function(e){return e.t==t&&!e.del}),R=E.filter(function(e){return e.rd}).map(function(e){return e.rd}).sort(),F=E.filter(function(e){return e.rm}).map(function(e){return e.rm}).sort(),r=null,hj=hoje();
- if(R.length>=2){var iv=[];for(var i=1;i<R.length;i++)iv.push((new Date(R[i])-new Date(R[i-1]))/864e5);var av=iv.reduce(function(a,b){return a+b},0)/iv.length;if(av<20||av>45)av=30.4;var l=R[R.length-1],nx=addM(l,1),al=addD(l,Math.round(av));r={d:Math.abs((new Date(al)-new Date(nx))/864e5)<=4?nx:al,c:"média de "+R.length+" relatórios registrados",q:2}}
- else if(R.length==1)r={d:addM(R[0],1),c:"1 relatório registrado, assumindo publicação mensal",q:1};
- else if(F.length)r={d:addM(F[F.length-1]+"-10",2),c:"mês de referência do último relatório analisado, assumindo publicação por volta do dia 10",q:0};
- if(r){var g=0;while(r.d<addD(hj,-25)&&g++<12)r.d=addM(r.d,1)}return r}
-function acomp(t){if((S.f.ate||[]).some(function(o){return o.fn==t}))return true;var E=(S.inv||[]).filter(function(e){return e.t==t&&!e.del}),l=E[E.length-1];return !!(l&&l.c!="OK"&&days(l.d)<=180)}
-function relAtivos(){var hj=hoje(),o=[],ts=[];(S.inv||[]).forEach(function(e){if(!e.del&&ts.indexOf(e.t)<0)ts.push(e.t)});(S.f.ate||[]).forEach(function(a){if(a.fn&&ts.indexOf(a.fn)<0)ts.push(a.fn)});
- ts.sort().forEach(function(t){if(!S.a.some(function(a){return a.t==t}))return;var f=prv(t);if(!f)return;
-  if((S.inv||[]).some(function(e){return e.t==t&&!e.del&&e.d>=addD(f.d,-3)}))return;
-  if(hj>=addD(f.d,-3)&&hj<=addD(f.d,21))o.push({t:t,f:f,m:hj<=addD(f.d,4)?"📅 Relatório gerencial de "+t+" esperado esta semana (~"+fd2(f.d)+"). Baixe no Fundos.NET e registre a análise.":"📅 O relatório gerencial de "+t+" era esperado em ~"+fd2(f.d)+" e ainda não foi registrado. Baixe no Fundos.NET e registre a análise."})});return o}
-function prvTxt(t){var f=prv(t);return f?'<div class="mu" style="font-size:.8rem;margin-top:6px">📅 Próximo relatório previsto: <b>~'+fd2(f.d)+"</b> ("+f.c+")</div>":'<div class="mu" style="font-size:.8rem;margin-top:6px">📅 Sem previsão ainda: informe a data de entrega ao salvar.</div>'}
-function mesRef(tx){var m=tx.match(/m[eê]s de refer[eê]ncia\s*:?\s*[*_\[]*\s*([^\n\]]{3,30})/i);if(!m)return null;var s=m[1].toLowerCase(),a=s.match(/(\d{1,2})\s*\/\s*(\d{4})/);if(a)return a[2]+"-"+("0"+a[1]).slice(-2);var MS=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"],b=s.match(/(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)[a-zç]*\.?\s*(?:\/|de|-)?\s*(\d{4})/);return b?b[2]+"-"+("0"+(MS.indexOf(b[1])+1)).slice(-2):null}
-function cmpInv(t,c,v,i){var E=(S.inv||[]).filter(function(e){return e.t==t&&!e.del});if(!E.length)return null;var p=E[E.length-1],R0={"OK":2,"Acompanhar":1,"NÃO OK":0},V={"OK":2,"NÃO OK":0},a=R0[c]==null?1:R0[c],b=R0[p.c]==null?1:R0[p.c],ch=[];
- [["Vacância",v,p.v],["Inadimplência",i,p.i]].forEach(function(z){if(z[1]&&z[2]&&z[1]!=z[2]&&V[z[1]]!=null&&V[z[2]]!=null)ch.push(z[0]+": "+z[2]+" → "+z[1])});
- var dv=(V[v]!=null&&V[p.v]!=null?V[v]-V[p.v]:0)+(V[i]!=null&&V[p.i]!=null?V[i]-V[p.i]:0),tot=a-b!=0?a-b:dv;return{d:p.d,c0:p.c,r:tot>0?"melhorou":tot<0?"piorou":"manteve",ch:ch}}
-function cmpTxt(e){var c=e.cp;return c?"<br>"+(c.r=="melhorou"?"📈 Melhorou":c.r=="piorou"?"📉 Piorou":"➖ Manteve")+" em relação ao registro de "+fd(c.d)+" ("+(c.c0||"—")+" → "+(e.c||"—")+")"+(c.ch.length?": "+esc(c.ch.join("; ")):""):""}
-function nz(s){return s.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z0-9]/g,"")}
-function tkn(ds){var N=(M&&M.nomes)||{},u=ds.replace(/^RENDIMENTO\s*-\s*/i,"");return N[nz(u)]||N[nz(u.replace(/\s+(CI|ER|ED|EJ|ES|ET|UN|CF)\b/gi,""))]||null}
-function rmap(){var ch=0;S.d.forEach(function(e){if(e.tr&&!/^[A-Z]{4}\d{2}$/.test(e.t)){var z=tkn(e.t);if(z){e.t=z;ch=1}}});if(ch)sv()}
-function tkm(ds,P){var z0=tkn(ds);if(z0)return z0;var u=ds.toUpperCase().replace(/^RENDIMENTO\s*-\s*/,"").replace(/^(FIAGRO|FII|FIDC|FIP)\s+/,""),tk=u.split(/\s+/).filter(function(x){return !/^(CI|ER|ED|EJ|ES|ET|UN|CF)$/.test(x)}).join(""),
- c=P.filter(function(p){return tk.indexOf(p.t.slice(0,4))>-1});if(c.length==1)return c[0].t;
- c=P.filter(function(p){var i=0,s=p.t.slice(0,4);for(var j=0;j<tk.length&&i<4;j++)if(tk[j]==s[i])i++;return i==4});
- return c.length==1?c[0].t:ds.replace(/^RENDIMENTO\s*-\s*/i,"")}
-function btg(wb){var rows=XLSX.utils.sheet_to_json(wb.Sheets["Renda Variavel"],{header:1}),mode=0,c={},P=[],k=0,k3=0;
- rows.forEach(function(r){var cl=r.map(function(x){return String(x==null?"":x).trim()}),ix=function(s){return cl.indexOf(s)};
-  if(ix("Data")>-1&&ix("Transação")>-1){mode=2;c={d:ix("Data"),x:ix("Transação"),t:ix("Código"),v:ix("Valor Líquido R$"),q:ix("Qtde."),pr:ix("Preço R$")};return}
-  if(ix("Código")>-1&&ix("Qtde.")>-1){mode=1;c={t:ix("Código"),tp:ix("Tipo"),q:ix("Qtde."),p:ix("Preço Fechamento R$"),m:ix("Preço Médio R$")};return}
-  if(/^Total/.test(cl.filter(Boolean)[0]||"")){mode=0;return}
-  if(mode==1){var t=(cl[c.t]||"").replace("*","");if(!/^[A-Z]{4}\d{2}$/.test(t))return;P.push({t:t,tp:/AGRO/i.test(cl[c.tp])?"Agro":"FII",q:num(r[c.q]),price:num(r[c.p]),pm:num(r[c.m])})}
-  else if(mode==2&&(cl[c.x]=="COMPRA"||cl[c.x]=="VENDA")){var dd3=new Date(Math.round((r[c.d]-25569)*864e5)).toISOString().slice(0,10),t3=(cl[c.t]||"").replace("*","");if(t3&&num(r[c.q])>0)k3+=addOp({d:dd3,k:cl[c.x],t:t3,q:num(r[c.q]),p:num(r[c.pr]),v:num(r[c.v]),s:"btg"})}
-  else if(mode==2&&cl[c.x]=="RENDIMENTO"){var dt=new Date(Math.round((r[c.d]-25569)*864e5)).toISOString().slice(0,10),t2=(cl[c.t]||"").replace("*",""),v=num(r[c.v]);var qd=num(r[c.q]),pc=qd>0?v/qd:null,ex=S.d.filter(function(x){return x.t==t2&&x.dt==dt&&Math.abs(x.v-v)<.01})[0];if(ex){if(ex.pc==null&&pc)ex.pc=pc;return}if(!v)return;S.d.push({t:t2,v:v,dt:dt,pc:pc});k++}});
- if(!P.length)throw 0;var old=S.a,rem=old.filter(function(a){return !P.some(function(p){return p.t==a.t})}).length;
- S.a=P.map(function(p){var o=old.filter(function(a){return a.t==p.t})[0]||{};var n=Object.assign({},o);n.t=p.t;n.tp=p.tp;n.q=p.q;n.pm=p.pm;n.price=p.price;return n});if(typeof M!="undefined"&&M&&M.fundos)aplica();
- var tn=wb.SheetNames.filter(function(n){return /Tr.nsito/i.test(n)})[0],k2=0;
- S.d=S.d.filter(function(d){return !d.tr});
- if(tn){
-  XLSX.utils.sheet_to_json(wb.Sheets[tn],{header:1}).forEach(function(r){var ds=r.filter(function(c){return typeof c=="string"&&/^RENDIMENTO/i.test(c.trim())})[0];if(!ds)return;
-   var dn=r.filter(function(c){return typeof c=="number"&&c>40000&&c<60000})[0],vn=r.filter(function(c){return typeof c=="number"&&c<40000}),v=vn[vn.length-1];if(!dn||!v)return;
-   S.d.push({t:tkm(ds,P),v:v,dt:new Date(Math.round((dn-25569)*864e5)).toISOString().slice(0,10),tr:1});k2++})}
- var k4=ccRend(wb);k+=k4;
- S.imp.p=iso(new Date());sv();fRl();$("fm").textContent="BTG importado: "+P.length+" ativos, "+k+" rendimentos novos"+(k4?" ("+k4+" da conta corrente)":"")+", "+k2+" pagamento(s) a receber, "+k3+" compra(s)/venda(s) nova(s)"+(rem?", "+rem+" ativo(s) removido(s) por não estarem mais na posição":"")+"."}
-function ccRend(wb){var hj=hoje(),n=0,dd=function(c){if(typeof c=="number"&&c>40000&&c<60000)return new Date(Math.round((c-25569)*864e5)).toISOString().slice(0,10);var m=typeof c=="string"&&c.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?m[3]+"-"+m[2]+"-"+m[1]:null};
- wb.SheetNames.forEach(function(sn){if(/Tr.nsito/i.test(sn)||sn=="Renda Variavel")return;
-  XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1}).forEach(function(r){var di=-1;r.forEach(function(c,i){if(di<0&&typeof c=="string"&&/^\s*RENDIMENTOS?\s*-/i.test(c))di=i});if(di<0)return;
-   var m=String(r[di]).trim().match(/([A-Z]{4}\d{2})\s*$/);if(!m)return;var t=m[1];if(!S.a.some(function(a){return a.t==t}))return;
-   var dt=null;for(var i=0;i<di&&!dt;i++)dt=dd(r[i]);if(!dt||dt>hj)return;
-   var v=0;for(var j=di+1;j<r.length&&!v;j++){if(r[j]!=null&&r[j]!=="")v=num(r[j])}if(!(v>0))return;
-   var ex=S.d.filter(function(x){return x.t==t&&x.dt==dt&&Math.abs(x.v-v)<.01})[0];
-   if(ex){if(ex.tr){delete ex.tr;n++}return}
-   var q=qEst(t);S.d.push({t:t,v:v,dt:dt,pc:q>0?v/q:null});n++})});
- return n}
-function rvPaid(){var hj=hoje(),lim=S.rv&&S.rv.d?S.rv.d:addD(hj,-30),s=0;S.d.forEach(function(d){if(!d.tr&&d.dt<=hj&&d.dt>lim)s+=d.v});return s}
-function rvOn(){return rvPaid()>0||!!(S.rv&&S.rv.d==hoje())}
-function fRe(){var v=rvPaid(),p=$("rvh");if(p)p.innerHTML=v>0?"Dividendos recebidos desde a última análise"+(S.rv?" ("+fd(S.rv.d)+")":" (últimos 30 dias)")+": <b>"+R(v)+'</b> · <a style="color:var(--pr);text-decoration:underline;cursor:pointer" onclick="$(\'vl\').value=\''+v.toFixed(2).replace(".",",")+'\'">usar este valor</a>':"Nenhum dividendo novo desde a última análise."}
-function alertas(){fresh();var c=[];
- if(S.f.ate.length)c.push('<button class="s" style="color:var(--ba)" onclick="go(\'at\')">⚠️ Atenção ('+S.f.ate.length+")</button>");
- if(S.f.opp)c.push('<button class="s" onclick="go(\'op\')">⭐ Oportunidade</button>');
- if(rvOn())c.push('<button class="s" onclick="go(\'re\')">💰 Reinvestir</button>');
- c.push('<button class="s"'+(S.f.rel?' style="color:var(--wa)"':'')+' onclick="go(\'rl\')">📄 Relatórios'+(S.f.rel?' (atualizar)':'')+'</button>');
- var h=c.length?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px">'+c.join("")+"</div>":"";
- relAtivos().forEach(function(o){h+='<div class="vd wa" style="color:#fff;font-weight:600;cursor:pointer" onclick="go(\'at\')">'+o.m+"</div>"});
- $("al").innerHTML=h}
-function infoUp(){var ma=M&&M.atualizado,dm=ma?days(ma):null,di=S.imp&&S.imp.p?(S.imp.p<hoje()?Math.max(1,days(S.imp.p)):0):null,l=[],P=[];
- l.push("📊 Indicadores de mercado: "+(ma?'<b style="'+(dm>4?"color:var(--ba)":"")+'">atualizados em '+fd(ma)+"</b>"+(dm>4?" (desatualizados há "+dm+" dias)":""):"<b>ainda não carregados</b>"));
- l.push("📄 Extrato do BTG: "+(S.imp&&S.imp.p?'<b style="'+(di>=1?"color:var(--ba)":"")+'">importado em '+fd(S.imp.p)+"</b>"+(di>=1?" ("+di+(di==1?" dia":" dias")+")":""):"<b>nunca importado</b>"));
- var ts=[];(S.inv||[]).forEach(function(e){if(!e.del&&ts.indexOf(e.t)<0)ts.push(e.t)});(S.f.ate||[]).forEach(function(a){if(a.fn&&ts.indexOf(a.fn)<0)ts.push(a.fn)});
- ts.sort().forEach(function(t){if(S.a.some(function(a){return a.t==t})){var f=prv(t);if(f)P.push(t+" ~"+fd2(f.d)+(f.q==0?"*":""))}});
- l.push("📅 Relatórios gerenciais previstos: "+(P.length?"<b>"+P.join(" · ")+"</b>"+(/\*/.test(P.join(""))?' <span class="mu">(* estimativa genérica)</span>':""):"nenhum ativo em acompanhamento com previsão. Ao registrar uma investigação, informe a data de entrega do relatório para o app prever o próximo."));
- $("inf").innerHTML=l.join("<br>")}
-function ate(w){var pb=pband(S.a.length),a=[],V=["Confira o motivo no último relatório gerencial e nos fatos relevantes do fundo (site do administrador ou Fundos.NET, em fnet.bmfbovespa.com.br).","Decida a quantidade: venda tudo se o problema for estrutural (corte de proventos, vacância ou inadimplência subindo); venda só parte se o problema for o peso.","Na plataforma de negociação do BTG (app ou homebroker), busque o código, escolha Vender e use ordem limitada, no preço que você aceita, nunca a mercado.","Depois de executada, volte aqui, toque em Registrar por voz e diga: vendi X cotas de CÓDIGO a PREÇO.","Lucro na venda de cotas de FII tem imposto de 20% sobre o ganho, sem isenção, pago por DARF até o último dia útil do mês seguinte à venda."];
- S.a.forEach(function(x,i){var r=sc(x),pl=x.pm&&pr(x)?(pr(x)/x.pm-1)*100:null,pj=pl!=null&&pl<0;
- if(r.s<60){if(pj)a.push({t:"Manter "+x.t+" (n\u00e3o vender no preju\u00edzo)",y:"Nota "+r.s+" ("+r.n.join("; ")+"), mas a cota\u00e7\u00e3o ("+R(pr(x))+") est\u00e1 "+Math.abs(pl).toFixed(1)+"% abaixo do seu pre\u00e7o m\u00e9dio ("+R(x.pm)+"). Vender agora realizaria preju\u00edzo.",h:["N\u00e3o aporte mais nele por enquanto.","Acompanhe os fatos relevantes e os proventos dos pr\u00f3ximos meses.","Reavalie a venda quando a cota\u00e7\u00e3o voltar ao pre\u00e7o m\u00e9dio, ou se surgir problema estrutural (corte de proventos, inadimpl\u00eancia, vac\u00e2ncia subindo)."]});else a.push({t:"Avaliar a venda de "+x.t,y:"Nota "+r.s+". "+r.n.join("; ")+(pl!=null?" Resultado de "+pl.toFixed(1)+"% sobre o pre\u00e7o m\u00e9dio.":""),h:V})}
- if(w[i]>pb.hi)a.push({t:"Reduzir "+x.t,y:"Pesa "+w[i].toFixed(1)+"% da carteira (meta até "+pb.hi.toFixed(1)+"%)."+(pj?" Como est\u00e1 em preju\u00edzo, n\u00e3o venda: apenas n\u00e3o aporte mais.":" Se quiser, venda o excesso."),h:pj?["N\u00e3o aporte mais nele; direcione os pr\u00f3ximos aportes a outros ativos."]:V})});
- if(S.a.length<8)a.push({t:"Aumentar o número de ativos",y:"Você tem "+S.a.length+". Meta: 8 ou mais, misturando tijolo, papel e Fiagro.",h:["Abra Oportunidades e veja o ranking.","Compre aos poucos, com o dinheiro dos dividendos (use Reinvestir meus dividendos).","Compre pela plataforma do BTG com ordem limitada.","Registre por voz: comprei X cotas de CÓDIGO a PREÇO."]});
- var wt={};S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i]});Object.keys(wt).forEach(function(k){if(wt[k]>50)a.push({t:"Equilibrar a carteira: "+k+" = "+wt[k].toFixed(0)+"%",y:"Mais da metade do patrim\u00f4nio est\u00e1 em um s\u00f3 tipo de fundo (limite sugerido: 50%).",h:["N\u00e3o venda para equilibrar se estiver no preju\u00edzo.","Direcione os pr\u00f3ximos aportes e dividendos para o outro tipo (use Oportunidades).","Acompanhe o peso por tipo a cada Buy and Hold."]})});var wrr=rkW(w);Object.keys(wrr).forEach(function(k){if(k!="na"&&wrr[k]>50&&!(k=="agro"&&wt.Agro>50))a.push({t:"Equilibrar por fonte de risco: "+RKL[k]+" = "+wrr[k].toFixed(0)+"%",y:"Mais da metade do patrimônio depende de uma mesma fonte de risco (limite sugerido: 50%).",h:["Não venda para equilibrar se estiver no prejuízo.","Direcione os próximos aportes e dividendos para outra fonte de risco (veja Oportunidades).","Acompanhe a concentração no Buy and Hold."]})});var cpn=rkPen(w);if(cpn.p2>0)a.push({t:"Reduzir a exposição a crédito: "+cpn.cr.toFixed(0)+"% da carteira",y:"Agro, papel e híbridos com crédito somam "+cpn.cr.toFixed(0)+"% do patrimônio (limite sugerido: 60%). Um ciclo ruim de crédito atingiria a maior parte da carteira ao mesmo tempo.",h:["Direcione os próximos aportes e dividendos para tijolo (logística, renda urbana) ou outras fontes de renda.","Não venda para equilibrar se estiver no prejuízo.","Acompanhe a exposição a crédito no Buy and Hold."]});if(cpn.p3>0)a.push({t:"Diversificar indexadores: "+cpn.ix.mk+" = "+cpn.ix.mx.toFixed(0)+"% do crédito",y:"Mais de 70% do crédito analisado depende de um mesmo indexador ("+cpn.ix.mk+"). Uma mudança de juros ou de inflação atingiria quase tudo ao mesmo tempo.",h:["Prefira fundos de papel e agro atrelados a outro indexador (por exemplo, IPCA se hoje a carteira é CDI).","Confira o indexador no relatório gerencial de cada fundo antes de comprar.","Registre a análise dos demais fundos de crédito para o cálculo ficar completo."]});S.a.forEach(function(x){var ps=S.d.filter(function(d){return d.t==x.t&&!d.tr&&d.dt<=hoje()}).map(function(d){return d.dt}).sort(),u=ps[ps.length-1];if(u&&days(u)>60&&!S.d.some(function(d){return d.t==x.t&&d.dt>hoje()}))a.push({t:"Investigar "+x.t+": sem proventos há "+days(u)+" dias",y:"O último provento recebido foi em "+fd(u)+". Fundos que pagam todo mês não costumam passar de 2 meses sem distribuir. Pode ser suspensão de rendimentos, retenção de caixa ou problema na carteira do fundo.",h:["Abra o Fundos.NET (fnet.bmfbovespa.com.br), pesquise o fundo e leia o último Fato Relevante e o Relatório Gerencial.","Procure o motivo da falta de rendimentos: inadimplência, remarcação de ativos ou retenção para reforçar caixa.","Não compre mais cotas até entender o motivo. Vender no prejuízo só se o problema for estrutural.","Registre a análise aqui para acompanhar a evolução."]});var g=sinais(x);if(g.r=="nok"||g.v=="nok")a.push({t:"Investigar "+x.t+": sinal de risco na renda ou no patrimônio",y:(g.r=="nok"?"Os proventos por cota caíram "+Math.abs(g.tr).toFixed(0)+"% (últimos 3 meses contra os 3 anteriores). ":"")+(g.v=="nok"?"O valor patrimonial da cota caiu "+Math.abs(g.vp).toFixed(1)+"% em 6 meses. ":"")+"Isso pode indicar vacância ou inadimplência.",h:["Abra o Fundos.NET (fnet.bmfbovespa.com.br), pesquise o fundo e leia o último Relatório Gerencial.","Procure: vacância (tijolo) ou inadimplência e provisões (papel e agro), e a explicação para a queda.","Se o problema for estrutural, reavalie a posição (a regra de não vender no prejuízo continua valendo).","Se for pontual (amortização ou evento isolado), mantenha e acompanhe no próximo mês."]})});
- var RK=[];try{RK=rank()}catch(e){}
- try{var ta=tijAgg(w),sw=subW(w),IXF={"IPCA":"ix_ipca","IGP-M":"ix_igpm","INPC":"ix_inpc","INCC":"ix_incc"},F1=function(v){return v.toFixed(1).replace(".",",")},
-  sug=function(f){var o=RK.filter(function(z){return isTij(z.x)&&f(z)}).slice(0,3);return o.length?o.map(function(z){return z.x.t+" ("+SBL[z.sb]+(ixTij(z.x).length?", contratos em "+ixTxt(z.x):"")+", nota "+z.s+")"}).join("; "):""},
-  nenhum="Hoje nenhum fundo do mercado passa em todos os filtros com esse perfil. O app procura sozinho a cada atualização do robô: volte em Oportunidades depois.",
-  RG="Abra o Fundos.NET pelo botão abaixo e leia o último Relatório Gerencial.";
-  if(ta.cov>=70&&ta.mx>70){var fx=IXF[ta.mk],s1=sug(function(z){var o=ixAsset(z.x);return o&&(o[fx.slice(3)]||0)<60});a.push({t:"Diversificar indexadores do tijolo: "+ta.mk+" = "+ta.mx.toFixed(0)+"%",y:"Mais de 70% da receita de aluguel dos seus fundos de tijolo (com dado) é corrigida por "+ta.mk+". Se esse índice ficar abaixo do esperado, quase todo o tijolo é atingido ao mesmo tempo.",h:["Direcione o próximo aporte em tijolo a um fundo com contratos em outro indexador"+(ta.mk=="IPCA"?" (IGP-M ou INCC)":" (IPCA)")+" ou com contratos variados.",s1?"Candidatos de hoje que passam em todos os filtros: "+s1+".":nenhum,"Antes de comprar, siga o cartão Analisar (fundo novo): leia o relatório gerencial e confirme o indexador.","Não venda os atuais para corrigir isso: o ajuste vem dos próximos aportes."]})}
-  if(ta.tot>0&&ta.cov<70)ta.fa.forEach(function(tk){a.push({t:"Analisar "+tk+": falta o indexador dos contratos",y:"O app só avalia o indexador do tijolo quando os dados cobrem 70% do tijolo (hoje "+ta.cov.toFixed(0)+"%). Para "+tk+" a CVM não informa os indexadores, então sem a sua análise não dá para saber se o tijolo está concentrado em um índice.",h:[RG,"Copie o pedido de análise, abra o Claude, cole o texto e anexe o PDF: o pedido já pede o percentual da receita em IPCA, IGP-M e outros indexadores.","Cole a resposta no campo abaixo e salve: o app lê as linhas de indexador e passa a considerar o fundo no cálculo."]})});
-  var wr2=rkW(w),cr2=(wr2.agro||0)+(wr2.papel||0)+(wr2.hib||0);metaOut(w).forEach(function(m){var cd=RK.filter(function(z){return m.mis.indexOf(rkOf(z.x))>-1}).slice(0,3).map(function(z){return z.x.t+" (nota "+z.s+")"}).join(", ");a.push({t:m.k=="papel"?"Aumentar o crédito imobiliário (papel): meta mínima de "+PPMIN+"%":"Diversificar as fontes de risco: meta de "+FDMIN+" com "+FDPC+"% ou mais",y:m.t+". Hoje isso é só uma meta e não tira pontos da nota. Cada fonte de risco reage de um jeito ao ciclo econômico, e ter pouca variedade deixa a carteira dependente de poucos riscos.",h:metaH(m,cr2).concat([cd?"Candidatos de hoje que passam em todos os filtros: "+cd+".":nenhum,"Antes de comprar, siga o cartão Analisar (fundo novo)."])})});
-  var go=gdAgg(w),gl=Object.keys(go.G).map(function(k){return go.G[k].n}).join(", ");
-  if(go.cov>=50)Object.keys(go.G).forEach(function(k){var g=go.G[k];if(g.w>GMAX)a.push({t:"Diversificar gestoras: "+g.n+" = "+g.w.toFixed(0)+"% do patrimônio",y:"Mais de "+GMAX+"% do seu patrimônio está em fundos da mesma gestora ("+g.a.join(", ")+"). Uma mudança de equipe, de estratégia ou um problema de governança atinge todos esses fundos ao mesmo tempo. Hoje isso é só um limite sugerido e não tira pontos da nota.",h:["Direcione os próximos aportes a fundos de outras gestoras. Gestoras que você já tem: "+gl+".","Ao analisar um fundo novo, o pedido de análise já pergunta a gestora: confira antes de comprar.","Não venda para equilibrar se estiver no prejuízo: dilua com os próximos aportes."]})});
-  Object.keys(go.D).forEach(function(k){var d=go.D[k];if(d.w>DMAX)a.push({t:"Reduzir a exposição ao devedor ou inquilino "+d.n+": "+d.w.toFixed(1).replace(".",",")+"% da carteira",y:"Somando os fundos que têm "+d.n+" entre os maiores ("+d.a.join(", ")+"), a exposição a ele chega a "+d.w.toFixed(1).replace(".",",")+"% da sua carteira. Se ele atrasar ou sair, vários fundos sentem juntos. Hoje isso é só um limite sugerido e não tira pontos da nota.",h:[RG+" Veja garantias, prazo e provisões ligados a "+d.n+".","Evite aportar em outros fundos que tenham o mesmo devedor ou inquilino.","Se as garantias forem fracas, avalie reduzir a posição do fundo mais exposto (veja o cartão do ativo)."]})});
-  if(go.cov<70)go.sem.slice(0,3).forEach(function(s){a.push({t:"Registrar gestora e devedores de "+s.t,y:"Para medir a concentração por gestora e por devedor ou inquilino, o app precisa do que o relatório gerencial informa: a CVM não traz esses dados. Hoje os dados cobrem "+go.cov.toFixed(0)+"% do patrimônio.",h:[RG,"Copie o pedido de análise (agora pede a gestora e os maiores devedores ou inquilinos), cole no Claude e anexe o PDF.","Cole a resposta no campo de registro e salve: o app lê as linhas Gestora e Maiores devedores ou inquilinos."]})});
-  if(go.cov>=70&&go.covd<70)go.semD.slice(0,3).forEach(function(s){a.push({t:"Registrar os maiores devedores ou inquilinos de "+s.t,y:"A gestora de "+s.t+" já é conhecida, mas a CVM não informa os devedores nem os inquilinos. Hoje esses dados cobrem "+go.covd.toFixed(0)+"% do patrimônio, e sem eles o app não mede a exposição a um mesmo devedor.",h:[RG,"Copie o pedido de análise, cole no Claude e anexe o PDF: ele pede os três maiores devedores ou inquilinos com o percentual de cada um.","Cole a resposta no campo de registro e salve: o app lê a linha Maiores devedores ou inquilinos."]})});
-  var tmt=tijMeta(w);if(tmt.pct<TJMIN){var s4=sug(function(z){return true});a.push({t:"Aumentar o tijolo: "+tmt.pct.toFixed(0)+"% da carteira (meta mínima de "+TJMIN+"%)",y:"O tijolo (imóveis) ainda pesa pouco na carteira. Hoje isso é só uma meta e não tira pontos da nota, mas equilibra o crédito: os mesmos aportes que recuperam pontos de crédito levam o tijolo à meta.",h:["Aporte cerca de "+tmt.A+" em tijolo para chegar a "+TJMIN+"% da carteira.",tmt.A2?"Se o aporte que faz o crédito voltar a 60% ("+tmt.A2+") for todo em tijolo, o tijolo vai a "+tmt.p2.toFixed(0)+"% da carteira.":"",s4?"Candidatos de hoje que passam em todos os filtros: "+s4+".":nenhum,"Prefira o subtipo e o indexador que ainda faltam no tijolo (os outros cartões mostram quais).","Antes de comprar, siga o cartão Analisar (fundo novo)."].filter(Boolean)})}
-  if(sw.T>0&&S.a.filter(isTij).length>=3)Object.keys(sw.g).forEach(function(k){if(k!="out"&&sw.g[k]/sw.T>.6){var s2=sug(function(z){return z.sb!=k&&z.sb!="out"});a.push({t:"Equilibrar o tijolo: "+SBL[k]+" = "+(sw.g[k]/sw.T*100).toFixed(0)+"% do tijolo",y:"Mais de 60% do seu tijolo está em um só subtipo ("+SBL[k]+"). Cada subtipo reage de um jeito ao ciclo econômico: um problema no setor atinge quase todo o tijolo.",h:["Direcione o próximo aporte em tijolo a outro subtipo.",s2?"Candidatos de hoje que passam em todos os filtros: "+s2+".":nenhum,"Antes de comprar, siga o cartão Analisar (fundo novo).","Não venda para equilibrar se estiver no prejuízo."]})}});
-  S.a.forEach(function(x){var k=rkOf(x);
-   if(k=="tij"){
-    if(subOf(x)=="out")a.push({t:"Definir o subtipo de "+x.t,y:"O app ainda não sabe se "+x.t+" é logística, renda urbana, shopping, laje ou outro. Sem isso ele não consegue equilibrar o tijolo nem indicar o subtipo que falta.",h:["Abra Buy and Hold, role até Ajustar classificação dos ativos e escolha o subtipo de "+x.t+".","Se não tiver certeza, leia a estratégia no relatório gerencial. Fundo com vários tipos de imóvel e contratos atípicos = Multiuso."]});
-    var pv=[];if(x.vac!=null&&x.vac>20)pv.push("vacância de "+F1(x.vac)+"%");if(x.inad!=null&&x.inad>5)pv.push("inadimplência de "+F1(x.inad)+"%");
-    if(pv.length)a.push({t:"Investigar "+x.t+": "+pv.join(" e "),y:"O informe trimestral da CVM mostra "+pv.join(" e ")+" nos imóveis de renda de "+x.t+". Imóvel vago ou inquilino sem pagar não gera aluguel, e o fundo continua pagando os custos do imóvel.",h:[RG+" Veja a vacância por imóvel: é um só ou vários?","Procure o plano da gestora: nova locação, reforma ou venda do imóvel vago. Vacância concentrada em um imóvel à venda é menos grave.","Compare com o relatório anterior (use Copiar pedido de análise): piora em dois relatórios seguidos indica problema estrutural.","Não aporte mais enquanto estiver acima desses limites. Estrutural e cota acima do seu PM: avalie vender com ordem limitada. Cota abaixo do PM: mantenha e não aumente a posição.","Registre a análise no campo abaixo para acompanhar a evolução."]});
-    if(x.venc12!=null&&x.venc12>40)a.push({t:"Investigar "+x.t+": "+x.venc12.toFixed(0)+"% da receita vence em 12 meses",y:"Boa parte dos contratos de aluguel de "+x.t+" termina em até 12 meses. Se os inquilinos não renovarem, a renda cai e o imóvel fica vago.",h:[RG+" Procure a tabela de vencimentos e a política de renovação.","Veja quais inquilinos vencem e se há aviso de renovação ou de saída. Contratos atípicos (construído sob medida) costumam ser renovados com mais segurança.","Não aumente a posição até confirmar as renovações.","Registre a conclusão no campo abaixo."]});
-    if(x.setor1&&x.setor1p!=null&&x.setor1p>40&&x.setor1p<=100){var s3=sug(function(z){return z.x.setor1!=x.setor1});a.push({t:"Reduzir o risco de setor em "+x.t+": "+x.setor1+" = "+x.setor1p.toFixed(0)+"%",y:"Quase metade da receita de "+x.t+" vem de inquilinos de um só setor ("+x.setor1+"). Uma crise nesse setor atinge o fundo todo.",h:["Evite aportar em outros fundos expostos ao mesmo setor.",s3?"Candidatos de hoje que passam em todos os filtros, com setor diferente: "+s3+".":nenhum,RG+" Confira os maiores inquilinos e a saúde financeira deles."]})}
-   }
-   if((k=="papel"||k=="hib")&&x.ativo1!=null&&x.ativo1>20)a.push({t:"Investigar "+x.t+": o maior ativo pesa "+x.ativo1.toFixed(0)+"% do fundo",y:"Um único CRI ou cota representa "+x.ativo1.toFixed(0)+"% dos ativos listados de "+x.t+". Se ele der problema, o impacto no fundo é grande.",h:[RG+" Identifique o maior ativo, o devedor e as garantias.","Se as garantias e o devedor forem sólidos (alienação fiduciária, imóvel de boa localização), a concentração é aceitável.","Não aumente a posição até confirmar. Quando o crédito da carteira voltar para menos de 60%, prefira fundos de papel com maior ativo abaixo de 10% (o app mostra em Oportunidades).","Registre a análise no campo abaixo."]})
-  })
- }catch(e){}
- try{RK.forEach(function(o){var x=o.x;if(S.a.some(function(y){return y.t==x.t}))return;a.push({t:"Analisar "+x.t+" antes de comprar (fundo novo)",y:"Indicado em Oportunidades"+(o.g>0?": a compra melhora a nota da carteira em cerca de +"+o.g.toFixed(1).replace(".",",")+" ponto(s)":"")+". Os dados de mercado não mostram vacância, inadimplência nem a qualidade dos contratos: isso só aparece no relatório gerencial.",h:["Abra o Fundos.NET pelo botão abaixo, procure o Relatório Gerencial mais recente e baixe o PDF.","Copie o pedido de análise, abra o Claude, cole o texto e anexe o PDF. Ele responde OK ou NÃO OK.","Compre somente se a conclusão for OK: vacância até cerca de 10% (tijolo) e inadimplência baixa e controlada (papel e agro).","Cole a resposta no campo abaixo e salve: o registro vira o histórico do fundo."],nw:1})})}catch(e){}
- var seen={};a.forEach(function(o){var x=S.a.filter(function(y){return o.t.indexOf(y.t)>-1})[0]||(o.nw?S.c.filter(function(y){return o.t.indexOf(y.t)>-1})[0]:null);if(x){o.link="https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM"+(x.cnpj?"?cnpjFundo="+x.cnpj:"");o.fn=x.t;o.cn=x.cnpj||"";if(!seen[x.t]){seen[x.t]=1;o.lg=x.t}if(/^(Avaliar a venda|Manter|Reduzir)/.test(o.t))o.ex=venda(x)}});
- S.f.ate=a;sv()}
-function pedido(x){var g=sinais(x),tp=x.tp=="Agro"?"Fiagro, fundo do agronegócio":"fundo imobiliário",ct=[];
- if(g.r=="nok")ct.push("os proventos por cota caíram "+Math.abs(g.tr).toFixed(0)+"% nos últimos 3 meses em relação aos 3 anteriores");
- if(g.v=="nok")ct.push("o valor patrimonial da cota caiu "+Math.abs(g.vp).toFixed(1).replace(".",",")+"% em 6 meses");
- if(x.pvp!=null)ct.push("o P/VP está em "+x.pvp.toFixed(2).replace(".",","));
- return "Analise o relatório gerencial mais recente do fundo "+x.t+" ("+tp+"), que estou anexando a esta mensagem.\n\nContexto: "+(ct.length?"o meu app de acompanhamento mostra que "+ct.join("; ")+".":"quero saber se a renda do fundo está segura.")+
- "\n\nResponda em português, de forma curta e organizada:\n1) Vacância (se for fundo de imóveis): OK ou NÃO OK, com o percentual e o que mudou.\n2) Inadimplência e provisões (se for fundo de papel ou agro): OK ou NÃO OK, com os números, os devedores relevantes e as provisões.\n3) O motivo da queda dos proventos ou do patrimônio, se o relatório explicar.\n4) Eventos relevantes (renegociações, vencimentos antecipados, novas emissões, mudança de gestor).\n5) Indexadores: percentual da carteira de crédito (fundos de papel, híbridos e agro) ou da receita dos contratos (fundos de imóveis) atrelado a CDI, IPCA, IGP-M, pré-fixado e outros indexadores, e qual é o principal.\n6) A gestora do fundo e os maiores devedores (fundos de papel, híbridos e agro) ou os maiores inquilinos (fundos de imóveis), até três, com o percentual de cada um na carteira de crédito ou na receita.\n\nSe alguma informação não estiver no relatório, diga que não encontrou, sem inventar. Critério: OK = vacância até cerca de 10% e inadimplência baixa e controlada; NÃO OK = acima disso ou piorando de forma relevante. Informe a data do relatório analisado e termine com exatamente oito linhas, porque vou arquivar a sua resposta no meu app: Mês de referência: [mm/aaaa]; Vacância: [OK | NÃO OK | N/A]; Inadimplência: [OK | NÃO OK | N/A]; Indexador principal: [CDI | IPCA | IGP-M | Pré | Misto | N/A]; Indexadores: CDI [xx]% · IPCA [xx]% · IGP-M [xx]% · Pré [xx]% · Outros [xx]%; Gestora: [nome]; Maiores devedores ou inquilinos: [nome] [xx]% · [nome] [xx]% · [nome] [xx]%; Conclusão: [OK | NÃO OK | Acompanhar]. Isto é para apoiar a minha análise e não é recomendação de investimento."}
-function cp(t,b){var x=S.a.filter(function(y){return y.t==t})[0],nv=!x;if(!x)x=S.c.filter(function(y){return y.t==t})[0];if(!x)return;var p=pedido(x);if(nv)p=p.replace("Contexto: ","Contexto: estou avaliando comprar este fundo (ainda não tenho cotas); ");var ok=function(){b.textContent="✅ Copiado! Agora abra o Claude";setTimeout(function(){b.textContent="📋 Copiar pedido de análise"},4000)},
- fb=function(){var a=document.createElement("textarea");a.value=p;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){alert(p)}document.body.removeChild(a)};
- try{navigator.clipboard.writeText(p).then(ok,fb)}catch(e){fb()}}
-function cardAt(o){return '<div class="card"><h2>'+o.t+"</h2><p>"+o.y+"</p>"+(o.ex?'<div class="m" style="margin:8px 0;font-size:.9rem">'+o.ex+"</div>":"")+(o.h&&o.h.length?"<ol>"+o.h.map(function(s){return "<li>"+s+"</li>"}).join("")+"</ol>":"")+
- (o.link?'<a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:var(--pr2);color:var(--pr)" href="'+o.link+'" target="_blank" rel="noopener">📄 Abrir documentos de '+o.fn+' no Fundos.NET</a><p class="mu" style="margin:6px 0 0">O Fundos.NET pede que você digite o texto de uma imagem (captcha) e clique em Pesquisar. Na lista, procure Relatório Gerencial na coluna Tipo: a coluna Data de Entrega é a data de publicação.'+(o.cn?' CNPJ usado no link: <b>'+fc(o.cn)+'</b> <a style="color:var(--pr);text-decoration:underline;cursor:pointer" onclick="cpy(\''+o.cn+'\',this)">copiar</a>.':" O app não tem o CNPJ deste fundo: pesquise pelo nome ou pelo código "+o.fn+".")+'</p><div class="g" style="margin-top:10px"><button class="s" onclick="cp(\''+o.fn+'\',this)">📋 Copiar pedido de análise</button><a class="btn" style="text-align:center;text-decoration:none;padding:14px 8px" href="https://claude.ai/new" target="_blank" rel="noopener">🤖 Abrir o Claude</a></div><p class="mu" style="margin:6px 0 0">Depois de baixar o PDF: copie o pedido, abra o Claude, cole o texto e anexe o PDF pelo clipe. Ele responde OK ou NÃO OK, com o motivo.</p>':"")+(o.lg?logBox(o.lg):"")+"</div>"}
-function fAt(){dyp();if(S.a.length)ate(pesos());var ni=(S.inv||[]).filter(function(e){return !e.del}).length;
- $("atb").innerHTML=ni?'<button class="s" style="width:100%;margin-bottom:10px" onclick="go(\'iv\')">📚 Histórico de investigações ('+ni+")</button>":"";
- var xs=relAtivos().filter(function(r){return !S.f.ate.some(function(a){return a.lg==r.t})}).map(function(r){var x=S.a.filter(function(y){return y.t==r.t})[0]||{};return cardAt({t:"📅 Acompanhar "+r.t+": relatório gerencial previsto",y:r.m.replace(/^📅 /,""),h:[],ex:"",link:"https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM"+(x.cnpj?"?cnpjFundo="+x.cnpj:""),fn:r.t,cn:x.cnpj||"",lg:r.t})});
- $("atr").innerHTML=S.f.ate.map(cardAt).join("")+xs.join("")+(!S.f.ate.length&&!xs.length?'<p class="mu">Nada a fazer agora.</p>':"")}
-function cd(t,st,ls,u){return '<div class="card"><h2>'+t+' <span class="t '+(st?"ba":"ok")+'">'+(st?"Atualizar":"Em dia")+'</span></h2><p class="mu">Última importação: '+(u?u.split("-").reverse().join("/"):"nunca")+'</p><ol>'+ls.map(function(s){return '<li>'+s+'</li>'}).join("")+'</ol></div>'}
-function fRl(){$("rlr").innerHTML=cd("0. Extrato BTG (principal)",(!S.imp.p||S.imp.p<hoje()),["Quando: todos os dias e depois de cada compra ou venda.","Abra <a href='https://app.btgpactual.com/meu-perfil/documentos/extrato-de-investimentos' target='_blank'>BTG → Meu perfil → Documentos → Extrato de investimentos</a>, escolha o período (na primeira vez, o mais longo que o BTG permitir, de preferência 12 meses) e baixe em Excel.","Importe na caixa abaixo, sem escolher o tipo. O app lê Posição (quantidade, preço médio, cotação) e Rendimentos recebidos sozinho."],S.imp.p)+cd("1. Posição (B3), opcional",false,["Quando: uma vez por mês, no primeiro dia útil, e sempre depois de comprar ou vender.","Acesse b3.com.br e toque em Área do Investidor (canto superior direito). Entre com seu CPF.","No menu da esquerda, abra Extratos e escolha Posição.","Filtre por Renda Variável (fundos) e pela data mais recente. Toque em Filtrar.","No canto inferior direito, toque no ícone amarelo de download e escolha Excel.","Volte aqui e importe o arquivo na caixa abaixo (tipo: Posição)."],S.imp.p)+cd("2. Proventos futuros (B3), opcional",false,["Quando: uma vez por mês, a partir do dia 20 (sugestão minha, para a maioria dos fundos já ter pago).","Área do Investidor da B3 → menu Proventos (ou Extratos → Proventos em dinheiro). Se o nome do menu mudar, procure por Proventos.","Escolha o período dos últimos 12 meses e toque em Filtrar.","Baixe em Excel pelo ícone amarelo de download.","Importe abaixo (tipo: Proventos). Valores futuros entram como Dividendos em trânsito."],S.imp.d)+'<div class="card"><h2>3. Informe de rendimentos do BTG (opcional)</h2><p class="mu">A B3 já reúne todas as corretoras, então o BTG não é necessário todo mês. Use só para conferir seus números uma vez por ano.</p><ol><li>App BTG → Meu perfil → Documentos → Imposto de renda.</li><li>Na seção Informe de rendimentos, toque em Baixar. Fica disponível no início do ano.</li></ol></div><div class="card"><h2>Importar arquivo</h2><label>Tipo</label><select id="ft"><option value="p">Posição</option><option value="d">Proventos</option></select><label>Arquivo Excel baixado da B3</label><input id="fi" type="file" accept=".xlsx,.xls,.csv"><button style="width:100%;margin-top:10px" onclick="imp()">Importar</button><p id="fm" class="mu"></p></div>'}
-function num(v){var s=String(v==null?"":v).replace(/[R$\s]/g,"");if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");var x=parseFloat(s);return isNaN(x)?0:x}
-function imp(){var f=$("fi").files[0],tp=$("ft").value;if(!f){$("fm").textContent="Escolha o arquivo.";return}if(!window.XLSX){$("fm").textContent="Leitor de planilha não carregou. Verifique a internet.";return}
- var rd=new FileReader();rd.onload=function(e){try{var wb=XLSX.read(e.target.result,{type:"array"});if(wb.Sheets["Renda Variavel"]){btg(wb);return}var rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false}),hi=-1;
- rows.forEach(function(r,i){if(hi<0&&r.some(function(c){return /quantidade|valor/i.test(c||"")})&&r.some(function(c){return /produto|c.digo/i.test(c||"")}))hi=i});
- if(hi<0)throw 0;var H=rows[hi].map(function(c){return String(c||"").toLowerCase()}),ci=function(re){return H.findIndex(function(c){return re.test(c)})},ip=ci(/produto|c.digo/),iq=ci(/quantidade/),ipr=ci(/pre.o.*fechamento|pre.o.*atual|pre.o unit/),idt=ci(/pagamento/),iv=ci(/l.quido|valor da opera/),M={},k=0;
- rows.slice(hi+1).forEach(function(r){var m=String(r[ip]||"").toUpperCase().match(/\b[A-Z]{4}11\b/);if(!m)return;var t=m[0];
- if(tp=="p"){var o=M[t]=M[t]||{q:0,pr:0};o.q+=num(r[iq]);if(ipr>=0)o.pr=num(r[ipr])||o.pr}
- else{var d=String(r[idt]||"").match(/(\d{2})\/(\d{2})\/(\d{4})/);if(!d)return;var dt=d[3]+"-"+d[2]+"-"+d[1],v=num(r[iv]);if(!v||S.d.some(function(x){return x.t==t&&x.dt==dt&&Math.abs(x.v-v)<.01}))return;S.d.push({t:t,v:v,dt:dt});k++}});
- if(tp=="p"){var ks=Object.keys(M);if(!ks.length)throw 0;ks.forEach(function(t){var x=S.a.filter(function(a){return a.t==t})[0],o=M[t];if(x){x.q=o.q;if(o.pr)x.price=o.pr}else S.a.push({t:t,tp:"FII",q:o.q,pm:o.pr,price:o.pr,pvp:null,dy:null,vac:null,liq:null});k++});S.imp.p=iso(new Date())}else S.imp.d=iso(new Date());
- sv();fRl();$("fm").textContent="Importado: "+k+" registro(s)."}catch(er){$("fm").textContent="Não consegui ler este arquivo. Confira se baixou o relatório certo, em Excel."}};rd.readAsArrayBuffer(f)}
-var M={};
-function aplica(){rmap();var F=M.fundos||{};if(!Object.keys(F).length)return;var ks=Object.keys(F);S.cd={n:ks.length,l:ks.filter(function(t){return F[t].liq>=500}).length,d:ks.filter(function(t){return F[t].dy!=null}).length};
- S.a.forEach(function(a){var m=F[a.t];if(m){if(m.preco)a.price=m.preco;a.pvp=m.pvp;if(m.dy!=null&&!a.dyM)a.dy=m.dy;if(m.liq!=null)a.liq=m.liq;if(m.var12!=null)a.var12=m.var12;a.vp6=m.vp6;a.rtd=m.rtd;a.cnpj=m.cnpj;if(m.seg)a.seg=m.seg;cpf(a,m)}});
- var own={};S.a.forEach(function(a){own[a.t]=1});
- S.c=Object.keys(F).filter(function(t){var m=F[t];return !own[t]&&m.preco>=5&&m.preco<=(m.seg=="tij"?PCT:PCO)&&m.liq>=500&&m.pvp<=1.15&&(m.dy==null||m.dy>=6)}).map(function(t){var m=F[t];var o={t:t,tp:m.tp||"FII",price:m.preco,pvp:m.pvp,dy:m.dy,vac:null,liq:m.liq,rtd:m.rtd,vp6:m.vp6,var12:m.var12,cnpj:m.cnpj,seg:m.seg};cpf(o,m);return o}).sort(function(a,b){return sc(b).s-sc(a).s}).slice(0,250);sv()}
-try{fetch("data/mercado.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){M=j;aplica();home();}).catch(function(){})}catch(e){}
-home();pull();
-</script></body></html>
+def col(row, *nomes):
+    for k in row:
+        kl = k.lower()
+        if all(n in kl for n in nomes):
+            return row[k]
+    return None
+
+def cvm(ano):
+    z = zipfile.ZipFile(io.BytesIO(baixar(
+        "https://dados.cvm.gov.br/dados/FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_%d.zip" % ano)))
+    out = {}
+    for n in z.namelist():
+        k = "geral" if "_geral_" in n else "compl" if "_complemento_" in n else "ap" if "_ativo_passivo_" in n else None
+        if k:
+            out[k] = list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin-1"), delimiter=";"))
+        elif n.lower().endswith(".csv"):
+            try:
+                cab = io.TextIOWrapper(z.open(n), encoding="latin-1").readline().strip().split(";")
+                ST.setdefault("fii_outros_arquivos", {})[re.sub(r"\d{4}", "AAAA", n)] = cab[:45]
+            except Exception:
+                pass
+    return out
+
+GEST_FIX = [("BTG", "BTG Pactual"), ("CAPITANIA", "Capit\u00e2nia"), ("VALORA", "Valora"),
+            ("SPARTA", "Sparta"), ("CERES", "Ceres")]
+
+def gestora_limpa(g):
+    """Em alguns Fiagros a CVM grava o NOME DO FUNDO no campo da gestora. Troca pelo nome da gestora."""
+    g = (g or "").strip()
+    if not g:
+        return None
+    up = g.upper()
+    parece_fundo = re.search(r"\bFUNDO\b|\bFIAGRO\b|\bFIDC\b|\bCLASSE\b", up) and "GESTORA" not in up and "ASSET" not in up
+    if not parece_fundo:
+        return g[:60]
+    for ini, nome in GEST_FIX:
+        if up.startswith(ini):
+            return nome
+    return up.split()[0].capitalize()
+
+def fiagro_campos(r):
+    """Campos uteis do informe mensal de Fiagro: gestora, composicao da carteira (% do total investido) e cotistas."""
+    def s(k):
+        return (r.get(k) or "").strip() or None
+    ti = num(r.get("Total_Investido")) or num(r.get("Valor_Ativo")) or 0
+    def p(*ks):
+        tot, ok = 0.0, False
+        for k in ks:
+            v = num(r.get(k))
+            if v is not None:
+                tot += v
+                ok = True
+        return round(tot / ti * 100, 1) if ok and ti > 0 else None
+    # cra, cri e cpr sao titulos de credito; cf = cotas de outros fundos (Fiagro, FIDC, FII); imv = imoveis rurais; par = participacoes
+    cmp_ = {"cra": p("CRA"), "cri": p("CRI"), "cpr": p("CPR"), "cf": p("Cotas_Fundos_Investimento"),
+            "imv": p("Imoveis_Rurais"), "par": p("Participacoes_Societarias")}
+    cmp_ = {k: v for k, v in cmp_.items() if v is not None and v > 0}
+    if sum(cmp_.values()) > 105:  # soma absurda: dado inconsistente, melhor sem dado
+        cmp_ = {}
+    return {"gest": gestora_limpa(s("Nome_Gestor")), "cmp": cmp_ or None,
+            "cot": int(num(r.get("Numero_Cotistas")) or 0) or None}
+
+def fiagro():
+    """Informes mensais de Fiagro (conjunto separado da CVM, ultimos 12 meses)."""
+    a, m = HOJE.year, HOJE.month
+    tk, hs, arqs, nlin = {}, {}, {}, 0
+    for _ in range(13):
+        m -= 1
+        if m == 0:
+            a, m = a - 1, 12
+        ym = "%d%02d" % (a, m)
+        try:
+            z = zipfile.ZipFile(io.BytesIO(baixar(
+                "https://dados.cvm.gov.br/dados/FIAGRO/DOC/INF_MENSAL/DADOS/inf_mensal_fiagro_%s.zip" % ym)))
+        except Exception:
+            continue
+        for n in z.namelist():
+            if not n.lower().endswith(".csv"):
+                continue
+            rows = list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin-1"), delimiter=";"))
+            if rows:
+                arqs.setdefault(n.replace(ym, "AAAAMM"), list(rows[0].keys())[:60])
+            for r in rows:
+                nlin += 1
+                cnpj = col(r, "cnpj")
+                ref = col(r, "data_ref") or col(r, "competencia") or col(r, "dt_comptc")
+                if not cnpj or not ref:
+                    continue
+                if "Nome_Gestor" in r:  # arquivo principal (nao o de subclasses)
+                    kk = re.sub(r"\D", "", cnpj)
+                    ver = num(r.get("Versao")) or 0
+                    old = FX_DADOS.get(kk)
+                    if old is None or (ref, ver) >= (old["ref"], old["ver"]):
+                        FX_DADOS[kk] = {"ref": ref, "ver": ver, "row": dict(r)}
+                isin = (col(r, "isin") or "").strip()
+                if isin.startswith("BR") and "CTF" in isin:
+                    tk[cnpj] = isin[2:6] + "11"
+                if isin in ISIN2T:
+                    tk[cnpj] = ISIN2T[isin]
+                for k, v in r.items():
+                    if v and re.fullmatch(r"[A-Z]{4}11", v.strip()) and any(x in k.lower() for x in ("negoc", "ticker", "codigo")):
+                        tk[cnpj] = v.strip()
+                vp, dy = num(col(r, "valor_patrimonial")), num(col(r, "dividend_yield"))
+                am = num(col(r, "amortizacao"))
+                p = hs.setdefault(cnpj, {}).get(ref, (0, None, None, None))
+                hs[cnpj][ref] = (0, vp or p[1], dy or p[2], am or p[3])
+    vs = sorted(v[2] for mm in hs.values() for v in mm.values() if v[2])
+    med = vs[len(vs) // 2] if vs else None
+    ST["fiagro_dy_mediana_original"] = med
+    ST["fiagro"] = {"arquivos": arqs, "linhas": nlin, "cnpjs": len(hs), "com_ticker": len([c for c in hs if c in tk])}
+    return tk, hs
+
+BASE = "https://bvmf.bmfbovespa.com.br/InstDados/SerHist/COTAHIST_%s.ZIP"
+
+def ler_cotahist(conteudo, D):
+    z = zipfile.ZipFile(io.BytesIO(conteudo))
+    for l in io.TextIOWrapper(z.open(z.namelist()[0]), encoding="latin-1"):
+        if l[:2] != "01" or l[24:27] != "010":
+            continue
+        t = l[12:24].strip()
+        if len(t) == 6 and t.endswith("11"):
+            ISIN2T[l[230:242].strip()] = t
+            NOMES[norm(l[27:39] + l[39:49])] = t
+            NOMES.setdefault(norm(l[27:39]), t)
+            D.setdefault(t, {})[l[2:10]] = (int(l[108:121]) / 100, int(l[170:188]) / 100)
+
+def cotacoes():
+    """Tenta o arquivo anual; se nao existir, usa mensais (meses fechados) + diarios do mes corrente."""
+    D, erros, usados = {}, [], []
+    def tentar(nome):
+        try:
+            ler_cotahist(baixar(BASE % nome), D)
+            usados.append(nome)
+            return True
+        except Exception as e:
+            erros.append("%s: %s" % (nome, str(e)[:70]))
+            return False
+    if not tentar("A%d" % HOJE.year):
+        ref = HOJE.replace(day=1)
+        for _ in range(2):  # dois meses fechados
+            ref = ref - dt.timedelta(days=1)
+            tentar("M%02d%d" % (ref.month, ref.year))
+            ref = ref.replace(day=1)
+        dia = HOJE.replace(day=1)
+        while dia <= HOJE:  # dias uteis do mes corrente
+            if dia.weekday() < 5:
+                tentar("D%02d%02d%d" % (dia.day, dia.month, dia.year))
+            dia += dt.timedelta(days=1)
+        if not D:  # ultima tentativa: ultimos 45 dias
+            for k in range(1, 46):
+                dia = HOJE - dt.timedelta(days=k)
+                if dia.weekday() < 5:
+                    tentar("D%02d%02d%d" % (dia.day, dia.month, dia.year))
+    ST["b3_arquivos"] = "%d ok" % len(usados) + (" (ex.: %s)" % usados[-1] if usados else "")
+    if erros:
+        ST["b3_erros"] = erros[:4]
+    return {t: sorted((d, p, v) for d, (p, v) in dd.items()) for t, dd in D.items()}
+
+def preco_12m():
+    """Fechamento de cada fundo ~12 meses atras (arquivo mensal ou, se faltar, o anual daquele ano)."""
+    alvo = HOJE - dt.timedelta(days=365)
+    ini, fim = (alvo - dt.timedelta(days=10)).strftime("%Y%m%d"), alvo.strftime("%Y%m%d")
+    for nome in ("M%02d%d" % (alvo.month, alvo.year), "A%d" % alvo.year):
+        P = {}
+        try:
+            z = zipfile.ZipFile(io.BytesIO(baixar(BASE % nome)))
+            for l in io.TextIOWrapper(z.open(z.namelist()[0]), encoding="latin-1"):
+                if l[:2] != "01" or l[24:27] != "010" or not (ini <= l[2:10] <= fim):
+                    continue
+                t = l[12:24].strip()
+                if len(t) == 6 and t.endswith("11") and (t not in P or l[2:10] >= P[t][0]):
+                    P[t] = (l[2:10], int(l[108:121]) / 100)
+        except Exception as e:
+            ST.setdefault("p12_erros", []).append("%s: %s" % (nome, str(e)[:60]))
+            continue
+        if P:
+            ST["p12"] = "%s ok: %d fundos" % (nome, len(P))
+            return {t: v[1] for t, v in P.items()}
+    return {}
+
+def kn(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+def vcol(r, *nomes):
+    """Soma dos valores das colunas cujo nome normalizado esta em nomes."""
+    t = 0.0
+    for k, v in r.items():
+        if kn(k) in nomes and v not in (None, ""):
+            x = num(v)
+            if x:
+                t += x
+    return t
+
+FAM = ["cri", "cra", "lci", "lig", "letrashipotecarias", "letrasimobiliariasgarantidas", "certificadosrecebiveisimobiliarios"]
+
+def rec_val(r):
+    """Soma de recebiveis: todas as colunas cujo nome comeca com CRI, CRA, LCI, LIG ou letras
+    (na CVM atual: CRI, CRI_CRA, Letras_Hipotecarias, LCI, LCI_LCA, LIG). Sao colunas distintas, entao soma todas.
+    Devolve (achou_alguma_coluna, valor)."""
+    cols = [k for k in r if any(kn(k).startswith(f) for f in FAM)]
+    return bool(cols), sum((num(r[k]) or 0) for k in cols)
+
+def seg_row(r):
+    """Classifica o fundo pela composicao da carteira (informe mensal da CVM, arquivo ativo_passivo).
+    Devolve (segmento, % imoveis, % recebiveis, % cotas de FII) ou None se nao der para calcular.
+    segmento: tij (imoveis), papel (CRI/LCI/LH/LIG), fof (cotas de FII), hib (misto)."""
+    imov = vcol(r, "direitosbensimoveis")
+    if not imov:
+        imov = vcol(r, "terrenos", "imoveisrendaacabados", "imoveisrendaconstrucao",
+                    "imoveisvendaacabados", "imoveisvendaconstrucao", "outrosdireitosreais")
+    achou, rec = rec_val(r)
+    if not achou:
+        return None  # sem coluna de recebiveis: nao classifica (o app oculta o fundo)
+    fii = vcol(r, "fii", "cotasfii", "cotasdefii")
+    tot = vcol(r, "totalinvestido")
+    if tot <= 0:
+        tot = imov + rec + fii
+    if tot <= 0:
+        return None
+    pi, pr, pf = imov / tot * 100, rec / tot * 100, fii / tot * 100
+    if pr >= 60:
+        sg = "papel"
+    elif pi >= 60 and pr <= 25:
+        sg = "tij"
+    elif pf >= 60:
+        sg = "fof"
+    else:
+        sg = "hib"
+    return sg, round(pi, 1), round(pr, 1), round(pf, 1)
+
+TRIM_U = {}
+TRIM_COLS = {}
+
+def trimestral():
+    """Informe trimestral de FII (CVM). Le os arquivos por nome:
+    imovel (vacancia e inadimplencia, ponderadas pelo valor investido), complemento (indexadores da receita e
+    vencimento dos contratos), renda_acabado_inquilino (concentracao de inquilinos e de setores) e ativo
+    (concentracao dos ativos de fundos de papel). Devolve {cnpj_digitos: {campo: valor}}."""
+    dados = {"imovel": {}, "compl": {}, "inq": {}, "ativo": {}}
+    def guarda(tipo, cn, rf, vr, linha):
+        d = dados[tipo].setdefault(cn, {})
+        d.setdefault((rf, vr), []).append(linha)
+    for ano in (HOJE.year - 1, HOJE.year):
+        try:
+            z = zipfile.ZipFile(io.BytesIO(baixar(
+                "https://dados.cvm.gov.br/dados/FII/DOC/INF_TRIMESTRAL/DADOS/inf_trimestral_fii_%d.zip" % ano)))
+        except Exception as e:
+            ST.setdefault("trim_erros", []).append("%d: %s" % (ano, str(e)[:60]))
+            continue
+        for n in z.namelist():
+            nl = n.lower()
+            if not nl.endswith(".csv"):
+                continue
+            if re.search(r"fii_imovel_\d{4}\.csv$", nl):
+                tipo = "imovel"
+            elif re.search(r"fii_complemento_\d{4}\.csv$", nl):
+                tipo = "compl"
+            elif "renda_acabado_inquilino" in nl:
+                tipo = "inq"
+            elif re.search(r"fii_ativo_\d{4}\.csv$", nl):
+                tipo = "ativo"
+            else:
+                continue
+            try:
+                rows = list(csv.DictReader(io.TextIOWrapper(z.open(n), encoding="latin-1"), delimiter=";"))
+            except Exception:
+                continue
+            for r in rows:
+                cn = col(r, "cnpj")
+                rf = col(r, "data_ref") or ""
+                if not cn or not rf:
+                    continue
+                try:
+                    vr = int(col(r, "versao") or 0)
+                except Exception:
+                    vr = 0
+                guarda(tipo, re.sub(r"\D", "", cn), rf, vr, r)
+    def ultimas(tipo):
+        out = {}
+        for cn, d in dados[tipo].items():
+            k = max(d)
+            out[cn] = (k[0], d[k])
+        TRIM_U[tipo] = out
+        for _, (_, ls_) in list(out.items())[:1]:
+            TRIM_COLS[tipo] = list(ls_[0].keys())
+        return out
+    def esc_de(vals):
+        vals = [v for v in vals if v is not None]
+        return 100 if vals and max(vals) <= 1.0 else 1
+    res = {}
+    # imoveis: vacancia e inadimplencia
+    U = ultimas("imovel")
+    esc = esc_de([num(r.get("Percentual_Vacancia")) for _, ls in U.values() for r in ls])
+    ST["trim_vac_escala"] = esc
+    CLASSES = {}
+    DESCARTA = []
+    for cn, (rf, ls) in U.items():
+        if any("Classe" in r for r in ls):
+            sel = [r for r in ls if "renda" in (r.get("Classe") or "").lower() and "acab" in (r.get("Classe") or "").lower()]
+        else:
+            sel = ls
+        for r in ls:
+            CLASSES[(r.get("Classe") or "").strip()] = CLASSES.get((r.get("Classe") or "").strip(), 0) + 1
+        def pond(campo):
+            pares = []
+            for r in sel:
+                x = num(r.get(campo))
+                if x is not None:
+                    pares.append((x, r))
+            if not pares:
+                return None
+            # escolhe UMA coluna de peso para o fundo inteiro (nunca mistura % com area).
+            # Prefere o % do valor investido, depois o % da receita; area so em ultimo caso.
+            def cobre(wc):
+                return len([1 for _, r in pares if (num(r.get(wc)) or 0) > 0])
+            pesos = ("Percentual_Imovel_Total_Investido", "Percentual_Receitas_FII")
+            melhor = next((wc for wc in pesos if cobre(wc) == len(pares)), None)
+            if melhor is None:
+                cand = max(pesos, key=cobre)
+                if cobre(cand) * 2 >= len(pares):
+                    melhor = cand
+            if melhor is None and cobre("Area") == len(pares):
+                melhor = "Area"
+            if melhor:
+                ws = [(x, num(r.get(melhor))) for x, r in pares]
+                ws = [(x, w) for x, w in ws if w and w > 0]
+                return sum(x * w for x, w in ws) / sum(w for _, w in ws)
+            return sum(x for x, _ in pares) / len(pares)
+        vv, ii = pond("Percentual_Vacancia"), pond("Percentual_Inadimplencia")
+        d = res.setdefault(cn, {})
+        d["vac"] = round(vv * esc, 1) if vv is not None and 0 <= vv * esc < 90 else None
+        if vv is not None and vv * esc >= 90:
+            DESCARTA.append(cn)  # ex.: shoppings que gravam "1" querendo dizer 1%
+        d["inad"] = round(ii * esc, 1) if ii is not None and 0 <= ii * esc <= 100 else None
+    ST["trim_vac_descartada"] = len(DESCARTA)
+    ST["trim_classes"] = dict(sorted(CLASSES.items(), key=lambda kv: -kv[1])[:12])
+    # complemento: indexadores da receita e vencimento dos contratos em 12 meses
+    U = ultimas("compl")
+    cps = {"ix_igpm": "Percentual_Indexador_Receita_FII_IGPM", "ix_ipca": "Percentual_Indexador_Receita_FII_IPCA",
+           "ix_inpc": "Percentual_Indexador_Receita_FII_INPC", "ix_incc": "Percentual_Indexador_Receita_FII_INCC"}
+    faixas = ["Ate_3Meses", "3a6Meses", "6a9Meses", "9a12Meses"]
+    todos = [num(r.get(c)) for _, ls in U.values() for r in ls for c in cps.values()]
+    esc2 = esc_de(todos)
+    ST["trim_compl_escala"] = esc2
+    for cn, (rf, ls) in U.items():
+        r = ls[-1]
+        d = res.setdefault(cn, {})
+        for k, c in cps.items():
+            x = num(r.get(c))
+            d[k] = round(x * esc2, 1) if x is not None else None
+        fx = [num(r.get("Percentual_Vencimento_Receita_FII_Faixa_" + f)) for f in faixas]
+        d["venc12"] = round(sum(x for x in fx if x is not None) * esc2, 1) if any(x is not None for x in fx) else None
+        if sum((d[k] or 0) for k in cps) == 0:  # indexadores todos zerados = fundo nao informou
+            for k in cps:
+                d[k] = None
+            if not d["venc12"]:
+                d["venc12"] = None
+    # inquilinos: maior inquilino e maior setor (participacao na receita do fundo)
+    U = ultimas("inq")
+    esc3 = esc_de([num(r.get("Percentual_Receitas_FII")) for _, ls in U.values() for r in ls])
+    for cn, (rf, ls) in U.items():
+        pr = [(num(r.get("Percentual_Receitas_FII")) or 0, (r.get("Setor_Atuacao") or "").strip()) for r in ls]
+        if not pr:
+            continue
+        st_ = {}
+        for x, sx in pr:
+            st_[sx] = st_.get(sx, 0) + x
+        top = max(st_.items(), key=lambda kv: kv[1])
+        d = res.setdefault(cn, {})
+        mx = max(x for x, _ in pr) * esc3
+        d["inq1"] = round(mx, 1) if mx > 0 else None
+        anon = (not top[0]) or re.match(r"^setor\w{0,2}$", top[0].strip().lower()) is not None
+        ruim = anon or top[1] <= 0 or top[1] * esc3 > 100.5  # soma acima de 100% = dado inconsistente
+        d["setor1"] = None if ruim else top[0]
+        d["setor1p"] = None if ruim else round(top[1] * esc3, 1)
+        if d["inq1"] is not None and d["inq1"] > 100.5:
+            d["inq1"] = None
+    # ativos de fundos de papel: maior ativo e maior emissor (% do valor total listado)
+    U = ultimas("ativo")
+    for cn, (rf, ls) in U.items():
+        tot, por_ativo, por_emis = 0.0, {}, {}
+        for r in ls:
+            v = num(r.get("Valor"))
+            if not v or v <= 0:
+                continue
+            tot += v
+            emi = (r.get("Emissor") or "").strip()
+            # um ativo = emissor + emissao + serie + codigo (CRIs diferentes da mesma securitizadora sao ativos diferentes)
+            a = "|".join((r.get(c_) or "").strip() for c_ in ("Tipo", "Emissor", "Emissao", "Serie", "Codigo_Acao", "Nome_Ativo"))
+            por_ativo[a] = por_ativo.get(a, 0) + v
+            ek = re.sub(r"\D", "", r.get("CNPJ_Emissor") or "") or re.sub(r"\s+-\s+(CRI|CRA).*$", "", emi)
+            if ek:
+                por_emis[ek] = por_emis.get(ek, 0) + v
+        if tot > 0:
+            d = res.setdefault(cn, {})
+            d["ativo1"] = round(max(por_ativo.values()) / tot * 100, 1)
+            d["emis1"] = round(max(por_emis.values()) / tot * 100, 1) if por_emis else None
+    ST["trim_cnpjs"] = len(res)
+    return res
+
+def pct_mes(x, vp):
+    """O campo de yield mensal da CVM vem em fracao (0,0089), em percentual (0,89) ou em R$ por cota (0,09),
+    conforme o administrador. Devolve % ao mes sobre o valor patrimonial (faixa plausivel: 0,25 a 3,5)."""
+    for c in (x * 100, x, (x / vp * 100) if vp else None):
+        if c is not None and 0.25 <= c <= 3.5:
+            return c
+    return None
+
+def main():
+    # 1) Cotacoes e liquidez (B3)
+    try:
+        C = cotacoes()
+        ST["b3"] = ("ok: %d codigos" % len(C)) if C else "erro: nenhum arquivo de cotacoes baixado"
+    except Exception as e:
+        C = {}
+        ST["b3"] = "erro: %s" % e
+    # 2) Informe mensal (CVM): este ano e o anterior
+    tick, hist = {}, {}
+    AP, GER = {}, {}
+    for ano in (HOJE.year - 1, HOJE.year):
+        try:
+            d = cvm(ano)
+            for r in d.get("geral", []):
+                cnpj, isin = col(r, "cnpj"), (col(r, "isin") or "")
+                if cnpj and isin.startswith("BR") and "CTF" in isin:
+                    tick[cnpj] = isin[2:6] + "11"
+                if isin in ISIN2T:
+                    tick[cnpj] = ISIN2T[isin]
+            for r in d.get("compl", []):
+                cnpj, ref = col(r, "cnpj"), col(r, "data_ref")
+                ver = int(col(r, "versao") or 0)
+                a = hist.setdefault(cnpj, {})
+                if ref not in a or ver >= a[ref][0]:
+                    a[ref] = (ver, num(col(r, "valor_patrimonial")), num(col(r, "dividend_yield")), num(col(r, "amortizacao")))
+            for r in d.get("ap", []):
+                cn, rf = col(r, "cnpj"), col(r, "data_ref")
+                if not cn or not rf:
+                    continue
+                vr = int(col(r, "versao") or 0)
+                kd = re.sub(r"\D", "", cn)
+                if kd not in AP or (rf, vr) >= AP[kd][0]:
+                    AP[kd] = ((rf, vr), r)
+            for r in d.get("geral", []):
+                try:
+                    cn = col(r, "cnpj")
+                    rf = col(r, "data_ref") or ""
+                    vr = int(col(r, "versao") or 0)
+                    if cn:
+                        kd = re.sub(r"\D", "", cn)
+                        if kd not in GER or (rf, vr) >= GER[kd][0]:
+                            GER[kd] = ((rf, vr), {"sub": (col(r, "segmento") or "").strip(),
+                                                   "mand": (col(r, "mandato") or "").strip(),
+                                                   "adm": (col(r, "nome", "administrador") or "").strip()})
+                except Exception:
+                    pass
+            if d.get("geral"):
+                ST["colunas_geral"] = list(d["geral"][0].keys())[:60]
+            if d.get("ap"):
+                ST["colunas_ativo_passivo"] = list(d["ap"][0].keys())[:120]
+                ST["colunas_recebiveis"] = [k for k in d["ap"][0].keys() if any(kn(k).startswith(f) for f in FAM)]
+            if d.get("compl"):
+                ST["colunas"] = list(d["compl"][0].keys())
+            ST["cvm%d" % ano] = "ok"
+        except Exception as e:
+            ST["cvm%d" % ano] = "erro: %s" % e
+    agro = set()
+    hs2 = {}
+    # 2b) Fiagros (conjunto proprio da CVM)
+    try:
+        tk2, hs2 = fiagro()
+        tick.update(tk2)
+        agro = set(tk2)
+        for c, mm in hs2.items():
+            hist.setdefault(c, {}).update(mm)
+    except Exception as e:
+        ST["fiagro_erro"] = str(e)
+    dig = {re.sub(r"\D", "", c): c for c in hist}
+    for t, c in TICKER_CNPJ.items():
+        k = dig.get(re.sub(r"\D", "", c))
+        if k:
+            tick[k] = t
+            if k in hs2:
+                agro.add(k)
+        else:
+            ST.setdefault("cnpj_manual_sem_dados", []).append(t)
+    SEGD, SEGX = {}, {}
+    try:
+        for kd, (kv, rw) in AP.items():
+            sr = seg_row(rw)
+            if sr:
+                SEGD[kd] = sr[0]
+                SEGX[kd] = sr
+    except Exception as e:
+        ST["seg_erro"] = str(e)[:80]
+    try:
+        VAC = trimestral()
+    except Exception as e:
+        VAC = {}
+        ST["trim_erro"] = str(e)[:80]
+    try:
+        P12 = preco_12m()
+    except Exception as e:
+        P12 = {}
+        ST["p12_erros"] = [str(e)[:80]]
+    # 3) Indicadores por fundo (usa o CNPJ com informe mais recente de cada codigo)
+    vals = sorted(v[2] for m in hist.values() for v in m.values() if v[2])
+    esc = 100 if vals and vals[len(vals) // 2] < 0.05 else 1
+    ST["dy_escala"] = esc
+    ST["dy_mes_mediana"] = vals[len(vals) // 2] if vals else None
+    por_t = {}
+    for cnpj, meses in hist.items():
+        t = tick.get(cnpj)
+        if t:
+            por_t.setdefault(t, []).append((max(meses), cnpj))
+    F, defas, diag = {}, [], {}
+    for t, lst in por_t.items():
+        ref, cnpj = max(lst)
+        meses = hist[cnpj]
+        if t not in C:
+            continue
+        refs = sorted(meses)[-12:]
+        vp = meses[refs[-1]][1]
+        dys = [meses[r][2] for r in refs if meses[r][2]]
+        pcts = [p for p in (pct_mes(d, vp) for d in dys) if p is not None]
+        # sinais indiretos de vacancia/inadimplencia
+        vps = [meses[r][1] for r in refs if meses[r][1]]
+        ams = [meses[r][3] for r in refs[-7:] if len(meses[r]) > 3 and meses[r][3]]
+        vp6 = round((vps[-1] / vps[-7] - 1) * 100, 1) if len(vps) >= 7 and not any(a > 0 for a in ams) else None
+        rtd = round((sum(pcts[-3:]) / 3 / (sum(pcts[-6:-3]) / 3) - 1) * 100, 1) if len(pcts) >= 6 else None
+        sess = sorted(C[t])[-20:]
+        preco = sess[-1][1]
+        try:
+            idade = (HOJE - dt.date.fromisoformat(ref[:10])).days
+        except Exception:
+            idade = 999
+        motivo = None
+        if idade > 120:
+            defas.append(t)
+            motivo = "dados da CVM defasados (ultimo informe %s)" % ref[:10]
+        elif not vp or preco <= 0 or len(sess) < 10:
+            motivo = "sem VP ou poucas negociacoes"
+        if motivo is None:
+            dy = None
+            if len(pcts) >= 6:
+                dy = sum(pcts) / len(pcts) * 12 / 100 * vp / preco * 100
+                dy = round(dy, 1) if 0 < dy < 40 else None
+            pvp = preco / vp
+            if 0.2 < pvp < 3:
+                F[t] = {"tp": "Agro" if cnpj in agro else "FII", "preco": round(preco, 2), "pvp": round(pvp, 2), "dy": dy,
+                        "liq": round(sum(s[2] for s in sess) / len(sess) / 1000), "ref": refs[-1],
+                        "var12": round((preco / P12[t] - 1) * 100, 1) if P12.get(t) else None,
+                        "vp6": vp6, "rtd": rtd, "cnpj": re.sub(r"\D", "", cnpj),
+                        "seg": (None if cnpj in agro else SEGD.get(re.sub(r"\D", "", cnpj))),
+                        "sub": GER.get(re.sub(r"\D", "", cnpj), (0, {}))[1].get("sub") or None,
+                        "mand": GER.get(re.sub(r"\D", "", cnpj), (0, {}))[1].get("mand") or None,
+                        "adm": GER.get(re.sub(r"\D", "", cnpj), (0, {}))[1].get("adm") or None,
+                        "vac": VAC.get(re.sub(r"\D", "", cnpj), {}).get("vac"),
+                        "inad": VAC.get(re.sub(r"\D", "", cnpj), {}).get("inad")}
+                for k_, v_ in VAC.get(re.sub(r"\D", "", cnpj), {}).items():
+                    if k_ in ("ativo1", "emis1") and F[t].get("seg") not in ("papel", "hib"):
+                        continue
+                    if k_ not in ("vac", "inad") and v_ is not None:
+                        F[t][k_] = v_
+                if cnpj in agro:
+                    fx_ = FX_DADOS.get(re.sub(r"\D", "", cnpj))
+                    if fx_:
+                        F[t].update(fiagro_campos(fx_["row"]))
+        if t in MEUS:
+            diag[t] = ("ok " if t in F else (motivo or "fora da faixa de P/VP")) + " | ref=" + ref[:10] + " vp=" + str(vp) + " dy_mensal_%=" + str([round(p, 2) for p in pcts]) + " bruto_cvm=" + str(dys[-3:]) + (" | " + json.dumps(F[t]) if t in F else "")
+    for t in MEUS:
+        if t not in diag:
+            diag[t] = "sem cotacao na B3" if t not in C else "sem historico na CVM"
+    ST["diag"] = diag
+    try:
+        cont = {}
+        for f in F.values():
+            cont[str(f.get("seg"))] = cont.get(str(f.get("seg")), 0) + 1
+        ex = {}
+        for t in MEUS:
+            c = [k for k, v in tick.items() if v == t]
+            for cn in c:
+                kd = re.sub(r"\D", "", cn)
+                if kd in SEGX:
+                    ex[t] = SEGX[kd]
+        bruto = {}
+        for t in ["MANA11", "MCRE11", "GARE11", "GGRC11", "WHGR11", "LIFE11", "SNEL11", "MXRF11", "KNCR11"]:
+            for cn, tt in tick.items():
+                if tt != t:
+                    continue
+                kd = re.sub(r"\D", "", cn)
+                if kd in AP:
+                    rw = AP[kd][1]
+                    bruto["%s|%s" % (t, kd)] = {k: v for k, v in rw.items() if v not in (None, "", "0", "0.0", "0,0", "0.00")}
+        sub_n, meus = {}, {}
+        for tk_, f_ in F.items():
+            sub_n[str(f_.get("sub"))] = sub_n.get(str(f_.get("sub")), 0) + 1
+            if tk_ in MEUS or tk_ in ("ALZR11", "CPUR11", "MXRF11", "KNCR11", "HGLG11", "XPML11", "VISC11"):
+                meus[tk_] = {"sub": f_.get("sub"), "mand": f_.get("mand"), "adm": f_.get("adm"),
+                              "vac": f_.get("vac"), "inad": f_.get("inad"),
+                              "ix": [f_.get("ix_ipca"), f_.get("ix_igpm"), f_.get("ix_inpc"), f_.get("ix_incc")],
+                              "venc12": f_.get("venc12"), "inq1": f_.get("inq1"), "setor1": f_.get("setor1"),
+                              "setor1p": f_.get("setor1p"), "ativo1": f_.get("ativo1"), "emis1": f_.get("emis1")}
+        ST["novos_diag"] = {"por_subtipo": sub_n, "com_vac": len([1 for f_ in F.values() if f_.get("vac") is not None]),
+                            "com_inad": len([1 for f_ in F.values() if f_.get("inad") is not None]), "amostra": meus}
+        raw = {"colunas": TRIM_COLS}
+        for tk_ in ("XPML11", "VILG11", "KNCR11", "CPUR11"):
+            for cn, tt in tick.items():
+                if tt != tk_:
+                    continue
+                kd = re.sub(r"\D", "", cn)
+                for tp_, U_ in TRIM_U.items():
+                    if kd in U_:
+                        raw.setdefault(tk_, {})[tp_] = [{k: v for k, v in r.items() if v not in (None, "")} for r in U_[kd][1][:6]]
+        ST["trim_raw"] = raw
+        try:
+            vazio = (None, "", "0", "0.0", "0,0", "0.00", "0,00")
+            cov_ = {}
+            for v_ in FX_DADOS.values():
+                for k_, x_ in v_["row"].items():
+                    if x_ not in vazio:
+                        cov_[k_] = cov_.get(k_, 0) + 1
+            ST["robo_versao"] = "v6"
+            ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
+                                "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
+                                "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
+            fr_ = {}
+            for t_, f_ in F.items():
+                if f_.get("tp") == "Agro" and t_ in MEUS:
+                    d_ = FX_DADOS.get(f_["cnpj"])
+                    if d_:
+                        fr_[t_] = {k: v for k, v in d_["row"].items() if v not in vazio}
+            ST["fiagro_raw"] = fr_
+        except Exception as e:
+            ST["fiagro_raw_erro"] = str(e)[:80]
+        ST["seg_diag"] = {"cnpjs_ativo_passivo": len(AP), "classificados": len(SEGD), "por_segmento": cont,
+                          "meus_fiis_imov_rec_fii_pct": ex, "bruto": bruto}
+    except Exception as e:
+        ST["seg_diag_erro"] = str(e)[:80]
+    ST["n_defasados"] = len(defas)
+    ST["defasados"] = sorted(defas)[:40]
+    ST["fundos"] = len(F)
+    ST["com_dy"] = len([1 for f in F.values() if f["dy"] is not None])
+    if F:  # so sobrescreve se deu certo
+        json.dump({"atualizado": HOJE.isoformat(), "status": ST, "fundos": F, "nomes": NOMES},
+                  open("data/mercado.json", "w"), ensure_ascii=False, indent=1)
+    print(ST)
+
+main()
