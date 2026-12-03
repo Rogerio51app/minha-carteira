@@ -12,6 +12,7 @@ def norm(x):
 TICKER_CNPJ = {"RURA11": "42.479.593/0001-60"}
 MEUS = ["AAZQ11","AGRX11","CPTR11","FGAA11","GARE11","GGRC11","LIFE11","MANA11","MCRE11","RURA11","RZAG11","SNEL11","VGIA11","WHGR11","XPCA11"]
 ST = {}
+FX_DADOS = {}
 
 def baixar(url):
     r = requests.get(url, timeout=300, headers={"User-Agent": "Mozilla/5.0"})
@@ -47,6 +48,26 @@ def cvm(ano):
                 pass
     return out
 
+def fiagro_campos(r):
+    """Campos uteis do informe mensal de Fiagro (gestora, classificacao, composicao)."""
+    def s(k):
+        return (r.get(k) or "").strip() or None
+    ti = num(r.get("Total_Investido")) or num(r.get("Valor_Ativo")) or 0
+    def p(*ks):
+        tot, ok = 0.0, False
+        for k in ks:
+            v = num(r.get(k))
+            if v is not None:
+                tot += v
+                ok = True
+        return round(tot / ti * 100, 1) if ok and ti > 0 else None
+    cmp_ = {"imv": p("Imoveis_Rurais"), "par": p("Participacoes_Societarias"), "vm": p("Valores_Mobiliarios"),
+            "fin": p("Ativos_Financeiros"), "lca": p("LCA", "LCI"), "rf": p("Fundos_Renda_Fixa", "Titulos_Renda_Fixa")}
+    cmp_ = {k: v for k, v in cmp_.items() if v is not None and v > 0}
+    return {"gest": (s("Nome_Gestor") or "")[:60] or None, "cls": s("Classificacao_Autorregulada"), "anx": s("Regra_Anexo"),
+            "cmp": cmp_ or None, "txg": num(r.get("Percentual_Despesas_Taxa_Gestao")),
+            "cot": int(num(r.get("Numero_Cotistas")) or 0) or None}
+
 def fiagro():
     """Informes mensais de Fiagro (conjunto separado da CVM, ultimos 12 meses)."""
     a, m = HOJE.year, HOJE.month
@@ -73,6 +94,12 @@ def fiagro():
                 ref = col(r, "data_ref") or col(r, "competencia") or col(r, "dt_comptc")
                 if not cnpj or not ref:
                     continue
+                if "Nome_Gestor" in r:  # arquivo principal (nao o de subclasses)
+                    kk = re.sub(r"\D", "", cnpj)
+                    ver = num(r.get("Versao")) or 0
+                    old = FX_DADOS.get(kk)
+                    if old is None or (ref, ver) >= (old["ref"], old["ver"]):
+                        FX_DADOS[kk] = {"ref": ref, "ver": ver, "row": dict(r)}
                 isin = (col(r, "isin") or "").strip()
                 if isin.startswith("BR") and "CTF" in isin:
                     tk[cnpj] = isin[2:6] + "11"
@@ -542,6 +569,10 @@ def main():
                         continue
                     if k_ not in ("vac", "inad") and v_ is not None:
                         F[t][k_] = v_
+                if cnpj in agro:
+                    fx_ = FX_DADOS.get(re.sub(r"\D", "", cnpj))
+                    if fx_:
+                        F[t].update(fiagro_campos(fx_["row"]))
         if t in MEUS:
             diag[t] = ("ok " if t in F else (motivo or "fora da faixa de P/VP")) + " | ref=" + ref[:10] + " vp=" + str(vp) + " dy_mensal_%=" + str([round(p, 2) for p in pcts]) + " bruto_cvm=" + str(dys[-3:]) + (" | " + json.dumps(F[t]) if t in F else "")
     for t in MEUS:
@@ -589,6 +620,25 @@ def main():
                     if kd in U_:
                         raw.setdefault(tk_, {})[tp_] = [{k: v for k, v in r.items() if v not in (None, "")} for r in U_[kd][1][:6]]
         ST["trim_raw"] = raw
+        try:
+            vazio = (None, "", "0", "0.0", "0,0", "0.00", "0,00")
+            cov_ = {}
+            for v_ in FX_DADOS.values():
+                for k_, x_ in v_["row"].items():
+                    if x_ not in vazio:
+                        cov_[k_] = cov_.get(k_, 0) + 1
+            ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
+                                "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
+                                "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
+            fr_ = {}
+            for t_, f_ in F.items():
+                if f_.get("tp") == "Agro" and t_ in MEUS:
+                    d_ = FX_DADOS.get(f_["cnpj"])
+                    if d_:
+                        fr_[t_] = {k: v for k, v in d_["row"].items() if v not in vazio}
+            ST["fiagro_raw"] = fr_
+        except Exception as e:
+            ST["fiagro_raw_erro"] = str(e)[:80]
         ST["seg_diag"] = {"cnpjs_ativo_passivo": len(AP), "classificados": len(SEGD), "por_segmento": cont,
                           "meus_fiis_imov_rec_fii_pct": ex, "bruto": bruto}
     except Exception as e:
