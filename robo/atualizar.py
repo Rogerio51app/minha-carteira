@@ -1,5 +1,5 @@
 # Robo gratuito: baixa dados oficiais (CVM e B3) e gera data/mercado.json
-import io, re, csv, json, zipfile, datetime as dt, requests
+import io, re, csv, json, time, zipfile, datetime as dt, requests
 
 HOJE = dt.date.today()
 ISIN2T = {}
@@ -433,6 +433,81 @@ def pct_mes(x, vp):
             return c
     return None
 
+# ---- Referencias de renda fixa (Banco Central, SGS): CDI dos ultimos 12 meses e CDI atual ----
+def bcb(serie, ultimos):
+    """Ultimos N valores de uma serie do SGS (API publica do Banco Central, sem chave)."""
+    url = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.%d/dados/ultimos/%d?formato=json" % (serie, ultimos)
+    erro = ""
+    for k in range(3):
+        try:
+            r = requests.get(url, timeout=40, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+            r.raise_for_status()
+            d = r.json()
+            if isinstance(d, list) and d:
+                return d
+            erro = "resposta vazia"
+        except Exception as e:
+            erro = str(e)[:70]
+        time.sleep(2)
+    raise RuntimeError("SGS %d: %s" % (serie, erro))
+
+def _data_br(s):
+    d, m, a = s.split("/")
+    return dt.date(int(a), int(m), int(d))
+
+def cdi_12m(linhas, hoje=None):
+    """Compoe os 12 ultimos meses FECHADOS do CDI acumulado no mes (serie 4391, em % a.m.).
+    Ignora o mes corrente (parcial) e exige 12 meses seguidos."""
+    hoje = hoje or HOJE
+    mes = {}
+    for l in linhas:
+        d = _data_br(l["data"])
+        v = float(str(l["valor"]).replace(",", "."))
+        if (d.year, d.month) < (hoje.year, hoje.month):
+            mes[(d.year, d.month)] = v
+    ch = sorted(mes)[-12:]
+    if len(ch) < 12:
+        raise ValueError("so %d meses fechados do CDI" % len(ch))
+    for a, b in zip(ch, ch[1:]):
+        if (b[0] * 12 + b[1]) - (a[0] * 12 + a[1]) != 1:
+            raise ValueError("faltam meses no CDI")
+    acc = 1.0
+    for c in ch:
+        acc *= 1 + mes[c] / 100
+    r = (acc - 1) * 100
+    if not (0 < r < 60):
+        raise ValueError("CDI 12m fora do esperado: %.2f" % r)
+    return {"cdi12": round(r, 2), "ini": "%d-%02d" % ch[0], "fim": "%d-%02d" % ch[-1]}
+
+def cdi_atual(linhas):
+    l = sorted(linhas, key=lambda z: _data_br(z["data"]))[-1]
+    v = float(str(l["valor"]).replace(",", "."))
+    if not (0 < v < 60):
+        raise ValueError("CDI a.a. fora do esperado: %s" % v)
+    return {"cdi_aa": round(v, 2), "cdi_aa_data": _data_br(l["data"]).isoformat()}
+
+def bench_obter(arquivo="data/mercado.json"):
+    """Devolve o bloco 'bench'. Se o Banco Central falhar, reaproveita o do arquivo anterior (marcado como defasado)."""
+    try:
+        b = cdi_12m(bcb(4391, 16))
+        b.update(cdi_atual(bcb(4389, 5)))
+        b["atualizado"] = HOJE.isoformat()
+        b["fonte"] = "Banco Central do Brasil, SGS 4391 e 4389"
+        ST["bench"] = "ok: CDI 12m %.2f%% (%s a %s), CDI atual %.2f%% a.a." % (b["cdi12"], b["ini"], b["fim"], b["cdi_aa"])
+        return b
+    except Exception as e:
+        ST["bench_erro"] = str(e)[:90]
+        try:
+            ant = json.load(open(arquivo, encoding="utf-8")).get("bench")
+            if isinstance(ant, dict) and ant.get("cdi12") is not None:
+                ant["defasado"] = True
+                ST["bench"] = "defasado: usando o de %s" % ant.get("atualizado", "?")
+                return ant
+        except Exception:
+            pass
+        ST["bench"] = "indisponivel"
+        return None
+
 def main():
     # 1) Cotacoes e liquidez (B3)
     try:
@@ -646,7 +721,7 @@ def main():
                 for k_, x_ in v_["row"].items():
                     if x_ not in vazio:
                         cov_[k_] = cov_.get(k_, 0) + 1
-            ST["robo_versao"] = "v6"
+            ST["robo_versao"] = "v7"
             ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
                                 "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
                                 "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
@@ -667,8 +742,9 @@ def main():
     ST["defasados"] = sorted(defas)[:40]
     ST["fundos"] = len(F)
     ST["com_dy"] = len([1 for f in F.values() if f["dy"] is not None])
+    BENCH = bench_obter()
     if F:  # so sobrescreve se deu certo
-        json.dump({"atualizado": HOJE.isoformat(), "status": ST, "fundos": F, "nomes": NOMES},
+        json.dump({"atualizado": HOJE.isoformat(), "status": ST, "fundos": F, "nomes": NOMES, "bench": BENCH},
                   open("data/mercado.json", "w"), ensure_ascii=False, indent=1)
     print(ST)
 
