@@ -3,7 +3,7 @@
  "status": {
   "b3_arquivos": "9 ok (ex.: D09122026)",
   "b3_erros": [
-   "A2026: ('Connection broken: IncompleteRead(16903358 bytes read, 84588703 more",
+   "A2026: ('Connection broken: IncompleteRead(14248367 bytes read, 87243694 more",
    "D10122026: 404 Client Error: Not Found for url: https://bvmf.bmfbovespa.com.br/In"
   ],
   "b3": "ok: 674 codigos",
