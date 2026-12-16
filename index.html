@@ -161,7 +161,7 @@ function pull(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then
  if((R.upd||"")>(S.upd||"")){bkLocal();S=R;S.d=mg(L0,R);S.ops=mgl(L0.ops,R.ops,kop);S.inv=mgl(L0.inv,R.inv,kiv);lj=sj();sav();if(M.fundos)aplica();home();syst("Dados atualizados a partir do outro aparelho.");if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}}
  else if((R.upd||"")<(S.upd||"")){S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();return push()}
  else{S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}syst("Sincronizado.")}})}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-var VER="22/11-ca";
+var VER="22/11-cb";
 function est(){$("sy").textContent="Sincronizando...";pull().then(est2)}
 function est2(){var L=function(o,n){var d=o.d||[];return "<b>"+n+"</b>: vers\u00e3o "+VER+" \u00b7 ativos "+(o.a||[]).length+" \u00b7 proventos "+d.length+" (com valor por cota: "+d.filter(function(e){return e.pc!=null}).length+") \u00b7 a receber: "+d.filter(function(e){return e.tr}).length+" \u00b7 extrato importado em "+((o.imp&&o.imp.p)||"nunca")+" \u00b7 alterado em "+(o.upd||"\u2014")},t=L(S,"Este aparelho");$("sy").innerHTML=t;
  if(!CF.tk||!CF.rp)return;gh("GET").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,"")))));$("sy").innerHTML=t+"<br><br>"+L(R,"Nuvem")}).catch(function(e){$("sy").innerHTML=t+"<br><br>Nuvem: "+e.message})}
@@ -528,7 +528,7 @@ function cand(x){var d=dyv(x),r=rt12(d,x),nd=rkNeed(),k=rkOf(x);
  if(r!=null&&r<0)return false;
  if(isTij(x)&&((vacEf(x)!=null&&vacEf(x)>15)||(x.inad!=null&&x.inad>5)))return false;
  if(nd&&nd.n>0&&(k=="na"||k=="agro"||k=="papel"||k=="hib"))return false;
- return simGain(x)>0}
+ return SEMG||simGain(x)>0}
 function rank(all){dyp();var w=pesos(),wt={},md=0,have={};S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i];md+=sc(x).s*w[i]/100;if(isTij(x))have[subOf(x)]=1});
  return S.c.filter(function(x){var g=sinais(x);return g.r!="nok"&&g.v!="nok"&&!(x.pvp!=null&&x.pvp<ID.pvp[0])&&!(x.dy!=null&&x.dy>ID.dy[1])&&(!S.a.length||sc(x).s>=70)&&(all||cand(x))}).map(function(x){var s=sc(x).s,v=wt[x.tp]||0,aj=v>50?-12:(v<35?6:0);var gg=simGain(x),sb=isTij(x)?subOf(x):"out",nb=(sb!="out"&&!have[sb])?4:0;return{x:x,i:S.c.indexOf(x),s:s,r:s+aj+Math.round(gg*3)+nb,aj:aj,v:v,g:gg,sb:sb,nb:nb,am:"5% da carteira"}}).sort(function(a,b){return b.r-a.r})}
 function motN(o){var x=o.x,g=sinais(x),c1=function(z){return z.toFixed(1).replace(".",",")},m=["nota "+o.s+(o.g>0?", a compra melhora a nota da carteira em cerca de +"+c1(o.g)+" ponto(s)"+(o.am?" (aporte de "+o.am+")":""):"")];
@@ -582,7 +582,7 @@ function ajM(){var w=pesos(),pn=rkPen(w),ta=tijAgg(w),g=rkW(w),tp={},ra=rgAgg(w)
  return{cr:[pn.cr,60],tp:[mx(tp),50],fr:[mx(g),50],ix:[ta.cov>0?ta.mx:0,70],sub:[pn.tj.sw&&pn.tj.sw.T?pn.tj.ms:0,60],tij:[-tijMeta(w).pct,-TJMIN],reg:[top&&ra.pc>=50&&top.a.length>=2?top.pt:0,RGMAX]}}
 function ajEf(x,v){var p=pr(x),q=p>0?Math.floor(v/p):0,o={up:[],dn:[],foco:0};if(q<1)return o;var sa=S.a,own=sa.indexOf(x)>=0,a=ajM(),b,q0=x.q;try{if(own)x.q=q0+q;else S.a=sa.concat([Object.assign({},x,{q:q,price:p})]);b=ajM()}finally{if(own)x.q=q0;S.a=sa}
  var f=function(z){return Math.abs(z).toFixed(0)+"%"};
- Object.keys(a).forEach(function(k){var A=a[k][0],B=b[k][0],L=a[k][1],t=AJN[k]+" ("+f(A)+" → "+f(B)+")";if(k=="ix"&&isTij(x)){var ix=ixAsset(x),m=tijAgg(pesos()).mk,sh=ix?ix[{"IPCA":"ipca","IGP-M":"igpm","INPC":"inpc","INCC":"incc"}[m]]:null;if(sh==null||(B<A&&sh>=60))return}if(A>L&&B<A-.05){o.up.push(t);if(k==AJF)o.foco=1}else if(B>L&&B>A+.05)o.dn.push(t)});return o}
+ Object.keys(a).forEach(function(k){var A=a[k][0],B=b[k][0],L=a[k][1],t=AJN[k]+" ("+f(A)+" → "+f(B)+")";if(k=="ix"&&isTij(x)){var ix=ixAsset(x),m=tijAgg(pesos()).mk,sh=ix?ix[{"IPCA":"ipca","IGP-M":"igpm","INPC":"inpc","INCC":"incc"}[m]]:null;if(sh==null||(B<A&&sh>=60))return}if(A>L&&B<A-.5){o.up.push(t);if(k==AJF)o.foco=1}else if(B>L&&B>A+.5)o.dn.push(t)});return o}
 function ajTx(e){return(e.up.length?"✅ Melhora: "+e.up.join(", ")+". ":"Não melhora nenhum ajuste medido. ")+(e.dn.length?"⚠️ Piora: "+e.dn.join(", ")+".":"Não piora nenhum ajuste medido.")}
 function ajOrd(a,b){return b.e.foco-a.e.foco||a.e.dn.length-b.e.dn.length||b.e.up.length-a.e.up.length}
 function ajAviso(){return AJF===null?"":'<p><b>'+(AJF?"Mostrando só o que ajuda em: "+AJN[AJF]+".":"Este ajuste ainda não é calculado fundo a fundo: confira o perfil do fundo antes de comprar.")+'</b> <a style="text-decoration:underline;cursor:pointer" onclick="go(\'op\')">Ver todos</a></p>'}
@@ -1008,7 +1008,34 @@ function atAgrupa(a){var por={},ord=[],out=[],dn=[],P0=function(o){return/^(Aval
   if(rec&&u.c!="OK")m.y="<b>Última análise ("+fd(u.d)+"): "+u.c+".</b> "+m.y;
   m.lg=t;if(!m.link){var f1=pend.filter(function(o){return o.link})[0];if(f1){m.link=f1.link;m.cn=f1.cn;m.fn=t}}m.sec="at";m.n=pend.length;out.push(m)});
  S.f.atd=dn;return out}
-function cardAt(o,cp){return '<div class="card" data-tk="'+(o.fn||"")+'"'+(o.nw?' data-nw="1"':"")+'>'+(cp?"":'<h2>'+o.t+"</h2>")+"<p>"+o.y+"</p>"+(o.ex?'<div class="m" style="margin:8px 0;font-size:.9rem">'+o.ex+"</div>":"")+(o.h&&o.h.length?"<ol>"+o.h.map(function(s){return "<li>"+s+"</li>"}).join("")+"</ol>":"")+((o.h||[]).some(function(s){return s.indexOf("Onde aportar:")==0})?'<button class="s" style="width:100%" onclick="goAj(\''+ajKey(o.t||"")+"',"+((o.fal&&o.fal.v)||0)+')">📍 Ver onde aportar (Reinvestir)</button>':"")+
+var SEMG=0;
+function ajOpc(o){var t=o.t||"",k=ajKey(t),w=pesos(),falta=(o.fal&&o.fal.v)||0,v=falta||1000,pool=[],own={},keep=AJF,L=[];
+ S.a.forEach(function(x){own[x.t]=1});elg(w,pband(S.a.length),true).L.forEach(function(z){pool.push({x:z.x,s:z.s,meu:1})});
+ SEMG=1;try{rank().forEach(function(z){if(!own[z.x.t])pool.push({x:z.x,s:z.s})})}finally{SEMG=0}
+ var nm=function(a,b){a=nrm(a);b=nrm(b);return !!a&&!!b&&(a.indexOf(b)>-1||b.indexOf(a)>-1)},m,meta=metaOut(w).filter(function(z){return z.t==t})[0];
+ var serve=function(x){var e=gdLast(x.t),r;
+  if(m=/devedor ou inquilino (.+?): [\d,]+%/.exec(t)){if(!e||!e.dv||!e.dv.length)return"sem dados de devedores: confira no relatório";return e.dv.some(function(d){return nm(d.n,m[1])})?null:""}
+  if(m=/gestoras: (.+?) = /.exec(t)){var g=(e&&e.g)||x.gest;if(!g)return"gestora não informada: confira no relatório";return nm(g,m[1])?null:""}
+  if(m=/risco de setor em [A-Z0-9]+: (.+?)( =|$)/.exec(t))return !x.setor1?"setor não informado: confira no relatório":nm(x.setor1,m[1])?null:"";
+  if(m=/risco de região em [A-Z0-9]+: (.+?)( =|$)/.exec(t)){r=rgLast(x.t);return !r?"região não informada: confira no relatório":nm(r.rg[0].n,m[1])?null:""}
+  if(meta)return meta.mis.indexOf(rkOf(x))>-1?"":null;
+  if(/^Diversificar indexadores: /.test(t)){var y=ixAsset(x);return /agro|papel|hib/.test(rkOf(x))&&y&&!new RegExp(t.split(": ")[1].split(" =")[0],"i").test(ixTxt(x))?"":null}
+  return""};
+ try{AJF=k;pool.forEach(function(c){var x=c.x,p=pr(x);if(!(p>0))return;var vv=k?v:v/3,r=simAp(x,Math.max(vv,p));if(!r||r.g<=-.05)return;
+   var e=ajEf(x,Math.max(vv,p)),nota="",q;
+   if(k){if(!e.foco||(k=="sub"&&subOf(x)=="out"))return}else{nota=serve(x);if(nota===null)return}
+   q=Math.max(1,Math.ceil(vv/p));var res=0;
+   if(k){var sa=S.a,mine=sa.indexOf(x)>=0,q0=x.q,y=mine?x:Object.assign({},x,{price:p}),lo=1,hi=Math.ceil(v*10/p)+1,ok=function(n){y.q=(mine?q0:0)+n;var z=ajM()[k];return z[0]<=z[1]+.5};
+    try{if(!mine)S.a=sa.concat([y]);var t1=Math.ceil(v/p),T2=[t1+1,Math.ceil(t1*1.5)+1,t1*3+1,hi],j=0;while(j<3&&!ok(T2[j]))j++;hi=T2[j];if(ok(hi)){while(lo<hi){var md=(lo+hi)>>1;if(ok(md))hi=md;else lo=md+1}q=lo;res=1}}finally{if(mine)x.q=q0;S.a=sa}
+    if(res)e=ajEf(x,q*p)}
+   L.push({x:x,s:c.s,meu:c.meu,p:p,q:q,e:e,nota:nota,res:res,falta:falta})})}finally{AJF=keep}
+ L.sort(function(a,b){return (!!a.nota-!!b.nota)||(k?b.res-a.res:0)||a.e.dn.length-b.e.dn.length||b.e.up.length-a.e.up.length||b.s-a.s||a.q*a.p-b.q*b.p});
+ var R=function(z){return"R$ "+z.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})};
+ var h='<div style="margin-top:12px"><b>Opções para este ajuste</b>'+(!k&&falta&&L.length>1?'<p class="mu" style="margin:4px 0">As quantidades dividem o valor em 3 partes: compre das opções abaixo, não tudo em uma só.</p>':"")+L.slice(0,3).map(function(c,i){var x=c.x,qt=(k?c.res:c.falta)?"comprar <b>"+c.q+" cota(s)</b> ≈ <b>"+R(c.q*c.p)+"</b> ("+R(c.p)+" cada)":"cota a "+R(c.p)+(k?" (sozinho e nesse valor não zera o ajuste, mas ajuda)":"");
+  return '<div style="border:1px solid var(--pr2);border-radius:10px;padding:8px;margin-top:8px"><b>'+(i+1)+"º "+x.t+"</b> · nota "+c.s+(c.meu?" · já na carteira":" · novo")+"<br>"+qt+'<br><small>'+ajTx(c.e)+(c.nota?" ("+c.nota+")":"")+'</small>'+(c.meu?"":'<br><small><a style="text-decoration:underline" target="_blank" rel="noopener" href="https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM'+(x.cnpj?"?cnpjFundo="+x.cnpj:"")+'">Analise o relatório antes de comprar</a></small>')+"</div>"}).join("");
+ if(L.length<3)h+='<p class="mu">'+(L.length?"Só "+L.length+" fundo(s) passam":"Nenhum fundo passa")+' hoje nos filtros de qualidade para este ajuste. O app não completa a lista com ativos piores.</p>';
+ return h+"</div>"}
+function cardAt(o,cp){return '<div class="card" data-tk="'+(o.fn||"")+'"'+(o.nw?' data-nw="1"':"")+'>'+(cp?"":'<h2>'+o.t+"</h2>")+"<p>"+o.y+"</p>"+(o.ex?'<div class="m" style="margin:8px 0;font-size:.9rem">'+o.ex+"</div>":"")+(o.h&&o.h.length?"<ol>"+o.h.filter(function(s){return o.sec!="aj"||s.indexOf("Onde aportar:")!=0}).map(function(s){return "<li>"+s+"</li>"}).join("")+"</ol>":"")+(o.sec=="aj"?ajOpc(o):"")+
  (o.link?'<a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:var(--pr2);color:var(--pr)" href="'+o.link+'" target="_blank" rel="noopener">📄 Abrir documentos de '+o.fn+' no Fundos.NET</a><p class="mu" style="margin:6px 0 0">O Fundos.NET pede que você digite o texto de uma imagem (captcha) e clique em Pesquisar. Na lista, procure Relatório Gerencial na coluna Tipo: a coluna Data de Entrega é a data de publicação.'+(o.cn?' CNPJ usado no link: <b>'+fc(o.cn)+'</b> <a style="color:var(--pr);text-decoration:underline;cursor:pointer" onclick="cpy(\''+o.cn+'\',this)">copiar</a>.':" O app não tem o CNPJ deste fundo: pesquise pelo nome ou pelo código "+o.fn+".")+'</p><div class="g" style="margin-top:10px"><button class="s" onclick="cp(\''+o.fn+'\',this)">📋 Copiar pedido de análise</button><a class="btn" style="text-align:center;text-decoration:none;padding:14px 8px" href="https://claude.ai/new" target="_blank" rel="noopener">🤖 Abrir o Claude</a></div><p class="mu" style="margin:6px 0 0">Depois de baixar o PDF: copie o pedido, abra o Claude, cole o texto e anexe o PDF pelo clipe. Ele responde OK ou NÃO OK, com o motivo.</p>':"")+(o.lg?logBox(o.lg):"")+"</div>"}
 var anO={};
 function anPend(){var q={};(S.f.ate||[]).forEach(function(o){if(o.sec=="at"&&o.fn)q[o.fn]=1});relAtivos().forEach(function(r){q[r.t]=1});return Object.keys(q)}
