@@ -42,7 +42,7 @@ label{display:block;font-size:.85rem;color:var(--mu);margin-top:8px}
 
 <div id="re" class="v"><button class="s" onclick="go('home')">← Voltar</button><div class="card" style="margin-top:12px"><h2>Reinvestir / simular aporte</h2>
 <p id="rvh" class="mu" style="margin:0 0 8px"></p><label>Quanto você tem para investir (R$)</label><input id="vl" type="text" inputmode="decimal" placeholder="Ex.: 1500,00">
-<button style="width:100%;margin-top:10px" onclick="reinv()">Analisar</button><div id="rer" style="margin-top:12px"></div></div><div class="card" id="opt"><h2>Ativos novos do mercado (ranking)</h2><p class="mu" style="margin-top:0">Fundos que você ainda não tem e que passam nos filtros da carteira (antes era o botão Oportunidades). O simulador acima usa este mesmo ranking.</p><div id="opn"></div><div id="opr"></div><div id="nvr"></div></div></div>
+<button style="width:100%;margin-top:10px" onclick="reinv()">Analisar</button><div id="rer" style="margin-top:12px"></div></div><div class="card" id="opt" hidden style="display:none"><h2>Ativos novos do mercado (ranking)</h2><p class="mu" style="margin-top:0">Fundos que você ainda não tem e que passam nos filtros da carteira (antes era o botão Oportunidades). O simulador acima usa este mesmo ranking.</p><div id="opn"></div><div id="opr"></div><div id="nvr"></div></div></div>
 
 
 
@@ -161,7 +161,7 @@ function pull(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then
  if((R.upd||"")>(S.upd||"")){bkLocal();S=R;S.d=mg(L0,R);S.ops=mgl(L0.ops,R.ops,kop);S.inv=mgl(L0.inv,R.inv,kiv);lj=sj();sav();if(M.fundos)aplica();home();syst("Dados atualizados a partir do outro aparelho.");if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}}
  else if((R.upd||"")<(S.upd||"")){S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();return push()}
  else{S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}syst("Sincronizado.")}})}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-var VER="22/11-cb";
+var VER="22/11-cc";
 function est(){$("sy").textContent="Sincronizando...";pull().then(est2)}
 function est2(){var L=function(o,n){var d=o.d||[];return "<b>"+n+"</b>: vers\u00e3o "+VER+" \u00b7 ativos "+(o.a||[]).length+" \u00b7 proventos "+d.length+" (com valor por cota: "+d.filter(function(e){return e.pc!=null}).length+") \u00b7 a receber: "+d.filter(function(e){return e.tr}).length+" \u00b7 extrato importado em "+((o.imp&&o.imp.p)||"nunca")+" \u00b7 alterado em "+(o.upd||"\u2014")},t=L(S,"Este aparelho");$("sy").innerHTML=t;
  if(!CF.tk||!CF.rp)return;gh("GET").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,"")))));$("sy").innerHTML=t+"<br><br>"+L(R,"Nuvem")}).catch(function(e){$("sy").innerHTML=t+"<br><br>Nuvem: "+e.message})}
@@ -529,7 +529,13 @@ function cand(x){var d=dyv(x),r=rt12(d,x),nd=rkNeed(),k=rkOf(x);
  if(isTij(x)&&((vacEf(x)!=null&&vacEf(x)>15)||(x.inad!=null&&x.inad>5)))return false;
  if(nd&&nd.n>0&&(k=="na"||k=="agro"||k=="papel"||k=="hib"))return false;
  return SEMG||simGain(x)>0}
-function rank(all){dyp();var w=pesos(),wt={},md=0,have={};S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i];md+=sc(x).s*w[i]/100;if(isTij(x))have[subOf(x)]=1});
+function motor(){var P=Math.max(1000,rkVal().T*.05),L=[],keep=AJF,own={};S.a.forEach(function(x){own[x.t]=1});
+ SEMG=1;try{rankBase().forEach(function(o){if(!own[o.x.t])L.push(o)})}finally{SEMG=0}
+ if(S.a.length)elg(pesos(),pband(S.a.length),true).L.forEach(function(z){L.push({x:z.x,s:z.s,r:z.r,w:z.w,meu:1,nb:0,sb:isTij(z.x)?subOf(z.x):"out"})});
+ try{AJF=null;L=L.filter(function(o){var p=pr(o.x);if(!(p>0))return false;var v=Math.max(P,p),r=simAp(o.x,v);if(!r||r.g<=-.05)return false;o.e=ajEf(o.x,v);return true})}finally{AJF=keep}
+ return L.sort(function(a,b){return ajOrd(a,b)||b.s-a.s||(a.x.t<b.x.t?-1:1)})}
+function rank(all){return all?rankBase(true):motor().filter(function(o){return!o.meu})}
+function rankBase(all){dyp();var w=pesos(),wt={},md=0,have={};S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i];md+=sc(x).s*w[i]/100;if(isTij(x))have[subOf(x)]=1});
  return S.c.filter(function(x){var g=sinais(x);return g.r!="nok"&&g.v!="nok"&&!(x.pvp!=null&&x.pvp<ID.pvp[0])&&!(x.dy!=null&&x.dy>ID.dy[1])&&(!S.a.length||sc(x).s>=70)&&(all||cand(x))}).map(function(x){var s=sc(x).s,v=wt[x.tp]||0,aj=v>50?-12:(v<35?6:0);var gg=simGain(x),sb=isTij(x)?subOf(x):"out",nb=(sb!="out"&&!have[sb])?4:0;return{x:x,i:S.c.indexOf(x),s:s,r:s+aj+Math.round(gg*3)+nb,aj:aj,v:v,g:gg,sb:sb,nb:nb,am:"5% da carteira"}}).sort(function(a,b){return b.r-a.r})}
 function motN(o){var x=o.x,g=sinais(x),c1=function(z){return z.toFixed(1).replace(".",",")},m=["nota "+o.s+(o.g>0?", a compra melhora a nota da carteira em cerca de +"+c1(o.g)+" ponto(s)"+(o.am?" (aporte de "+o.am+")":""):"")];
  if(o.nb>0)m.push("subtipo novo na carteira: "+SBL[o.sb]);else if(o.sb&&o.sb!="out")m.push("subtipo: "+SBL[o.sb]);
@@ -574,7 +580,7 @@ function efAp(o){var f1=function(z){return z.toFixed(1).replace(".",",")},pre=o.
 function avApo(B,p0,v){if(!B.length||B[0].g>=.5)return"";var o=B[0],a=p0.pp,b=o.post.pp,m=[];
  if(b.p5>a.p5)m.push("o desconto de concentração de subtipo do tijolo passa de "+(a.p5>0?"−"+a.p5:"zero")+" para −"+b.p5+" (ele só vale com "+TJN+" ou mais tijolos, e "+R(v)+" não bastam para tirar o subtipo dominante de 60% do tijolo)");
  if(a.c>=15&&b.c>=15)m.push("os descontos de crédito e de Fiagros já estão no teto de 15 pontos, então reduzir um pouco essas concentrações não muda a nota");
- return '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--wa);color:#fff;font-size:.85rem;line-height:1.4"><b>'+(o.g<=-.05?"Com "+R(v)+" nenhuma opção melhora a nota da carteira.":"Com "+R(v)+" as opções mexem pouco na nota da carteira.")+'</b> A melhor '+(o.g<=-.05?"reduz":"quase não muda")+' a nota ('+o.pre.n+' → '+o.post.n+'). '+(m.length?"Motivo: "+m.join("; ")+". ":"")+'Como as opções ficam muito próximas, a ordem segue a prioridade dos seus ativos liberados e, depois, a do ranking de ativos novos: avalie também o relatório gerencial de cada ativo antes de decidir.</div>'}
+ return '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--wa);color:#fff;font-size:.85rem;line-height:1.4"><b>'+(o.g<=-.05?"Com "+R(v)+" nenhuma opção melhora a nota da carteira.":"Com "+R(v)+" as opções mexem pouco na nota da carteira.")+'</b> A melhor '+(o.g<=-.05?"reduz":"quase não muda")+' a nota ('+o.pre.n+' → '+o.post.n+'). '+(m.length?"Motivo: "+m.join("; ")+". ":"")+'A ordem segue os ajustes que cada fundo melhora: analise o relatório antes de decidir.</div>'}
 var AJF=null,AJN={cr:"crédito",tp:"concentração por tipo",fr:"concentração por fonte de risco",ix:"indexador do tijolo",sub:"subtipo do tijolo",tij:"tijolo mínimo",reg:"região do tijolo"};
 function ajKey(t){return /indexadores do tijolo/.test(t)?"ix":/exposição a crédito/.test(t)?"cr":/fonte de risco/.test(t)?"fr":/Equilibrar a carteira/.test(t)?"tp":/Equilibrar o tijolo/.test(t)?"sub":/Aumentar o tijolo/.test(t)?"tij":/região no tijolo/.test(t)?"reg":""}
 function ajM(){var w=pesos(),pn=rkPen(w),ta=tijAgg(w),g=rkW(w),tp={},ra=rgAgg(w),top=ra.L[0];S.a.forEach(function(x,i){tp[x.tp]=(tp[x.tp]||0)+w[i]});
@@ -592,14 +598,11 @@ function reinv(){dyp();
  var w=pesos(),pb=pband(S.a.length),wt={},c1=function(z){return z.toFixed(1).replace(".",",")},h="",own={};
  S.a.forEach(function(x,i){wt[x.tp]=(wt[x.tp]||0)+w[i];own[x.t]=1});
  var el=elg(w,pb,true),E=el.E,pool=[],tem={};
- el.L.forEach(function(o){pool.push({x:o.x,nv:0,s:o.s,r:o.r,w:o.w});tem[o.x.t]=1});
- rank().forEach(function(o,ii){if(!tem[o.x.t]&&!own[o.x.t]){pool.push({x:o.x,nv:1,s:o.s,r:o.r,ri:ii,nb:o.nb,sb:o.sb});tem[o.x.t]=1}});
  var B=[],ni=[];
- pool.forEach(function(o){var r=simAp(o.x,v);if(!r){ni.push(o.x.t);return}o.pre=r.pre;o.post=r.post;o.g=r.g;o.q=r.q;o.gasto=r.gasto;o.sobra=r.sobra;o.v=wt[o.x.tp]||0;if(!o.nv){o.nb=0;o.sb=isTij(o.x)?subOf(o.x):"out"}B.push(o)});
- B.forEach(function(o){o.e=ajEf(o.x,v)});B=B.filter(function(o){return o.g>-.05&&(!AJF||o.e.foco)});
- B.sort(function(a,b){return ajOrd(a,b)||a.nv-b.nv||b.s-a.s||b.g-a.g});var nOwn=B.filter(function(o){return!o.nv}).length,niOwn=ni.filter(function(t){return own[t]});B=B.slice(0,3);
+ motor().forEach(function(o){var r=simAp(o.x,v);if(!r){ni.push(o.x.t);return}o.nv=o.meu?0:1;o.pre=r.pre;o.post=r.post;o.g=r.g;o.q=r.q;o.gasto=r.gasto;o.sobra=r.sobra;o.v=wt[o.x.tp]||0;B.push(o)});
+ var nOwn=B.filter(function(o){return!o.nv}).length,niOwn=ni.filter(function(t){return own[t]});B=B.slice(0,3);
  var p0=stAp();
- h='<p class="mu">Carteira hoje: nota <b>'+p0.n+'</b> · crédito '+c1(p0.cr)+'%'+(p0.fia>0?' · Fiagros '+c1(p0.fia)+'%':'')+(p0.ipca!=null?' · IPCA do tijolo '+c1(p0.ipca)+'%':'')+(p0.rg?' · maior região do tijolo '+esc(p0.rg.n)+' '+c1(p0.rg.pt)+'%':'')+'. Cada opção abaixo simula a compra de <b>'+R(v)+'</b> em um único ativo. A ordem é: quem não piora ajustes, depois quem melhora mais ajustes; a nota do ativo desempata. Entram os seus ativos liberados e os novos do ranking.</p>'+ajAviso()+(el.L.length==0?'<p style="margin:6px 0"><b>Nenhum dos seus ativos está liberado hoje.</b> Todos têm algum aviso de atenção ou estão fora dos limites (os motivos de cada um estão em "Não indicados agora", mais abaixo). Por isso as opções vêm do ranking de ativos novos (mais abaixo nesta tela), na mesma ordem. Quando algum ativo seu sair dessa condição, ele passa a aparecer aqui primeiro.</p>':nOwn==0?'<p style="margin:6px 0"><b>Seus ativos liberados ('+el.L.map(function(o){return o.x.t}).join(", ")+') não cabem neste valor</b> ('+(niOwn.length?'não compra nem 1 cota de '+niOwn.join(", "):'não passaram na simulação')+'). Por isso as opções vêm do ranking de ativos novos (mais abaixo nesta tela).</p>':'<p style="margin:6px 0"><b>'+nOwn+(nOwn==1?' ativo seu está liberado e tem prioridade':' ativos seus estão liberados e têm prioridade')+'.</b>'+(nOwn<3?' Completei com ativos novos do ranking.':'')+'</p>')+avApo(B,p0,v);
+ h='<p class="mu">Carteira hoje: nota <b>'+p0.n+'</b> · crédito '+c1(p0.cr)+'%'+(p0.fia>0?' · Fiagros '+c1(p0.fia)+'%':'')+(p0.ipca!=null?' · IPCA do tijolo '+c1(p0.ipca)+'%':'')+(p0.rg?' · maior região do tijolo '+esc(p0.rg.n)+' '+c1(p0.rg.pt)+'%':'')+'. Cada opção abaixo simula a compra de <b>'+R(v)+'</b> em um único ativo. A ordem é: quem não piora ajustes, depois quem melhora mais ajustes; a nota do ativo desempata. É a mesma lista, na mesma ordem, usada nos ajustes em Atenção.</p>'+ajAviso()+(el.L.length==0?'<p style="margin:6px 0"><b>Nenhum dos seus ativos está liberado hoje.</b> Todos têm algum aviso de atenção ou estão fora dos limites (os motivos de cada um estão em "Não indicados agora", mais abaixo). Por isso as opções vêm do ranking de ativos novos na mesma ordem. Quando algum ativo seu sair dessa condição, ele passa a aparecer aqui primeiro.</p>':nOwn==0?'<p style="margin:6px 0"><b>Seus ativos liberados ('+el.L.map(function(o){return o.x.t}).join(", ")+') não cabem neste valor</b> ('+(niOwn.length?'não compra nem 1 cota de '+niOwn.join(", "):'não passaram na simulação')+'). Por isso as opções vêm do ranking de ativos novos (mais abaixo nesta tela).</p>':'<p style="margin:6px 0"><b>'+nOwn+(nOwn==1?' ativo seu está liberado e tem prioridade':' ativos seus estão liberados e têm prioridade')+'.</b>'+(nOwn<3?' Completei com ativos novos do ranking.':'')+'</p>')+avApo(B,p0,v);
  if(!B.length)h+='<p><b>Nenhuma opção para este valor.</b> '+(ni.length?'O valor não compra nem 1 cota de: '+ni.join(", ")+'. ':'')+'Todos os seus ativos têm algum aviso de atenção ou estão fora dos critérios abaixo, e nenhum candidato do mercado passou nos filtros. Atualize o robô de mercado e o extrato e tente de novo.</p>';
  B.forEach(function(o,k){var x=o.x,y=whyAp(o,k,B),_=(y.p=[ajTx(o.e)+" Nota da carteira: "+o.pre.n+" → "+o.post.n+". Nota do ativo: "+o.s+"."]),dp=!o.nv&&x.pm>0&&pr(x)?(pr(x)/x.pm-1)*100:null,mo={x:x,s:o.s,g:o.g,aj:o.v<35?6:0,v:o.v,nb:o.nb||0,sb:o.sb||"out",am:R(v)};
   h+='<div class="m" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>Opção '+(k+1)+' · '+y.t+'</b><br><b style="font-size:1.05rem">'+x.t+'</b> <span class="t '+(o.nv?'ok':'')+'">'+(o.nv?'ativo novo':'já na carteira')+'</span><br><small class="mu">'+x.tp+' · cota '+R(pr(x))+(dp!=null?' · PM '+R(x.pm)+' ('+(Math.abs(dp)<.05?'cota igual ao PM':'cota '+c1(Math.abs(dp))+'% '+(dp<0?'abaixo':'acima')+' do PM')+')':'')+'</small></div><div style="text-align:right;white-space:nowrap"><b>'+o.q+' cotas</b><br><small class="mu">'+R(o.gasto)+(o.sobra>0.005?' · sobra '+R(o.sobra):'')+'</small></div></div>'
@@ -1010,8 +1013,7 @@ function atAgrupa(a){var por={},ord=[],out=[],dn=[],P0=function(o){return/^(Aval
  S.f.atd=dn;return out}
 var SEMG=0;
 function ajOpc(o){var t=o.t||"",k=ajKey(t),w=pesos(),falta=(o.fal&&o.fal.v)||0,v=falta||1000,pool=[],own={},keep=AJF,L=[];
- S.a.forEach(function(x){own[x.t]=1});elg(w,pband(S.a.length),true).L.forEach(function(z){pool.push({x:z.x,s:z.s,meu:1})});
- SEMG=1;try{rank().forEach(function(z){if(!own[z.x.t])pool.push({x:z.x,s:z.s})})}finally{SEMG=0}
+ pool=motor();
  var nm=function(a,b){a=nrm(a);b=nrm(b);return !!a&&!!b&&(a.indexOf(b)>-1||b.indexOf(a)>-1)},m,meta=metaOut(w).filter(function(z){return z.t==t})[0];
  var serve=function(x){var e=gdLast(x.t),r;
   if(m=/devedor ou inquilino (.+?): [\d,]+%/.exec(t)){if(!e||!e.dv||!e.dv.length)return"sem dados de devedores: confira no relatório";return e.dv.some(function(d){return nm(d.n,m[1])})?null:""}
@@ -1021,15 +1023,14 @@ function ajOpc(o){var t=o.t||"",k=ajKey(t),w=pesos(),falta=(o.fal&&o.fal.v)||0,v
   if(meta)return meta.mis.indexOf(rkOf(x))>-1?"":null;
   if(/^Diversificar indexadores: /.test(t)){var y=ixAsset(x);return /agro|papel|hib/.test(rkOf(x))&&y&&!new RegExp(t.split(": ")[1].split(" =")[0],"i").test(ixTxt(x))?"":null}
   return""};
- try{AJF=k;pool.forEach(function(c){var x=c.x,p=pr(x);if(!(p>0))return;var vv=k?v:v/3,r=simAp(x,Math.max(vv,p));if(!r||r.g<=-.05)return;
+ try{AJF=k;pool.forEach(function(c){var x=c.x,p=pr(x);if(!(p>0))return;var vv=k?v:v/3;
    var e=ajEf(x,Math.max(vv,p)),nota="",q;
-   if(k){if(!e.foco||(k=="sub"&&subOf(x)=="out"))return}else{nota=serve(x);if(nota===null)return}
+   if(k){if(!c.e.up.some(function(z){return z.indexOf(AJN[k]+" (")==0})||(k=="sub"&&subOf(x)=="out"))return}else{nota=serve(x);if(nota===null)return}
    q=Math.max(1,Math.ceil(vv/p));var res=0;
    if(k){var sa=S.a,mine=sa.indexOf(x)>=0,q0=x.q,y=mine?x:Object.assign({},x,{price:p}),lo=1,hi=Math.ceil(v*10/p)+1,ok=function(n){y.q=(mine?q0:0)+n;var z=ajM()[k];return z[0]<=z[1]+.5};
     try{if(!mine)S.a=sa.concat([y]);var t1=Math.ceil(v/p),T2=[t1+1,Math.ceil(t1*1.5)+1,t1*3+1,hi],j=0;while(j<3&&!ok(T2[j]))j++;hi=T2[j];if(ok(hi)){while(lo<hi){var md=(lo+hi)>>1;if(ok(md))hi=md;else lo=md+1}q=lo;res=1}}finally{if(mine)x.q=q0;S.a=sa}
     if(res)e=ajEf(x,q*p)}
    L.push({x:x,s:c.s,meu:c.meu,p:p,q:q,e:e,nota:nota,res:res,falta:falta})})}finally{AJF=keep}
- L.sort(function(a,b){return (!!a.nota-!!b.nota)||(k?b.res-a.res:0)||a.e.dn.length-b.e.dn.length||b.e.up.length-a.e.up.length||b.s-a.s||a.q*a.p-b.q*b.p});
  var R=function(z){return"R$ "+z.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})};
  var h='<div style="margin-top:12px"><b>Opções para este ajuste</b>'+(!k&&falta&&L.length>1?'<p class="mu" style="margin:4px 0">As quantidades dividem o valor em 3 partes: compre das opções abaixo, não tudo em uma só.</p>':"")+L.slice(0,3).map(function(c,i){var x=c.x,qt=(k?c.res:c.falta)?"comprar <b>"+c.q+" cota(s)</b> ≈ <b>"+R(c.q*c.p)+"</b> ("+R(c.p)+" cada)":"cota a "+R(c.p)+(k?" (sozinho e nesse valor não zera o ajuste, mas ajuda)":"");
   return '<div style="border:1px solid var(--pr2);border-radius:10px;padding:8px;margin-top:8px"><b>'+(i+1)+"º "+x.t+"</b> · nota "+c.s+(c.meu?" · já na carteira":" · novo")+"<br>"+qt+'<br><small>'+ajTx(c.e)+(c.nota?" ("+c.nota+")":"")+'</small>'+(c.meu?"":'<br><small><a style="text-decoration:underline" target="_blank" rel="noopener" href="https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM'+(x.cnpj?"?cnpjFundo="+x.cnpj:"")+'">Analise o relatório antes de comprar</a></small>')+"</div>"}).join("");
