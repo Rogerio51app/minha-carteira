@@ -2536,8 +2536,7 @@
   ],
   "fundos": 343,
   "com_dy": 211,
-  "bench_erro": "SGS 4391: Expecting value: line 1 column 1 (char 0)",
-  "bench": "defasado: usando o de 2026-12-16"
+  "bench": "ok: CDI 12m 14.14% (2025-12 a 2026-11), CDI atual 13.65% a.a."
  },
  "fundos": {
   "FVPQ11": {
@@ -12170,8 +12169,7 @@
   "fim": "2026-11",
   "cdi_aa": 13.65,
   "cdi_aa_data": "2026-12-15",
-  "atualizado": "2026-12-16",
-  "fonte": "Banco Central do Brasil, SGS 4391 e 4389",
-  "defasado": true
+  "atualizado": "2026-12-17",
+  "fonte": "Banco Central do Brasil, SGS 4391 e 4389"
  }
 }
