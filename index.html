@@ -161,7 +161,7 @@ function pull(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then
  if((R.upd||"")>(S.upd||"")){bkLocal();S=R;S.d=mg(L0,R);S.ops=mgl(L0.ops,R.ops,kop);S.inv=mgl(L0.inv,R.inv,kiv);lj=sj();sav();if(M.fundos)aplica();home();syst("Dados atualizados a partir do outro aparelho.");if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}}
  else if((R.upd||"")<(S.upd||"")){S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();return push()}
  else{S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}syst("Sincronizado.")}})}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-var VER="22/11-ck";
+var VER="22/11-cl";
 function est(){$("sy").textContent="Sincronizando...";pull().then(est2)}
 function est2(){var L=function(o,n){var d=o.d||[];return "<b>"+n+"</b>: vers\u00e3o "+VER+" \u00b7 ativos "+(o.a||[]).length+" \u00b7 proventos "+d.length+" (com valor por cota: "+d.filter(function(e){return e.pc!=null}).length+") \u00b7 a receber: "+d.filter(function(e){return e.tr}).length+" \u00b7 extrato importado em "+((o.imp&&o.imp.p)||"nunca")+" \u00b7 alterado em "+(o.upd||"\u2014")},t=L(S,"Este aparelho");$("sy").innerHTML=t;
  if(!CF.tk||!CF.rp)return;gh("GET").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,"")))));$("sy").innerHTML=t+"<br><br>"+L(R,"Nuvem")}).catch(function(e){$("sy").innerHTML=t+"<br><br>Nuvem: "+e.message})}
@@ -284,7 +284,13 @@ function dmsOwn(t){var hj=hoje(),ky=hj+"|"+S.d.length+"|"+(S.ops||[]).length+"|"
  var A=[],y=+hj.slice(0,4),mo=+hj.slice(5,7),L=[];for(var i=0;i<12;i++){mo--;if(mo<1){mo=12;y--}L.unshift(y+"-"+(mo<10?"0":"")+mo)}
  L.push(ym(hj));L.forEach(function(k){var cur=k==ym(hj);if(m[k]!=null)A.push(m[k]);else if(!cur&&A.length&&qAt(t,k+"-15")>0)A.push(0)});
  o=A.filter(function(v){return v>0}).length>=3&&A.length>=4?A:null;DOC[t]=o;return o}
-function dmsUsr(t){return dmsOwn(t)||HPO[t]||(!dmsCvm(t)&&HPG[t]?HPG[t]:null)}
+function dmsProv(t){var P=M&&M.prov&&M.prov[t];if(!P||!P.length)return null;var hj=hoje(),m={},ym=function(d){return d.slice(0,7)};
+ P.forEach(function(e){if(e[0]<=hj&&e[2]>0)m[ym(e[0])]=(m[ym(e[0])]||0)+e[2]});
+ var y=+hj.slice(0,4),mo=+hj.slice(5,7),L=[],A=[];for(var i=0;i<12;i++){mo--;if(mo<1){mo=12;y--}L.unshift(y+"-"+(mo<10?"0":"")+mo)}
+ L.push(ym(hj));L.forEach(function(k){if(m[k]!=null)A.push(m[k]);else if(k!=ym(hj)&&A.length)A.push(0)});
+ return A.filter(function(v){return v>0}).length>=3&&A.length>=4?A:null}
+function dmsSrc(t){return dmsOwn(t)?"ext":dmsProv(t)?"fnet":HPO[t]||(!dmsCvm(t)&&HPG[t])?"man":""}
+function dmsUsr(t){return dmsOwn(t)||dmsProv(t)||HPO[t]||(!dmsCvm(t)&&HPG[t]?HPG[t]:null)}
 function dms(t){return dmsUsr(t)||dmsCvm(t)}
 function dmsCvm(t){var dg=M&&((M.status&&M.status.diag)||M.diag),g=dg&&dg[t];if(typeof g!="string")return null;var m=g.match(/dy_mensal_%=\[([^\]]*)\]/);if(!m)return null;var a=m[1].split(",").map(parseFloat).filter(function(v){return isFinite(v)});return a.length>=4?a:null}
 function estab(x){var a=dms(x.t);if(!a)return null;var s=a.slice().sort(function(p,q){return p-q}),n=a.length,md=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;if(!(md>0))return null;var me=a.reduce(function(p,q){return p+q},0)/n,sd=Math.sqrt(a.reduce(function(p,q){return p+(q-me)*(q-me)},0)/n),cv=sd/me,pk=a.filter(function(v){return v>md*1.5}).length,lw=a.filter(function(v){return v<md*.6}).length;
@@ -660,7 +666,7 @@ function dvs(){var t=new Date(),hj=iso(t),mc=hj.slice(0,7),dp=new Date(t.getFull
  if(dvO)ks.sort(function(a,b){var x=ud(AD[a])[0]||"9999",y=ud(AD[b])[0]||"9999";return x!=y?(x<y?-1:1):(a<b?-1:1)});
  var CS={},CG=S.a.length?consAgg(pesos()):null,NC={ok:["ok","Regular"],wa:["wa","Atenção"],nok:["ba","Irregular"]};
  if(CG)CG.L.forEach(function(z){CS[z.x.t]=z.c});
- var cs=function(k){var c=CS[k];return c?'<span style="color:var(--'+NC[c.c][0]+');font-weight:600">● '+NC[c.c][1]+'</span>'+(c.prov?'<br><small class="mu">pelo seu extrato</small>':''):'<span class="mu">—</span>'};
+ var cs=function(k){var c=CS[k];return c?'<span style="color:var(--'+NC[c.c][0]+');font-weight:600">● '+NC[c.c][1]+'</span>'+(c.prov?'<br><small class="mu">'+(dmsSrc(k)=="fnet"?"pelo aviso do fundo":"pelo seu extrato")+'</small>':''):'<span class="mu">—</span>'};
  var f=function(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})},f3=function(v){return v.toLocaleString("pt-BR",{minimumFractionDigits:3,maximumFractionDigits:3})},ds='<span class="mu">—</span>',
  vr=function(p,a){if(a==null)return ds;if(p==null)return '<span class="mu">novo</span>';var d=a-p;if(Math.abs(d)<0.0005)return "=";return '<span style="color:var('+(d>0?"--ok":"--ba")+')">'+(d>0?"▲ +":"▼ ")+(d/p*100).toFixed(0)+"%</span>"},
  dt2=function(L){return '<br><small class="mu">'+ud(L).map(fm).join(", ")+"</small>"},
