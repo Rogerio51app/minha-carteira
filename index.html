@@ -161,7 +161,7 @@ function pull(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then
  if((R.upd||"")>(S.upd||"")){bkLocal();S=R;S.d=mg(L0,R);S.ops=mgl(L0.ops,R.ops,kop);S.inv=mgl(L0.inv,R.inv,kiv);lj=sj();sav();if(M.fundos)aplica();home();syst("Dados atualizados a partir do outro aparelho.");if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}}
  else if((R.upd||"")<(S.upd||"")){S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();return push()}
  else{S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}syst("Sincronizado.")}})}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-var VER="22/11-cl";
+var VER="22/11-cm";
 function est(){$("sy").textContent="Sincronizando...";pull().then(est2)}
 function est2(){var L=function(o,n){var d=o.d||[];return "<b>"+n+"</b>: vers\u00e3o "+VER+" \u00b7 ativos "+(o.a||[]).length+" \u00b7 proventos "+d.length+" (com valor por cota: "+d.filter(function(e){return e.pc!=null}).length+") \u00b7 a receber: "+d.filter(function(e){return e.tr}).length+" \u00b7 extrato importado em "+((o.imp&&o.imp.p)||"nunca")+" \u00b7 alterado em "+(o.upd||"\u2014")},t=L(S,"Este aparelho");$("sy").innerHTML=t;
  if(!CF.tk||!CF.rp)return;gh("GET").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,"")))));$("sy").innerHTML=t+"<br><br>"+L(R,"Nuvem")}).catch(function(e){$("sy").innerHTML=t+"<br><br>Nuvem: "+e.message})}
@@ -284,8 +284,11 @@ function dmsOwn(t){var hj=hoje(),ky=hj+"|"+S.d.length+"|"+(S.ops||[]).length+"|"
  var A=[],y=+hj.slice(0,4),mo=+hj.slice(5,7),L=[];for(var i=0;i<12;i++){mo--;if(mo<1){mo=12;y--}L.unshift(y+"-"+(mo<10?"0":"")+mo)}
  L.push(ym(hj));L.forEach(function(k){var cur=k==ym(hj);if(m[k]!=null)A.push(m[k]);else if(!cur&&A.length&&qAt(t,k+"-15")>0)A.push(0)});
  o=A.filter(function(v){return v>0}).length>=3&&A.length>=4?A:null;DOC[t]=o;return o}
+function PV(P){var g={};P.forEach(function(e){(g[e[1]||e[0].slice(0,7)]=g[e[1]||e[0].slice(0,7)]||[]).push(e)});
+ var K=Object.keys(g),u=K.filter(function(k){return g[k].every(function(e){return e[2]==g[k][0][2]})}).map(function(k){return g[k][0][2]}).sort(function(a,b){return a-b}),md=u.length?u[Math.floor(u.length/2)]:0;
+ return K.map(function(k){var c=g[k];if(c.length==1||!md)return c[c.length-1];return c.slice().sort(function(a,b){return Math.abs(Math.log(a[2]/md))-Math.abs(Math.log(b[2]/md))||(a[0]<b[0]?-1:1)})[0]})}
 function dmsProv(t){var P=M&&M.prov&&M.prov[t];if(!P||!P.length)return null;var hj=hoje(),m={},ym=function(d){return d.slice(0,7)};
- P.forEach(function(e){if(e[0]<=hj&&e[2]>0)m[ym(e[0])]=(m[ym(e[0])]||0)+e[2]});
+ PV(P).forEach(function(e){if(e[0]<=hj&&e[2]>0)m[ym(e[0])]=(m[ym(e[0])]||0)+e[2]});
  var y=+hj.slice(0,4),mo=+hj.slice(5,7),L=[],A=[];for(var i=0;i<12;i++){mo--;if(mo<1){mo=12;y--}L.unshift(y+"-"+(mo<10?"0":"")+mo)}
  L.push(ym(hj));L.forEach(function(k){if(m[k]!=null)A.push(m[k]);else if(k!=ym(hj)&&A.length)A.push(0)});
  return A.filter(function(v){return v>0}).length>=3&&A.length>=4?A:null}
