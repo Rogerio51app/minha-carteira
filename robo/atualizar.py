@@ -508,6 +508,112 @@ def bench_obter(arquivo="data/mercado.json"):
         ST["bench"] = "indisponivel"
         return None
 
+# ---- Proventos pagos (Fundos.NET, Aviso aos Cotistas estruturado) ----
+def _dparse(s):
+    s = (s or "").strip()[:10]
+    for f in ("%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(s, f).date()
+        except Exception:
+            pass
+    return None
+
+def _fparse(s):
+    s = (s or "").strip().replace("R$", "").replace(" ", "")
+    if "," in s:
+        s = s.replace(".", "").replace(",", ".")
+    try:
+        return float(s)
+    except Exception:
+        return None
+
+def prov_eventos(raw):
+    """Le o XML de um aviso e devolve [(pagamento, data_base, valor_por_cota)] so de rendimentos."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(raw)
+    for el in root.iter():
+        el.tag = el.tag.split("}")[-1]
+    ev, tags = [], set()
+    for el in root.iter():
+        tg = el.tag.lower()
+        tags.add(el.tag)
+        if tg not in ("rendimento", "provento"):
+            continue
+        kids = {(k.tag or "").lower(): (k.text or "") for k in el}
+        pg = next((v for k, v in kids.items() if "datapag" in k), None)
+        db = next((v for k, v in kids.items() if "database" in k or "datacom" in k), None)
+        vl = next((v for k, v in kids.items() if "valorprovento" in k and "cota" in k), None) or \
+             next((v for k, v in kids.items() if "valorprovento" in k), None)
+        p, v = _dparse(pg), _fparse(vl)
+        if p and v and v > 0:
+            ev.append((p, _dparse(db), v))
+    return ev, tags
+
+def prov_fnet(tick):
+    """Baixa avisos de proventos dos MEUS fundos. Nunca derruba o robo: devolve o que deu certo + diagnostico."""
+    import base64
+    H = {"User-Agent": "Mozilla/5.0", "Accept": "application/json, text/plain, */*",
+         "Referer": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM"}
+    ini = (HOJE - dt.timedelta(days=430))
+    inv = {}
+    for c, t in tick.items():
+        inv.setdefault(t, re.sub(r"\D", "", c))
+    for t, c in TICKER_CNPJ.items():
+        inv[t] = re.sub(r"\D", "", c)
+    try:
+        prev = json.load(open("data/mercado.json", encoding="utf-8")).get("prov", {})
+    except Exception:
+        prev = {}
+    out, dg = dict(prev), {"fundos_ok": 0, "eventos": 0, "sem_cnpj": [], "erros": {}, "exemplo": None}
+    S_ = requests.Session()
+    S_.headers.update(H)
+    for t in MEUS:
+        cnpj = inv.get(t)
+        if not cnpj:
+            dg["sem_cnpj"].append(t)
+            continue
+        try:
+            docs = []
+            for tipo in (41, None):
+                prm = {"d": 0, "s": 0, "l": 100, "o[0][dataEntrega]": "desc", "cnpjFundo": cnpj,
+                       "idCategoriaDocumento": 14, "dataInicial": ini.strftime("%d/%m/%Y"),
+                       "dataFinal": HOJE.strftime("%d/%m/%Y")}
+                if tipo:
+                    prm["idTipoDocumento"] = tipo
+                r = S_.get("https://fnet.bmfbovespa.com.br/fnet/publico/pesquisarGerenciadorDocumentosDados",
+                           params=prm, timeout=60)
+                r.raise_for_status()
+                docs = r.json().get("data", []) or []
+                if docs:
+                    break
+            if dg["exemplo"] is None and docs:
+                dg["exemplo"] = {k: str(v)[:40] for k, v in list(docs[0].items())[:12]}
+            evs = {}
+            for d in docs[:40]:
+                try:
+                    rr = S_.get("https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento",
+                                params={"id": d.get("id")}, timeout=60)
+                    raw = rr.content.strip().strip(b'"')
+                    if not raw.startswith(b"<"):
+                        raw = base64.b64decode(raw)
+                    e, tg = prov_eventos(raw)
+                    for p, b, v in e:
+                        evs[(p, round(v, 6))] = b
+                except Exception as ex:
+                    dg["erros"].setdefault(t, str(ex)[:60])
+                time.sleep(0.15)
+            lst = sorted([[p.isoformat(), b.isoformat() if b else None, v] for (p, v), b in evs.items()])
+            if lst:
+                out[t] = lst
+                dg["fundos_ok"] += 1
+                dg["eventos"] += len(lst)
+            elif t not in dg["erros"]:
+                dg["erros"][t] = "%d documento(s), nenhum evento lido" % len(docs)
+        except Exception as ex:
+            dg["erros"][t] = str(ex)[:80]
+        time.sleep(0.3)
+    return out, dg
+
 def main():
     # 1) Cotacoes e liquidez (B3)
     try:
@@ -721,7 +827,7 @@ def main():
                 for k_, x_ in v_["row"].items():
                     if x_ not in vazio:
                         cov_[k_] = cov_.get(k_, 0) + 1
-            ST["robo_versao"] = "v7"
+            ST["robo_versao"] = "v8"
             ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
                                 "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
                                 "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
@@ -742,9 +848,15 @@ def main():
     ST["defasados"] = sorted(defas)[:40]
     ST["fundos"] = len(F)
     ST["com_dy"] = len([1 for f in F.values() if f["dy"] is not None])
+    PROV = {}
+    try:
+        PROV, dgp = prov_fnet(tick)
+        ST["prov"] = dgp
+    except Exception as e:
+        ST["prov"] = {"erro": str(e)[:100]}
     BENCH = bench_obter()
     if F:  # so sobrescreve se deu certo
-        json.dump({"atualizado": HOJE.isoformat(), "status": ST, "fundos": F, "nomes": NOMES, "bench": BENCH},
+        json.dump({"atualizado": HOJE.isoformat(), "status": ST, "fundos": F, "nomes": NOMES, "bench": BENCH, "prov": PROV},
                   open("data/mercado.json", "w"), ensure_ascii=False, indent=1)
     print(ST)
 
