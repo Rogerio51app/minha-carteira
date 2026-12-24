@@ -567,6 +567,7 @@ def prov_limpar(lst):
     return sorted(out)
 
 PROV_EXTRAS_MAX = 100
+PROV_DIAS = 7
 
 def prov_alvos(F):
     """Fundos do mercado que o app pode sugerir (mesma faixa dos filtros do app, com folga)."""
@@ -597,13 +598,19 @@ def prov_fnet(tick, F=None):
     for t in extras:
         inv.setdefault(t, re.sub(r"\D", "", F[t]["cnpj"]))
     try:
-        prev = json.load(open("data/mercado.json", encoding="utf-8")).get("prov", {})
+        _m = json.load(open("data/mercado.json", encoding="utf-8"))
+        prev = _m.get("prov", {})
+        em = _dparse(((_m.get("status") or {}).get("prov") or {}).get("em"))
     except Exception:
-        prev = {}
-    out, dg = dict(prev), {"fundos_ok": 0, "eventos": 0, "sem_cnpj": [], "erros": {}, "exemplo": None, "extras": len(extras)}
+        prev, em = {}, None
+    alvos = list(MEUS) + extras
+    if prev and em and (HOJE - em).days < PROV_DIAS and all(t in prev for t in alvos if inv.get(t)):
+        return prev, {"cache": "reaproveitado de %s (atualiza a cada %d dias)" % (em.isoformat(), PROV_DIAS),
+                      "em": em.isoformat(), "fundos_ok": len(prev), "extras": len(extras)}
+    out, dg = dict(prev), {"fundos_ok": 0, "eventos": 0, "sem_cnpj": [], "erros": {}, "exemplo": None, "extras": len(extras), "em": HOJE.isoformat()}
     S_ = requests.Session()
     S_.headers.update(H)
-    for t in list(MEUS) + extras:
+    for t in alvos:
         cnpj = inv.get(t)
         if not cnpj:
             dg["sem_cnpj"].append(t)
@@ -863,7 +870,7 @@ def main():
                 for k_, x_ in v_["row"].items():
                     if x_ not in vazio:
                         cov_[k_] = cov_.get(k_, 0) + 1
-            ST["robo_versao"] = "v11"
+            ST["robo_versao"] = "v12"
             ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
                                 "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
                                 "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
