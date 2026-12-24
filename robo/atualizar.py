@@ -566,7 +566,7 @@ def prov_limpar(lst):
         out.append(list(min(c, key=lambda x: (abs(__import__("math").log(x[2] / md)), x[0]))))
     return sorted(out)
 
-PROV_EXTRAS_MAX = 70
+PROV_EXTRAS_MAX = 100
 
 def prov_alvos(F):
     """Fundos do mercado que o app pode sugerir (mesma faixa dos filtros do app, com folga)."""
@@ -575,9 +575,9 @@ def prov_alvos(F):
         if t in MEUS or not f.get("cnpj"):
             continue
         pvp, dy, liq = f.get("pvp"), f.get("dy"), f.get("liq") or 0
-        if pvp is None or dy is None or liq < 400:
+        if pvp is None or liq < 400:
             continue
-        if 0.75 <= pvp <= 1.1 and 9 <= dy <= 21:
+        if 0.75 <= pvp <= 1.1 and (dy is None or 9 <= dy <= 21):
             ex.append((liq, t))
     ex.sort(reverse=True)
     return [t for _, t in ex[:PROV_EXTRAS_MAX]]
@@ -863,7 +863,7 @@ def main():
                 for k_, x_ in v_["row"].items():
                     if x_ not in vazio:
                         cov_[k_] = cov_.get(k_, 0) + 1
-            ST["robo_versao"] = "v10"
+            ST["robo_versao"] = "v11"
             ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
                                 "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
                                 "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
