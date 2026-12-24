@@ -566,7 +566,23 @@ def prov_limpar(lst):
         out.append(list(min(c, key=lambda x: (abs(__import__("math").log(x[2] / md)), x[0]))))
     return sorted(out)
 
-def prov_fnet(tick):
+PROV_EXTRAS_MAX = 70
+
+def prov_alvos(F):
+    """Fundos do mercado que o app pode sugerir (mesma faixa dos filtros do app, com folga)."""
+    ex = []
+    for t, f in (F or {}).items():
+        if t in MEUS or not f.get("cnpj"):
+            continue
+        pvp, dy, liq = f.get("pvp"), f.get("dy"), f.get("liq") or 0
+        if pvp is None or dy is None or liq < 400:
+            continue
+        if 0.75 <= pvp <= 1.1 and 9 <= dy <= 21:
+            ex.append((liq, t))
+    ex.sort(reverse=True)
+    return [t for _, t in ex[:PROV_EXTRAS_MAX]]
+
+def prov_fnet(tick, F=None):
     """Baixa avisos de proventos dos MEUS fundos. Nunca derruba o robo: devolve o que deu certo + diagnostico."""
     import base64
     H = {"User-Agent": "Mozilla/5.0", "Accept": "application/json, text/plain, */*",
@@ -577,14 +593,17 @@ def prov_fnet(tick):
         inv.setdefault(t, re.sub(r"\D", "", c))
     for t, c in TICKER_CNPJ.items():
         inv[t] = re.sub(r"\D", "", c)
+    extras = prov_alvos(F)
+    for t in extras:
+        inv.setdefault(t, re.sub(r"\D", "", F[t]["cnpj"]))
     try:
         prev = json.load(open("data/mercado.json", encoding="utf-8")).get("prov", {})
     except Exception:
         prev = {}
-    out, dg = dict(prev), {"fundos_ok": 0, "eventos": 0, "sem_cnpj": [], "erros": {}, "exemplo": None}
+    out, dg = dict(prev), {"fundos_ok": 0, "eventos": 0, "sem_cnpj": [], "erros": {}, "exemplo": None, "extras": len(extras)}
     S_ = requests.Session()
     S_.headers.update(H)
-    for t in MEUS:
+    for t in list(MEUS) + extras:
         cnpj = inv.get(t)
         if not cnpj:
             dg["sem_cnpj"].append(t)
@@ -606,7 +625,7 @@ def prov_fnet(tick):
             if dg["exemplo"] is None and docs:
                 dg["exemplo"] = {k: str(v)[:40] for k, v in list(docs[0].items())[:12]}
             evs = {}
-            for d in docs[:40]:
+            for d in docs[:(40 if t in MEUS else 24)]:
                 try:
                     rr = S_.get("https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento",
                                 params={"id": d.get("id")}, timeout=60)
@@ -844,7 +863,7 @@ def main():
                 for k_, x_ in v_["row"].items():
                     if x_ not in vazio:
                         cov_[k_] = cov_.get(k_, 0) + 1
-            ST["robo_versao"] = "v9"
+            ST["robo_versao"] = "v10"
             ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
                                 "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
                                 "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
@@ -867,7 +886,7 @@ def main():
     ST["com_dy"] = len([1 for f in F.values() if f["dy"] is not None])
     PROV = {}
     try:
-        PROV, dgp = prov_fnet(tick)
+        PROV, dgp = prov_fnet(tick, F)
         ST["prov"] = dgp
     except Exception as e:
         ST["prov"] = {"erro": str(e)[:100]}
