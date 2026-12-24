@@ -549,6 +549,23 @@ def prov_eventos(raw):
             ev.append((p, _dparse(db), v))
     return ev, tags
 
+def prov_limpar(lst):
+    """Um valor por data-base: avisos corrigidos e componentes repetem o mesmo pagamento."""
+    g = {}
+    for p, b, v in lst:
+        g.setdefault(b or p[:7], []).append((p, b, v))
+    unicos = sorted(c[0][2] for c in g.values() if len(set(x[2] for x in c)) == 1)
+    todos = sorted(x[2] for c in g.values() for x in c)
+    ref = (unicos or todos)
+    md = ref[len(ref) // 2] if ref else 0
+    out = []
+    for k, c in g.items():
+        if len(c) == 1 or not md:
+            out.append(list(c[-1]))
+            continue
+        out.append(list(min(c, key=lambda x: (abs(__import__("math").log(x[2] / md)), x[0]))))
+    return sorted(out)
+
 def prov_fnet(tick):
     """Baixa avisos de proventos dos MEUS fundos. Nunca derruba o robo: devolve o que deu certo + diagnostico."""
     import base64
@@ -602,7 +619,7 @@ def prov_fnet(tick):
                 except Exception as ex:
                     dg["erros"].setdefault(t, str(ex)[:60])
                 time.sleep(0.15)
-            lst = sorted([[p.isoformat(), b.isoformat() if b else None, v] for (p, v), b in evs.items()])
+            lst = prov_limpar(sorted([[p.isoformat(), b.isoformat() if b else None, v] for (p, v), b in evs.items()]))
             if lst:
                 out[t] = lst
                 dg["fundos_ok"] += 1
@@ -827,7 +844,7 @@ def main():
                 for k_, x_ in v_["row"].items():
                     if x_ not in vazio:
                         cov_[k_] = cov_.get(k_, 0) + 1
-            ST["robo_versao"] = "v8"
+            ST["robo_versao"] = "v9"
             ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
                                 "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
                                 "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
