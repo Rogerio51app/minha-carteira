@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-24",
+ "atualizado": "2026-12-25",
  "status": {
   "b3_arquivos": "1 ok (ex.: A2026)",
   "b3": "ok: 740 codigos",
@@ -2553,7 +2553,7 @@
   "com_dy": 214,
   "prov": {
    "fundos_ok": 84,
-   "eventos": 1108,
+   "eventos": 1107,
    "sem_cnpj": [],
    "erros": {
     "HDOF11": "0 documento(s), nenhum evento lido",
@@ -2574,7 +2574,7 @@
     "descricaoFundo": "AZ QUEST SOLE FUNDO DE INVESTIMENTO NAS "
    },
    "extras": 71,
-   "em": "2026-12-24"
+   "em": "2026-12-25"
   },
   "bench": "ok: CDI 12m 14.14% (2025-12 a 2026-11), CDI atual 13.65% a.a."
  },
@@ -12249,7 +12249,7 @@
   "fim": "2026-11",
   "cdi_aa": 13.65,
   "cdi_aa_data": "2026-12-23",
-  "atualizado": "2026-12-24",
+  "atualizado": "2026-12-25",
   "fonte": "Banco Central do Brasil, SGS 4391 e 4389"
  },
  "prov": {
@@ -16802,11 +16802,6 @@
    ]
   ],
   "ICNE11": [
-   [
-    "2025-10-27",
-    "2025-10-20",
-    11.893483
-   ],
    [
     "2025-11-25",
     "2025-11-17",
