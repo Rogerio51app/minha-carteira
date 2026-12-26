@@ -583,9 +583,14 @@ def prov_alvos(F):
     ex.sort(reverse=True)
     return [t for _, t in ex[:PROV_EXTRAS_MAX]]
 
+PROV_MAX_RUN = 30
+PROV_WORKERS = 4
+
 def prov_fnet(tick, F=None):
-    """Baixa avisos de proventos dos MEUS fundos. Nunca derruba o robo: devolve o que deu certo + diagnostico."""
+    """Busca avisos de proventos em rodizio: a cada execucao atualiza so os fundos mais antigos (no maximo
+    PROV_MAX_RUN), cada um no maximo a cada PROV_DIAS dias. Nunca derruba o robo."""
     import base64
+    from concurrent.futures import ThreadPoolExecutor
     H = {"User-Agent": "Mozilla/5.0", "Accept": "application/json, text/plain, */*",
          "Referer": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM"}
     ini = (HOJE - dt.timedelta(days=430))
@@ -600,21 +605,39 @@ def prov_fnet(tick, F=None):
     try:
         _m = json.load(open("data/mercado.json", encoding="utf-8"))
         prev = _m.get("prov", {})
-        em = _dparse(((_m.get("status") or {}).get("prov") or {}).get("em"))
+        tent = dict(((_m.get("status") or {}).get("prov") or {}).get("tentados") or {})
     except Exception:
-        prev, em = {}, None
-    alvos = list(MEUS) + extras
-    if prev and em and (HOJE - em).days < PROV_DIAS and all(t in prev for t in alvos if inv.get(t)):
-        return prev, {"cache": "reaproveitado de %s (atualiza a cada %d dias)" % (em.isoformat(), PROV_DIAS),
-                      "em": em.isoformat(), "fundos_ok": len(prev), "extras": len(extras)}
-    out, dg = dict(prev), {"fundos_ok": 0, "eventos": 0, "sem_cnpj": [], "erros": {}, "exemplo": None, "extras": len(extras), "em": HOJE.isoformat()}
+        prev, tent = {}, {}
+    alvos = [t for t in list(MEUS) + extras if inv.get(t)]
+    sem_cnpj = [t for t in list(MEUS) + extras if not inv.get(t)]
+    due = []
+    for i, t in enumerate(alvos):
+        u = _dparse(tent.get(t))
+        if u is None or (HOJE - u).days >= PROV_DIAS:
+            due.append((u or dt.date(2000, 1, 1), i, t))
+    due.sort()
+    lote = [t for _, _, t in due[:PROV_MAX_RUN]]
+    out = dict(prev)
+    dg = {"fundos_ok": 0, "eventos": 0, "sem_cnpj": sem_cnpj, "erros": {}, "exemplo": None, "extras": len(extras),
+          "em": HOJE.isoformat(), "buscados": len(lote), "pendentes": max(0, len(due) - len(lote)),
+          "tentados": tent}
+    if not lote:
+        dg["cache"] = "todos atualizados nos ultimos %d dias" % PROV_DIAS
+        dg["fundos_ok"] = len(out)
+        return out, dg
     S_ = requests.Session()
     S_.headers.update(H)
-    for t in alvos:
-        cnpj = inv.get(t)
-        if not cnpj:
-            dg["sem_cnpj"].append(t)
-            continue
+
+    def baixa(d):
+        rr = S_.get("https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento",
+                    params={"id": d.get("id")}, timeout=60)
+        raw = rr.content.strip().strip(b'"')
+        if not raw.startswith(b"<"):
+            raw = base64.b64decode(raw)
+        return prov_eventos(raw)[0]
+
+    for t in lote:
+        cnpj = inv[t]
         try:
             docs = []
             for tipo in (41, None):
@@ -631,30 +654,39 @@ def prov_fnet(tick, F=None):
                     break
             if dg["exemplo"] is None and docs:
                 dg["exemplo"] = {k: str(v)[:40] for k, v in list(docs[0].items())[:12]}
-            evs = {}
-            for d in docs[:(40 if t in MEUS else 24)]:
+            evs, falhas = {}, 0
+
+            def um(d):
                 try:
-                    rr = S_.get("https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento",
-                                params={"id": d.get("id")}, timeout=60)
-                    raw = rr.content.strip().strip(b'"')
-                    if not raw.startswith(b"<"):
-                        raw = base64.b64decode(raw)
-                    e, tg = prov_eventos(raw)
-                    for p, b, v in e:
-                        evs[(p, round(v, 6))] = b
+                    return baixa(d)
                 except Exception as ex:
-                    dg["erros"].setdefault(t, str(ex)[:60])
-                time.sleep(0.15)
+                    return ex
+
+            sel = docs[:(40 if t in MEUS else 24)]
+            with ThreadPoolExecutor(max_workers=PROV_WORKERS) as ex:
+                for res in ex.map(um, sel):
+                    if isinstance(res, Exception):
+                        falhas += 1
+                        dg["erros"].setdefault(t, str(res)[:60])
+                        continue
+                    for p, b, v in res:
+                        evs[(p, round(v, 6))] = b
             lst = prov_limpar(sorted([[p.isoformat(), b.isoformat() if b else None, v] for (p, v), b in evs.items()]))
-            if lst:
+            antigo = prev.get(t) or []
+            if lst and (not antigo or len(lst) >= 0.7 * len(antigo)):
                 out[t] = lst
                 dg["fundos_ok"] += 1
                 dg["eventos"] += len(lst)
+            elif lst:
+                dg["erros"].setdefault(t, "busca parcial (%d de %d); mantido o anterior" % (len(lst), len(antigo)))
             elif t not in dg["erros"]:
                 dg["erros"][t] = "%d documento(s), nenhum evento lido" % len(docs)
+            if falhas == 0 or lst:
+                tent[t] = HOJE.isoformat()
         except Exception as ex:
             dg["erros"][t] = str(ex)[:80]
-        time.sleep(0.3)
+        time.sleep(0.2)
+    dg["tentados"] = tent
     return out, dg
 
 def main():
@@ -870,7 +902,7 @@ def main():
                 for k_, x_ in v_["row"].items():
                     if x_ not in vazio:
                         cov_[k_] = cov_.get(k_, 0) + 1
-            ST["robo_versao"] = "v12"
+            ST["robo_versao"] = "v13"
             ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
                                 "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
                                 "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
