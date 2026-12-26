@@ -161,7 +161,7 @@ function pull(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then
  if((R.upd||"")>(S.upd||"")||(!(S.a&&S.a.length)&&R.a&&R.a.length)){bkLocal();S=R;S.d=mg(L0,R);S.ops=mgl(L0.ops,R.ops,kop);S.inv=mgl(L0.inv,R.inv,kiv);lj=sj();sav();if(M.fundos)aplica();home();syst("Dados atualizados a partir do outro aparelho.");if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}}
  else if((R.upd||"")<(S.upd||"")){S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();return push()}
  else{S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}syst("Sincronizado.")}})}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-var VER="22/11-cw";
+var VER="22/11-cx";
 function est(){$("sy").textContent="Sincronizando...";pull().then(est2)}
 function est2(){var L=function(o,n){var d=o.d||[];return "<b>"+n+"</b>: vers\u00e3o "+VER+" \u00b7 ativos "+(o.a||[]).length+" \u00b7 proventos "+d.length+" (com valor por cota: "+d.filter(function(e){return e.pc!=null}).length+") \u00b7 a receber: "+d.filter(function(e){return e.tr}).length+" \u00b7 extrato importado em "+((o.imp&&o.imp.p)||"nunca")+" \u00b7 alterado em "+(o.upd||"\u2014")},t=L(S,"Este aparelho");$("sy").innerHTML=t;
  if(!CF.tk||!CF.rp)return;gh("GET").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,"")))));$("sy").innerHTML=t+"<br><br>"+L(R,"Nuvem")}).catch(function(e){$("sy").innerHTML=t+"<br><br>Nuvem: "+e.message})}
@@ -964,13 +964,12 @@ function ajTopo(){var d=perdas(pesos()),p=pTot(d.pn),z=d.pn,soma=z.p1+z.p2+z.p3+
 function smCard(o){return '<details style="margin:8px 0"><summary class="card" style="cursor:pointer;margin:0;font-weight:600">'+o.t+(o.sec=="aj"||o.sec=="pt"?'<br><span style="font-weight:700;font-size:.85rem;color:var(--ba)">'+pTxt(o)+'</span>':'')+(o.fal?'<br><span class="mu" style="font-weight:500;font-size:.85rem">'+(o.fal.v!=null?'falta aportar ≈ '+fR(o.fal.v):o.fal.t)+'</span>':'')+'</summary>'+cardAt(o,1)+'</details>'}
 function nvRender(){var el=$("nvr");if(!el)return;if(S.a.length)ate(pesos());var nv=(S.f.ate||[]).filter(function(o){return o.sec=="nv"});el.innerHTML=nv.length?'<details style="margin:14px 0"><summary style="cursor:pointer;font-weight:700;font-size:1.02rem;padding:6px 2px">Analisar antes de comprar ('+nv.length+')</summary><p class="mu" style="margin:4px 0">Cada fundo novo do ranking tem um passo a passo: Fundos.NET, pedido de análise, Claude e campo de registro. Só analise quando for comprar.</p>'+nv.map(smCard).join("")+'</details>':""}
 function alertas(){fresh();var c=[];
- var pn0=anPend().length,aj0=ajLista((S.f.ate||[]).filter(function(o){return o.sec=="aj"})).length;if(pn0+aj0)c.push('<button class="s" style="color:var(--ba)" onclick="go(\'at\')">⚠️ Atenção ('+(pn0+aj0)+": "+aj0+" ajustes e "+pn0+" ativos a analisar)</button>");
+ c.push('<button class="s" style="color:var(--ba)" onclick="go(\'at\')">⚠️ Atenção</button>');
  
  c.push('<button class="s"'+(rvOn()?' style="color:var(--pr);font-weight:600"':'')+' onclick="go(\'re\')">💰 Reinvestir</button>');
  c.push('<button class="s"'+(S.f.rel?' style="color:var(--wa)"':'')+' onclick="go(\'rl\')">📄 Relatórios'+(S.f.rel?' (atualizar)':'')+'</button>');
  var h=c.length?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px">'+c.join("")+"</div>":"";
- relAtivos().forEach(function(o){h+='<div class="vd wa" style="color:#fff;font-weight:600;cursor:pointer" onclick="goAt(\''+o.t+'\')">'+o.m+"</div>"});
- $("al").innerHTML=h}
+  $("al").innerHTML=h}
 function infoUp(){var ma=M&&M.atualizado,dm=ma?days(ma):null,di=S.imp&&S.imp.p?(S.imp.p<hoje()?Math.max(1,days(S.imp.p)):0):null,l=[],P=[],U=[];
  l.push("📊 Indicadores de mercado: "+(ma?'<b style="'+(dm>4?"color:var(--ba)":"")+'">atualizados em '+fd(ma)+"</b>"+(dm>4?" (desatualizados há "+dm+" dias)":""):"<b>ainda não carregados</b>"));
  l.push("📄 Extrato do BTG: "+(S.imp&&S.imp.p?'<b style="'+(di>=1?"color:var(--ba)":"")+'">importado em '+fd(S.imp.p)+"</b>"+(di>=1?" ("+di+(di==1?" dia":" dias")+")":""):"<b>nunca importado</b>"));
