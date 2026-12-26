@@ -212,7 +212,7 @@
      "Valor_Patrimonial_Cota"
     ]
    },
-   "linhas": 11027,
+   "linhas": 11026,
    "cnpjs": 339,
    "com_ticker": 215
   },
@@ -788,6 +788,48 @@
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
       "Classe": "Imóveis para renda acabados",
+      "Nome_Imovel": "Uberlandia Shopping",
+      "Endereco": "Avenida Paulo Gracindo, 15, Sem Complemento, Gávea, Uberlândia/MG, Brasil, 38411-145",
+      "Area": "52753",
+      "Numero_Unidades": "1",
+      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
+      "Percentual_Vacancia": "1",
+      "Percentual_Inadimplencia": "0",
+      "Percentual_Receitas_FII": "0.0274"
+     },
+     {
+      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Classe": "Imóveis para renda acabados",
+      "Nome_Imovel": "Shopping Estacao BH",
+      "Endereco": "Avenida Vilarinho, 36, Sem Complemento, Vila Cloris, Belo Horizonte/MG, Brasil, 31744-050",
+      "Area": "30493",
+      "Numero_Unidades": "150",
+      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
+      "Percentual_Vacancia": "1",
+      "Percentual_Inadimplencia": "0",
+      "Percentual_Receitas_FII": "0.0229"
+     },
+     {
+      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Classe": "Imóveis para renda acabados",
+      "Nome_Imovel": "Shopping Tijuca",
+      "Endereco": "Avenida Maracana, 987, Sem Complemento, Tijuca, Rio De Janeiro/RJ, Brasil, 20511-000",
+      "Area": "37533",
+      "Numero_Unidades": "248",
+      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
+      "Percentual_Vacancia": "0",
+      "Percentual_Inadimplencia": "0",
+      "Percentual_Receitas_FII": "0.0043"
+     },
+     {
+      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Classe": "Imóveis para renda acabados",
       "Nome_Imovel": "Shopping Center Iguatemi Ribeirao Preto",
       "Endereco": "Avenida Luiz Eduardo Toledo Prado, 900, Sem Complemento, Vila Do Golfe, Ribeirão Preto/SP, Brasil, 14027-250",
       "Area": "10000",
@@ -816,56 +858,14 @@
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
       "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Shopping Estacao Curitiba",
-      "Endereco": "Avenida Sete De Setembro, 2775, Sem Complemento, Rebouças, Curitiba/PR, Brasil, 80230-010",
-      "Area": "130329",
+      "Nome_Imovel": "Praia de Belas Shopping Center",
+      "Endereco": "Avenida Praia De Belas, 1181 Loja 123c, 1181, Sem Complemento, Praia De Belas, Porto Alegre/RS, Brasil, 90110-970",
+      "Area": "119699",
       "Numero_Unidades": "1",
       "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
       "Percentual_Vacancia": "1",
       "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.0298"
-     },
-     {
-      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Shopping Patio Higienopolis",
-      "Endereco": "Avenida Higienopolis, 618, Sem Complemento, Higienópolis, São Paulo/SP, Brasil, 01238-001",
-      "Area": "34132",
-      "Numero_Unidades": "305",
-      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
-      "Percentual_Vacancia": "1",
-      "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.0294"
-     },
-     {
-      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Shopping Iguatemi São José do Rio Preto",
-      "Endereco": "venida Presidente Juscelino Kubitscheck de Oliveira, 5000, São José do Rio Preto, São Paulo, 15093-340",
-      "Area": "34600",
-      "Numero_Unidades": "171",
-      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
-      "Percentual_Vacancia": "1",
-      "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.0066"
-     },
-     {
-      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Uberlandia Shopping",
-      "Endereco": "Avenida Paulo Gracindo, 15, Sem Complemento, Gávea, Uberlândia/MG, Brasil, 38411-145",
-      "Area": "52753",
-      "Numero_Unidades": "1",
-      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
-      "Percentual_Vacancia": "1",
-      "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.0274"
+      "Percentual_Receitas_FII": "0.0106"
      }
     ],
     "compl": [
@@ -922,11 +922,33 @@
       "CNPJ_Fundo_Classe": "28.757.546/0001-00",
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
-      "Tipo": "FII",
-      "Emissor": "NEOMALL FII RESPONSABILIDADE LIMITADA",
-      "CNPJ_Emissor": "57567076000110",
-      "Quantidade": "10411899",
-      "Valor": "1051510736.53"
+      "Tipo": "CRI/CRA",
+      "Emissor": "OPEA SECURITIZADORA S.A.",
+      "CNPJ_Emissor": "02773542000122",
+      "Emissao": "1",
+      "Serie": "265",
+      "Quantidade": "72000",
+      "Valor": "72481248.69"
+     },
+     {
+      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "Ações de Sociedades",
+      "Emissor": "Rec Mall Uberlandia",
+      "CNPJ_Emissor": "42311873000165",
+      "Quantidade": "57148040",
+      "Valor": "171200000"
+     },
+     {
+      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "Ações de Sociedades",
+      "Emissor": "GRAVITACIONAL EMPREENDIMENTOS E PARTICIPAÇÕES LTDA",
+      "CNPJ_Emissor": "40.351.014/0001-74",
+      "Quantidade": "1200",
+      "Valor": "1200"
      },
      {
       "CNPJ_Fundo_Classe": "28.757.546/0001-00",
@@ -945,42 +967,20 @@
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
       "Tipo": "FII",
-      "Emissor": "OMNI MALLS FII - FII",
-      "CNPJ_Emissor": "21500500000162",
-      "Quantidade": "2898306",
-      "Valor": "523915544.68"
+      "Emissor": "NEOMALL FII RESPONSABILIDADE LIMITADA",
+      "CNPJ_Emissor": "57567076000110",
+      "Quantidade": "10411899",
+      "Valor": "1051510736.53"
      },
      {
       "CNPJ_Fundo_Classe": "28.757.546/0001-00",
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
-      "Tipo": "Outras Cotas de FI",
-      "Emissor": "XP CASH P1 FUNDO DE INVESTIMENTO RENDA FIXA REFERENCIADA",
-      "CNPJ_Emissor": "56993984000103",
-      "Quantidade": "61621547.19",
-      "Valor": "79565683.17"
-     },
-     {
-      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "Ações de Sociedades",
-      "Emissor": "Rec Mall Uberlandia",
-      "CNPJ_Emissor": "42311873000165",
-      "Quantidade": "57148040",
-      "Valor": "171200000"
-     },
-     {
-      "CNPJ_Fundo_Classe": "28.757.546/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "CRI/CRA",
-      "Emissor": "OPEA SECURITIZADORA S.A.",
-      "CNPJ_Emissor": "02773542000122",
-      "Emissao": "1",
-      "Serie": "265",
-      "Quantidade": "72000",
-      "Valor": "72481248.69"
+      "Tipo": "FII",
+      "Emissor": "FII RIZA MALLS MASTER RESPONSABILIDADE LIMITADA",
+      "CNPJ_Emissor": "62992889000198",
+      "Quantidade": "1914710",
+      "Valor": "121732774.83"
      }
     ]
    },
@@ -991,28 +991,14 @@
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
       "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Galpão BTS/Cremer",
-      "Endereco": "Avenida das Quaresmeiras, n. 200, Pouso Alegre - MG",
-      "Area": "13898.57",
+      "Nome_Imovel": "CAJAMAR",
+      "Endereco": "CAJAMAR - MATRÍCULA Nº 91.752",
+      "Area": "22400",
       "Numero_Unidades": "1",
-      "Outras_Caracteristicas_Relevantes": "Galpão com destinação comercial no Distrito industrial na Cidade de Pouso Alegre e Estado de Minas Gerais.",
+      "Outras_Caracteristicas_Relevantes": "CAJAMAR - MATRÍCULA Nº 91.752",
       "Percentual_Vacancia": "0",
       "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.0375"
-     },
-     {
-      "CNPJ_Fundo_Classe": "24.853.044/0001-22",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Extrema Business Park",
-      "Endereco": "Est. Vargem do João Pinto, Fazenda Matão Gleba 2, Extrema - MG",
-      "Area": "66939.9",
-      "Numero_Unidades": "1",
-      "Outras_Caracteristicas_Relevantes": "Pé Direito: 12 m. Capacidade Piso: 6 ton/m².",
-      "Percentual_Vacancia": "0",
-      "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.1978"
+      "Percentual_Receitas_FII": "0.0015"
      },
      {
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
@@ -1047,28 +1033,42 @@
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
       "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Airport Town Guarulhos III",
-      "Endereco": "Rua Kida, 191 - Guarulhos - São Paulo",
-      "Area": "16282.72",
+      "Nome_Imovel": "Parque Logístico Pernambuco",
+      "Endereco": "Rodovia Armínio Guilherme, 82 - Ipojuca, PE",
+      "Area": "70222.15",
       "Numero_Unidades": "1",
-      "Outras_Caracteristicas_Relevantes": "Aquisição de 100%",
-      "Percentual_Vacancia": "0.0491",
+      "Outras_Caracteristicas_Relevantes": "Aquisição de 50%",
+      "Percentual_Vacancia": "0",
       "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.0405"
+      "Percentual_Receitas_FII": "0.0937"
      },
      {
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
       "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Galpão Caxias Park",
-      "Endereco": "Rodovia BR-493 (RioMagé), km 3,5,  Duque de Caxias - RJ",
-      "Area": "76033.94",
+      "Nome_Imovel": "Multimodal Campinas",
+      "Endereco": "R. Thereza Merino Vicentini, 1624 - Chácaras São Martinho, Campinas - SP",
+      "Area": "46296",
       "Numero_Unidades": "1",
-      "Outras_Caracteristicas_Relevantes": "Direito de propriedade.",
-      "Percentual_Vacancia": "0.0168",
+      "Outras_Caracteristicas_Relevantes": "13 módulos",
+      "Percentual_Vacancia": "0",
       "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.1227"
+      "Percentual_Receitas_FII": "0.0984"
+     },
+     {
+      "CNPJ_Fundo_Classe": "24.853.044/0001-22",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Classe": "Imóveis para renda acabados",
+      "Nome_Imovel": "Alianza Park",
+      "Endereco": "Rodovia Br 316 - KM 23/24Bairro Campestre - Benevides/PA",
+      "Area": "53090.58",
+      "Numero_Unidades": "1",
+      "Outras_Caracteristicas_Relevantes": "Aquisição de 100%",
+      "Percentual_Vacancia": "0",
+      "Percentual_Inadimplencia": "0",
+      "Percentual_Receitas_FII": "0.1116"
      }
     ],
     "compl": [
@@ -1124,10 +1124,10 @@
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
       "Data_Referencia": "2026-03-31",
       "Versao": "3",
-      "Nome_Imovel": "Galpão BTS/Cremer",
+      "Nome_Imovel": "Extrema Business Park",
       "Setor_Atuacao": "Saúde",
-      "Percentual_Receita_Imovel": "1",
-      "Percentual_Receitas_FII": "0.037"
+      "Percentual_Receita_Imovel": "0.106",
+      "Percentual_Receitas_FII": "0.025"
      },
      {
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
@@ -1142,19 +1142,10 @@
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
       "Data_Referencia": "2026-03-31",
       "Versao": "3",
-      "Nome_Imovel": "Extrema Business Park",
+      "Nome_Imovel": "Galpão BTS/Cremer",
       "Setor_Atuacao": "Saúde",
-      "Percentual_Receita_Imovel": "0.106",
-      "Percentual_Receitas_FII": "0.025"
-     },
-     {
-      "CNPJ_Fundo_Classe": "24.853.044/0001-22",
-      "Data_Referencia": "2026-03-31",
-      "Versao": "3",
-      "Nome_Imovel": "Extrema Business Park",
-      "Setor_Atuacao": "Transportes e Logística",
-      "Percentual_Receita_Imovel": "0.605",
-      "Percentual_Receitas_FII": "0.14"
+      "Percentual_Receita_Imovel": "1",
+      "Percentual_Receitas_FII": "0.037"
      },
      {
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
@@ -1169,13 +1160,32 @@
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
       "Data_Referencia": "2026-03-31",
       "Versao": "3",
-      "Nome_Imovel": "Alianza Park",
-      "Setor_Atuacao": "Saúde",
-      "Percentual_Receita_Imovel": "0.462",
-      "Percentual_Receitas_FII": "0.057"
+      "Nome_Imovel": "Castelo 57 Business Park",
+      "Setor_Atuacao": "Têxtil",
+      "Percentual_Receita_Imovel": "0.372",
+      "Percentual_Receitas_FII": "0.046"
+     },
+     {
+      "CNPJ_Fundo_Classe": "24.853.044/0001-22",
+      "Data_Referencia": "2026-03-31",
+      "Versao": "3",
+      "Nome_Imovel": "Castelo 57 Business Park",
+      "Setor_Atuacao": "Transportes e Logística",
+      "Percentual_Receita_Imovel": "0.628",
+      "Percentual_Receitas_FII": "0.077"
      }
     ],
     "ativo": [
+     {
+      "CNPJ_Fundo_Classe": "24.853.044/0001-22",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "FII",
+      "Emissor": "FII CSHG LOG - HGLG11",
+      "CNPJ_Emissor": "11728688000147",
+      "Quantidade": "1510055",
+      "Valor": "223412637.25"
+     },
      {
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
       "Data_Referencia": "2026-09-30",
@@ -1185,16 +1195,6 @@
       "CNPJ_Emissor": "68651113000190",
       "Quantidade": "141000",
       "Valor": "13927559.43"
-     },
-     {
-      "CNPJ_Fundo_Classe": "24.853.044/0001-22",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "FII",
-      "Emissor": "FII QUINTAS",
-      "CNPJ_Emissor": "27368617000110",
-      "Quantidade": "17041",
-      "Valor": "3059564.05"
      },
      {
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
@@ -1210,11 +1210,21 @@
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
+      "Tipo": "Ações de Sociedades",
+      "Emissor": "VILG 1 EMPREENDIMENTOS IMOBILIARIO",
+      "CNPJ_Emissor": "68253958000128",
+      "Quantidade": "17763605",
+      "Valor": "17763605"
+     },
+     {
+      "CNPJ_Fundo_Classe": "24.853.044/0001-22",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
       "Tipo": "FII",
-      "Emissor": "FII CSHG LOG - HGLG11",
-      "CNPJ_Emissor": "11728688000147",
-      "Quantidade": "1510055",
-      "Valor": "223412637.25"
+      "Emissor": "FII QUINTAS",
+      "CNPJ_Emissor": "27368617000110",
+      "Quantidade": "17041",
+      "Valor": "3059564.05"
      },
      {
       "CNPJ_Fundo_Classe": "24.853.044/0001-22",
@@ -1225,16 +1235,6 @@
       "CNPJ_Emissor": "3557198000105",
       "Quantidade": "774524.91807",
       "Valor": "143539977.73"
-     },
-     {
-      "CNPJ_Fundo_Classe": "24.853.044/0001-22",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "Ações de Sociedades",
-      "Emissor": "VILG 1 EMPREENDIMENTOS IMOBILIARIO",
-      "CNPJ_Emissor": "68253958000128",
-      "Quantidade": "17763605",
-      "Valor": "17763605"
      }
     ]
    },
@@ -1253,76 +1253,147 @@
       "CNPJ_Fundo_Classe": "16.706.958/0001-32",
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
-      "Tipo": "FII",
-      "Emissor": "HSI RLCC FII SUB SEN",
-      "CNPJ_Emissor": "67149599000109",
-      "Quantidade": "575000",
-      "Valor": "573895506.99"
+      "Tipo": "CRI/CRA",
+      "Emissor": "RIZA SECURITIZADORA S.A. - CRI - 25B3552755",
+      "CNPJ_Emissor": "8769451000108",
+      "Emissao": "250",
+      "Serie": "1",
+      "Quantidade": "120000",
+      "Valor": "138752632.43"
      },
      {
       "CNPJ_Fundo_Classe": "16.706.958/0001-32",
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
       "Tipo": "CRI/CRA",
-      "Emissor": "OPEA SECURITIZADORA S.A. - CRI - 25F2307094",
+      "Emissor": "TRUE SECURITIZADORA S.A. - CRI - 23C1843793",
+      "CNPJ_Emissor": "12130744000100",
+      "Emissao": "154",
+      "Serie": "1",
+      "Quantidade": "57800",
+      "Valor": "10662681.26"
+     },
+     {
+      "CNPJ_Fundo_Classe": "16.706.958/0001-32",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "CRI/CRA",
+      "Emissor": "RB CAPITAL SECURITIZADORA S.A. - CRI - 17I0141606",
+      "CNPJ_Emissor": "3559006000191",
+      "Emissao": "1",
+      "Serie": "173",
+      "Quantidade": "75000",
+      "Valor": "84669611.17"
+     },
+     {
+      "CNPJ_Fundo_Classe": "16.706.958/0001-32",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "LCI/LCA",
+      "Emissor": "CAIXA ECONOMICA FEDERAL - CEF",
+      "CNPJ_Emissor": "360305000104",
+      "Data_Vencimento": "2028-03-30",
+      "Quantidade": "34",
+      "Valor": "179852730.25"
+     },
+     {
+      "CNPJ_Fundo_Classe": "16.706.958/0001-32",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "CRI/CRA",
+      "Emissor": "RIZA SECURITIZADORA S.A. - CRI - 20A0797060",
+      "CNPJ_Emissor": "8769451000108",
+      "Emissao": "4",
+      "Serie": "65",
+      "Quantidade": "7000",
+      "Valor": "3537875.24"
+     },
+     {
+      "CNPJ_Fundo_Classe": "16.706.958/0001-32",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "CRI/CRA",
+      "Emissor": "OPEA SECURITIZADORA S.A. - CRI - 25H3372118",
       "CNPJ_Emissor": "2773542000122",
-      "Emissao": "448",
+      "Emissao": "455",
       "Serie": "1",
-      "Quantidade": "80000",
-      "Valor": "57653948.76"
-     },
-     {
-      "CNPJ_Fundo_Classe": "16.706.958/0001-32",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "CRI/CRA",
-      "Emissor": "RIZA SECURITIZADORA S.A. - CRI - 25A1532619",
-      "CNPJ_Emissor": "8769451000108",
-      "Emissao": "247",
-      "Serie": "1",
-      "Quantidade": "12250",
-      "Valor": "13446210.64"
-     },
-     {
-      "CNPJ_Fundo_Classe": "16.706.958/0001-32",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "CRI/CRA",
-      "Emissor": "OPEA SECURITIZADORA S.A. - CRI - 25B2690608",
-      "CNPJ_Emissor": "2773542000122",
-      "Emissao": "405",
-      "Serie": "1",
-      "Quantidade": "52217",
-      "Valor": "27550919.86"
-     },
-     {
-      "CNPJ_Fundo_Classe": "16.706.958/0001-32",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "CRI/CRA",
-      "Emissor": "RIZA SECURITIZADORA S.A. - CRI - 25K2628124",
-      "CNPJ_Emissor": "8769451000108",
-      "Emissao": "298",
-      "Serie": "1",
-      "Quantidade": "50000",
-      "Valor": "51945741.82"
-     },
-     {
-      "CNPJ_Fundo_Classe": "16.706.958/0001-32",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "CRI/CRA",
-      "Emissor": "RIZA SECURITIZADORA - CRI - 26C4369733",
-      "CNPJ_Emissor": "8769451000108",
-      "Emissao": "312",
-      "Serie": "2",
-      "Quantidade": "40000",
-      "Valor": "43166918.99"
+      "Quantidade": "160000",
+      "Valor": "154424779.02"
      }
     ]
    },
    "CPUR11": {
     "imovel": [
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Classe": "Imóveis para renda acabados",
+      "Nome_Imovel": "Assai Macae - RJ",
+      "Endereco": "Avenida Lacerda Agostinho, 107, Sem Complemento, Virgem Santa, Macaé/RJ, Brasil, 27948-005",
+      "Area": "14830.54",
+      "Numero_Unidades": "1",
+      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
+      "Percentual_Vacancia": "0",
+      "Percentual_Inadimplencia": "0",
+      "Percentual_Receitas_FII": "0.06354216166876"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Classe": "Imóveis para renda acabados",
+      "Nome_Imovel": "Lojas Santo Amaro",
+      "Endereco": "Avenida Adolfo Pinheiro, 76, Sem Complemento, Santo Amaro, São Paulo/SP, Brasil, 04733-000",
+      "Area": "1792.85",
+      "Numero_Unidades": "3",
+      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
+      "Percentual_Vacancia": "0",
+      "Percentual_Inadimplencia": "0",
+      "Percentual_Receitas_FII": "0.0371519754974"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Classe": "Imóveis para renda acabados",
+      "Nome_Imovel": "PAO DE ACUCAR AGUAS CLARAS-DF",
+      "Endereco": "Quadra 206, Lote 02, Praça Tuim, Sul (águas Claras), Brasília/DF, Brasil, 00071-925",
+      "Area": "5004.94",
+      "Numero_Unidades": "1",
+      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
+      "Percentual_Vacancia": "0",
+      "Percentual_Inadimplencia": "0",
+      "Percentual_Receitas_FII": "0.01563521682003"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Classe": "Imóveis para renda acabados",
+      "Nome_Imovel": "Loja Rio Branco",
+      "Endereco": "Avenida Getulio Vargas, 258, Sem Complemento, Bosque, Rio Branco/AC, Brasil, 69900-589",
+      "Area": "2730.64",
+      "Numero_Unidades": "1",
+      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
+      "Percentual_Vacancia": "0",
+      "Percentual_Inadimplencia": "0",
+      "Percentual_Receitas_FII": "0.0098684575692"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Classe": "Imóveis para renda acabados",
+      "Nome_Imovel": "Loja Diadema",
+      "Endereco": "Avenida Presidente Kennedy, 09, Sem Complemento, Centro, Diadema/SP, Brasil, 09913-000",
+      "Area": "858",
+      "Numero_Unidades": "1",
+      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
+      "Percentual_Vacancia": "0",
+      "Percentual_Inadimplencia": "0",
+      "Percentual_Receitas_FII": "0.01744644252341"
+     },
      {
       "CNPJ_Fundo_Classe": "34.691.520/0001-00",
       "Data_Referencia": "2026-09-30",
@@ -1336,76 +1407,6 @@
       "Percentual_Vacancia": "0",
       "Percentual_Inadimplencia": "0",
       "Percentual_Receitas_FII": "0.05818356313417"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "SODIMAC Ribeiro Preto",
-      "Endereco": "Avenida Fabio Barreto, 263, Sem Complemento, Vila Tiberio, Ribeirao Preto/SP, Brasil, 14050-000",
-      "Area": "12000",
-      "Numero_Unidades": "1",
-      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
-      "Percentual_Vacancia": "0",
-      "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.03460367029158"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Assai Bauru-SP",
-      "Endereco": "Rua General Marcondes Salgado, 8-55, Sem Complemento, Centro, Bauru/SP, Brasil, 17010-040",
-      "Area": "6912.5",
-      "Numero_Unidades": "1",
-      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
-      "Percentual_Vacancia": "0",
-      "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.06607407494676"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "ASSAI DOURADOS-MS",
-      "Endereco": "Rua Coronel Ponciano De Mattos Pereira, 785, Lote Pte Fazenda Coqueiros Do Lot. Chácara N°101, Parque Dos Jequitibás, Dourados/MS, Brasil, 79839-600",
-      "Area": "13876.35",
-      "Numero_Unidades": "1",
-      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
-      "Percentual_Vacancia": "0",
-      "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.04485644641631"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Barra Medical Center",
-      "Endereco": "Avenida Das Americas, 6205, Sem Complemento, Barra Da Tijuca, Rio De Janeiro/RJ, Brasil, 22793-080",
-      "Area": "7140",
-      "Numero_Unidades": "35",
-      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
-      "Percentual_Vacancia": "0.0643161765418",
-      "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.06277231917029"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Classe": "Imóveis para renda acabados",
-      "Nome_Imovel": "Loja Florianopolis",
-      "Endereco": "Praca Quinze De Novembro, 111, Sem Complemento, Centro, Florianópolis/SC, Brasil, 88010-400",
-      "Area": "399.32",
-      "Numero_Unidades": "1",
-      "Outras_Caracteristicas_Relevantes": "Direito de propriedade",
-      "Percentual_Vacancia": "0",
-      "Percentual_Inadimplencia": "0",
-      "Percentual_Receitas_FII": "0.00640821234526"
      }
     ],
     "compl": [
@@ -1462,33 +1463,6 @@
       "CNPJ_Fundo_Classe": "34.691.520/0001-00",
       "Data_Referencia": "2026-09-30",
       "Versao": "1",
-      "Nome_Imovel": "Barra Medical Center",
-      "Setor_Atuacao": "Análises e Diagnósticos",
-      "Percentual_Receita_Imovel": "0.5265169597544",
-      "Percentual_Receitas_FII": "0.03305069064627"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Nome_Imovel": "Barra Medical Center",
-      "Setor_Atuacao": "Serviços Médico - Hospitalares",
-      "Percentual_Receita_Imovel": "0.16700136888056",
-      "Percentual_Receitas_FII": "0.01048306322925"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Nome_Imovel": "SODIMAC Ribeiro Preto",
-      "Setor_Atuacao": "Construção e Engenharia",
-      "Percentual_Receita_Imovel": "0.50004817137167",
-      "Percentual_Receitas_FII": "0.01730350205205"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
       "Nome_Imovel": "Loja Rio Branco",
       "Setor_Atuacao": "Outros",
       "Percentual_Receita_Imovel": "1",
@@ -1511,9 +1485,79 @@
       "Setor_Atuacao": "Outros",
       "Percentual_Receita_Imovel": "1",
       "Percentual_Receitas_FII": "0.0371519754974"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Nome_Imovel": "Loja Diadema",
+      "Setor_Atuacao": "Outros",
+      "Percentual_Receita_Imovel": "1",
+      "Percentual_Receitas_FII": "0.01744644252341"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Nome_Imovel": "Lojas Belo Horizonte",
+      "Setor_Atuacao": "Outros",
+      "Percentual_Receita_Imovel": "1",
+      "Percentual_Receitas_FII": "0.05818356313417"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Nome_Imovel": "Assai Ipatinga",
+      "Setor_Atuacao": "Comércio",
+      "Percentual_Receita_Imovel": "1",
+      "Percentual_Receitas_FII": "0.07469621929635"
      }
     ],
     "ativo": [
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "Ações",
+      "Emissor": "MIDWAY MALL FUNDO DE INVESTIMENTO IMOBILIARIO RESP",
+      "CNPJ_Emissor": "63992956000137",
+      "Codigo_Acao": "MIDW11",
+      "Quantidade": "1",
+      "Valor": "11"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "Ações",
+      "Emissor": "JPR DS FUNDO DE INVESTIMENTO IMOBILIARIO DE RESPON",
+      "CNPJ_Emissor": "53072782000130",
+      "Codigo_Acao": "JPRD11",
+      "Quantidade": "1",
+      "Valor": "100"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "FII",
+      "Emissor": "V2 RECEBIVEIS CDI FUNDO DE INVESTIM",
+      "CNPJ_Emissor": "66661365000175",
+      "Quantidade": "1",
+      "Valor": "10"
+     },
+     {
+      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
+      "Data_Referencia": "2026-09-30",
+      "Versao": "1",
+      "Tipo": "Ações",
+      "Emissor": "AD SHOPPING FUNDO DE INVESTIMENTO IMOBILIARIO RESP",
+      "CNPJ_Emissor": "63375304000153",
+      "Codigo_Acao": "ADSH11",
+      "Quantidade": "3",
+      "Valor": "30.21"
+     },
      {
       "CNPJ_Fundo_Classe": "34.691.520/0001-00",
       "Data_Referencia": "2026-09-30",
@@ -1533,48 +1577,6 @@
       "CNPJ_Emissor": "15576907000170",
       "Quantidade": "234",
       "Valor": "2096.64"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "Ações",
-      "Emissor": "AD SHOPPING FUNDO DE INVESTIMENTO IMOBILIARIO RESP",
-      "CNPJ_Emissor": "63375304000153",
-      "Codigo_Acao": "ADSH11",
-      "Quantidade": "3",
-      "Valor": "30.21"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "Outras Cotas de FI",
-      "Emissor": "BTGP TESOURO SELIC FI RF REFERENCIADO DI",
-      "CNPJ_Emissor": "09215250000113",
-      "Quantidade": "122248.28",
-      "Valor": "698990.65"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "FII",
-      "Emissor": "V2 RECEBIVEIS CDI FUNDO DE INVESTIM",
-      "CNPJ_Emissor": "66661365000175",
-      "Quantidade": "1",
-      "Valor": "10"
-     },
-     {
-      "CNPJ_Fundo_Classe": "34.691.520/0001-00",
-      "Data_Referencia": "2026-09-30",
-      "Versao": "1",
-      "Tipo": "Ações",
-      "Emissor": "JPR DS FUNDO DE INVESTIMENTO IMOBILIARIO DE RESPON",
-      "CNPJ_Emissor": "53072782000130",
-      "Codigo_Acao": "JPRD11",
-      "Quantidade": "1",
-      "Valor": "100"
      }
     ]
    }
@@ -2552,30 +2554,14 @@
   "fundos": 345,
   "com_dy": 214,
   "prov": {
-   "fundos_ok": 24,
-   "eventos": 295,
+   "fundos_ok": 84,
+   "eventos": 0,
    "sem_cnpj": [],
-   "erros": {
-    "HDOF11": "0 documento(s), nenhum evento lido",
-    "VPPR11": "0 documento(s), nenhum evento lido"
-   },
-   "exemplo": {
-    "altaPrioridade": "False",
-    "analisado": "N",
-    "arquivoEstruturado": " ",
-    "assuntos": "None",
-    "categoriaDocumento": "Aviso aos Cotistas - Estruturado",
-    "cnpjAdministrador": "None",
-    "cnpjFundo": "None",
-    "codSegNegociacao": "None",
-    "dataEntrega": "07/12/2026 16:32",
-    "dataReferencia": "07/12/2026",
-    "dda": "None",
-    "descricaoFundo": "CERES RENDA AGRO FUNDO DE INVESTIMENTO N"
-   },
+   "erros": {},
+   "exemplo": null,
    "extras": 71,
    "em": "2026-12-26",
-   "buscados": 26,
+   "buscados": 0,
    "pendentes": 0,
    "tentados": {
     "AAZQ11": "2026-12-26",
@@ -2664,7 +2650,8 @@
     "ICNE11": "2026-12-26",
     "GRUL11": "2026-12-26",
     "SPXS11": "2026-12-26"
-   }
+   },
+   "cache": "todos atualizados nos ultimos 7 dias"
   },
   "bench": "ok: CDI 12m 14.14% (2025-12 a 2026-11), CDI atual 13.65% a.a."
  },
@@ -5154,13 +5141,13 @@
   "XPML11": {
    "tp": "FII",
    "preco": 91.03,
-   "pvp": 0.87,
-   "dy": 10.5,
+   "pvp": 0.86,
+   "dy": 11.1,
    "liq": 18873,
    "ref": "2026-11-01",
    "var12": -15.9,
-   "vp6": -4.2,
-   "rtd": -12.9,
+   "vp6": -3.8,
+   "rtd": -16.5,
    "cnpj": "28757546000100",
    "seg": "tij",
    "sub": "Shoppings",
