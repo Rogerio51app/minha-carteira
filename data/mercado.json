@@ -1579,7 +1579,7 @@
     ]
    }
   },
-  "robo_versao": "v12",
+  "robo_versao": "v13",
   "fiagro_cov": {
    "fundos": 339,
    "campos_preenchidos": {
@@ -2552,13 +2552,10 @@
   "fundos": 345,
   "com_dy": 214,
   "prov": {
-   "fundos_ok": 84,
-   "eventos": 1107,
+   "fundos_ok": 30,
+   "eventos": 401,
    "sem_cnpj": [],
-   "erros": {
-    "HDOF11": "0 documento(s), nenhum evento lido",
-    "VPPR11": "0 documento(s), nenhum evento lido"
-   },
+   "erros": {},
    "exemplo": {
     "altaPrioridade": "False",
     "analisado": "N",
@@ -2574,7 +2571,41 @@
     "descricaoFundo": "AZ QUEST SOLE FUNDO DE INVESTIMENTO NAS "
    },
    "extras": 71,
-   "em": "2026-12-26"
+   "em": "2026-12-26",
+   "buscados": 30,
+   "pendentes": 56,
+   "tentados": {
+    "AAZQ11": "2026-12-26",
+    "AGRX11": "2026-12-26",
+    "CPTR11": "2026-12-26",
+    "FGAA11": "2026-12-26",
+    "GARE11": "2026-12-26",
+    "GGRC11": "2026-12-26",
+    "LIFE11": "2026-12-26",
+    "MANA11": "2026-12-26",
+    "MCRE11": "2026-12-26",
+    "RURA11": "2026-12-26",
+    "RZAG11": "2026-12-26",
+    "SNEL11": "2026-12-26",
+    "VGIA11": "2026-12-26",
+    "WHGR11": "2026-12-26",
+    "XPCA11": "2026-12-26",
+    "CPOF11": "2026-12-26",
+    "KNCR11": "2026-12-26",
+    "BTLG11": "2026-12-26",
+    "XPML11": "2026-12-26",
+    "HGLG11": "2026-12-26",
+    "MXRF11": "2026-12-26",
+    "HIRE11": "2026-12-26",
+    "MIDW11": "2026-12-26",
+    "ADSH11": "2026-12-26",
+    "KNIP11": "2026-12-26",
+    "KNSC11": "2026-12-26",
+    "XPLG11": "2026-12-26",
+    "BRCO11": "2026-12-26",
+    "LVBI11": "2026-12-26",
+    "CPTS11": "2026-12-26"
+   }
   },
   "bench": "ok: CDI 12m 14.14% (2025-12 a 2026-11), CDI atual 13.65% a.a."
  },
