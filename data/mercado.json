@@ -233,6 +233,9 @@
   },
   "trim_compl_escala": 100,
   "trim_cnpjs": 1419,
+  "p12_erros": [
+   "A2026: ('Connection broken: IncompleteRead(96554646 bytes read, 187"
+  ],
   "dy_escala": 100,
   "dy_mes_mediana": 0.007921,
   "diag": {
@@ -2634,7 +2637,7 @@
     "descricaoModalidade": "Apresentação",
     "descricaoStatus": "Ativo com visualização"
    },
-   "em": "2027-01-01T22:52Z"
+   "em": "2027-01-01T23:01Z"
   },
   "bench": "ok: CDI 12m 13.97% (2026-01 a 2026-12), CDI atual 13.65% a.a."
  },
