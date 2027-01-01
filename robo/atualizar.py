@@ -10,7 +10,7 @@ def norm(x):
     x = unicodedata.normalize("NFD", x.upper())
     return re.sub(r"[^A-Z0-9]", "", "".join(c for c in x if not unicodedata.combining(c)))
 TICKER_CNPJ = {"RURA11": "42.479.593/0001-60"}
-MEUS = ["AAZQ11","AGRX11","CPTR11","FGAA11","GARE11","GGRC11","LIFE11","MANA11","MCRE11","RURA11","RZAG11","SNEL11","VGIA11","WHGR11","XPCA11"]
+MEUS = ["AAZQ11","AGRX11","CPTR11","FGAA11","GARE11","GGRC11","LIFE11","MANA11","MCRE11","RURA11","RZAG11","SNEL11","VGIA11","VISC11","WHGR11","XPCA11"]
 ST = {}
 FX_DADOS = {}
 
@@ -689,6 +689,66 @@ def prov_fnet(tick, F=None):
     dg["tentados"] = tent
     return out, dg
 
+DOCS_DIAS = 75
+
+def doc_item(d):
+    """Devolve [id, tipo, nome, referencia, entrega ISO, hora] se for fato relevante ou relatorio; senao None."""
+    cat = str(d.get("categoriaDocumento") or "").strip()
+    tp = str(d.get("tipoDocumento") or "").strip()
+    c = norm(cat).upper()
+    if "FATORELEVANTE" in c:
+        k, nome = "FR", cat
+    elif c.startswith("RELATORIO"):
+        k, nome = "RG", tp or cat
+    else:
+        return None
+    if str(d.get("status") or "AC").upper().startswith(("IN", "CA")):
+        return None
+    m = re.match(r"(\d{2})/(\d{2})/(\d{4})(?:\s+(\d{2}:\d{2}))?", str(d.get("dataEntrega") or ""))
+    if not m or not d.get("id"):
+        return None
+    ent = dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+    if (HOJE - ent).days > DOCS_DIAS:
+        return None
+    return [d.get("id"), k, nome, str(d.get("dataReferencia") or "")[:10], ent.isoformat(), m.group(4) or ""]
+
+def docs_fnet(tick):
+    """Fatos relevantes e relatorios recentes dos seus fundos. Mantem o anterior se a consulta falhar."""
+    inv = {t: re.sub(r"\D", "", c) for c, t in tick.items()}
+    for t, c in TICKER_CNPJ.items():
+        inv[t] = re.sub(r"\D", "", c)
+    try:
+        out = json.load(open("data/mercado.json", encoding="utf-8")).get("docs", {})
+    except Exception:
+        out = {}
+    dg = {"fundos_ok": 0, "itens": 0, "sem_cnpj": [], "erros": {}, "exemplo": None,
+          "em": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+    S_ = requests.Session()
+    S_.headers.update({"User-Agent": "Mozilla/5.0", "Accept": "application/json, text/plain, */*",
+                       "Referer": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM"})
+    for t in MEUS:
+        if not inv.get(t):
+            dg["sem_cnpj"].append(t)
+            continue
+        try:
+            r = S_.get("https://fnet.bmfbovespa.com.br/fnet/publico/pesquisarGerenciadorDocumentosDados",
+                       params={"d": 0, "s": 0, "l": 100, "o[0][dataEntrega]": "desc", "cnpjFundo": inv[t]},
+                       timeout=60)
+            r.raise_for_status()
+            docs = r.json().get("data", []) or []
+            if dg["exemplo"] is None and docs:
+                dg["exemplo"] = {k: str(v)[:40] for k, v in list(docs[0].items())[:14]}
+            if not docs:
+                dg["erros"][t] = "consulta sem documentos"
+                continue
+            out[t] = [x for x in (doc_item(d) for d in docs) if x]
+            dg["fundos_ok"] += 1
+            dg["itens"] += len(out[t])
+        except Exception as ex:
+            dg["erros"][t] = str(ex)[:80]
+        time.sleep(0.2)
+    return out, dg
+
 def main():
     # 1) Cotacoes e liquidez (B3)
     try:
@@ -902,7 +962,7 @@ def main():
                 for k_, x_ in v_["row"].items():
                     if x_ not in vazio:
                         cov_[k_] = cov_.get(k_, 0) + 1
-            ST["robo_versao"] = "v13"
+            ST["robo_versao"] = "v14"
             ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
                                 "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
                                 "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
@@ -929,9 +989,15 @@ def main():
         ST["prov"] = dgp
     except Exception as e:
         ST["prov"] = {"erro": str(e)[:100]}
+    DOCS = {}
+    try:
+        DOCS, dgd = docs_fnet(tick)
+        ST["docs"] = dgd
+    except Exception as e:
+        ST["docs"] = {"erro": str(e)[:100]}
     BENCH = bench_obter()
     if F:  # so sobrescreve se deu certo
-        json.dump({"atualizado": HOJE.isoformat(), "status": ST, "fundos": F, "nomes": NOMES, "bench": BENCH, "prov": PROV},
+        json.dump({"atualizado": HOJE.isoformat(), "status": ST, "fundos": F, "nomes": NOMES, "bench": BENCH, "prov": PROV, "docs": DOCS},
                   open("data/mercado.json", "w"), ensure_ascii=False, indent=1)
     print(ST)
 
