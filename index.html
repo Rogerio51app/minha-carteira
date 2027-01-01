@@ -161,7 +161,7 @@ function pull(){if(!CF.tk||!CF.rp)return Promise.resolve();return gh("GET").then
  if((R.upd||"")>(S.upd||"")||(!(S.a&&S.a.length)&&R.a&&R.a.length)){bkLocal();S=R;S.d=mg(L0,R);S.ops=mgl(L0.ops,R.ops,kop);S.inv=mgl(L0.inv,R.inv,kiv);lj=sj();sav();if(M.fundos)aplica();home();syst("Dados atualizados a partir do outro aparelho.");if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}}
  else if((R.upd||"")<(S.upd||"")){S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();return push()}
  else{S.d=mg(S,R);S.ops=mgl(S.ops,R.ops,kop);S.inv=mgl(S.inv,R.inv,kiv);sav();if(sig(S)!=rc){S.upd=new Date().toISOString();sav();return push()}syst("Sincronizado.")}})}).catch(function(e){syst("Falha ao sincronizar: "+(e&&e.name?e.name+" - ":"")+(e&&e.message?e.message:e))})}
-var VER="22/11-dj";
+var VER="22/11-dk";
 function est(){$("sy").textContent="Sincronizando...";pull().then(est2)}
 function est2(){var L=function(o,n){var d=o.d||[];return "<b>"+n+"</b>: vers\u00e3o "+VER+" \u00b7 ativos "+(o.a||[]).length+" \u00b7 proventos "+d.length+" (com valor por cota: "+d.filter(function(e){return e.pc!=null}).length+") \u00b7 a receber: "+d.filter(function(e){return e.tr}).length+" \u00b7 extrato importado em "+((o.imp&&o.imp.p)||"nunca")+" \u00b7 alterado em "+(o.upd||"\u2014")},t=L(S,"Este aparelho");$("sy").innerHTML=t;
  if(!CF.tk||!CF.rp)return;gh("GET").then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(g){var R=JSON.parse(decodeURIComponent(escape(atob(g.content.replace(/\n/g,"")))));$("sy").innerHTML=t+"<br><br>"+L(R,"Nuvem")}).catch(function(e){$("sy").innerHTML=t+"<br><br>Nuvem: "+e.message})}
@@ -814,7 +814,9 @@ function podeSalvar(t,rm,rd){
  if(!rm)return confirm("O texto não traz a linha \"Mês de referência\", então não dá para saber se este relatório já foi registrado.\n\nSalvar mesmo assim?");
  var j=invUlt(t,function(e){return e.rm==rm});
  if(j){alert("Análise NÃO registrada.\n\nMotivo: já existe uma análise do "+t+" para o relatório de referência "+mmaa(rm)+", salva em "+fd(j.d)+(j.rd?" (entrega "+fd(j.rd)+")":"")+".\n\nSe o fundo reapresentou o relatório ou você quer refazer a análise, exclua o registro antigo no histórico de investigações e salve de novo.");return false}
- var tb=CAD[t];if(rd&&rd<mFim(rm)&&!(tb&&tb.fx=="d30"&&rd>=addD(mFim(rm),-2)))return confirm("A data de entrega ("+fd(rd)+") é anterior ao fim do mês de referência ("+mmaa(rm)+"). Isso costuma ser data errada e distorce a previsão do próximo relatório.\n\nSalvar assim mesmo?");
+ var tb=CAD[t];
+ if(tb&&tb.dm){var esp=addM((rd?addD(rd,-15):hoje()).slice(0,7)+"-01",-1).slice(0,7);if(rd?rm!=esp:rm>=hoje().slice(0,7))return confirm("ATENÇÃO: confira o mês de referência do "+t+".\n\nNo Fundos.NET, a referência deste fundo é o mês da publicação, mas os dados são do mês anterior. Use o mês dos DADOS.\n\nO texto traz "+mmaa(rm)+(rd?"; pela data de entrega ("+fd(rd)+"), o esperado é "+mmaa(esp):"")+".\n\nToque em Cancelar para corrigir a linha \"Mês de referência\". OK salva assim mesmo.");return true}
+ if(rd&&rd<mFim(rm))return confirm("A data de entrega ("+fd(rd)+") é anterior ao fim do mês de referência ("+mmaa(rm)+"). Isso costuma ser data errada e distorce a previsão do próximo relatório.\n\nSalvar assim mesmo?");
  return true}
 function isv(t){var tx=$("it_"+t).value.trim(),c=$("ic_"+t).value;if(!tx){alert("Cole ou escreva a análise antes de salvar.");return}
  var an=lerAn(tx),gd=lerGD(tx),au=0,rd=($("id_"+t)||{}).value||"",vr=lerVR(tx),mf=pn(($("vf_"+t)||{}).value),mb=pn(($("vo_"+t)||{}).value);if(mf!=null)vr.f=mf;if(mb!=null)vr.ob=mb;if(vr.f==null&&vr.fi==null&&vr.ob==null)vr=null;var rc=lerRC(tx),rg=lerRG(tx),sb=lerSub(tx),gt=lerGT(tx);if(!c){c=an.c;au=an.a}
@@ -1169,6 +1171,7 @@ function anPz(t){var f=prv(t),hj=hoje();if(!f)return"—";
  if(!f.p)return'<select onchange="setPc(\''+t+'\',this.value)" style="font-size:.74rem;padding:3px;width:auto"><option value="">❔ Periodicidade?</option><option value="1">Mensal</option><option value="2">Bimestral</option><option value="3">Trimestral</option><option value="6">Semestral</option><option value="12">Anual</option></select>';
  return'<span class="mu">sem relatório registrado</span>'}
 function anPn(t){var x=S.a.filter(function(y){return y.t==t})[0];if(!x)return"";var c=(S.f.ate||[]).filter(function(o){return o.sec=="at"&&o.fn==t})[0],dn=(S.f.atd||[]).filter(function(z){return z.t==t})[0],r=relAtivos().filter(function(q){return q.t==t})[0],h='<div style="padding:4px 4px 0">';
+ if(CAD[t]&&CAD[t].dm)h+='<div class="m" style="margin:6px 0;font-size:.86rem">⚠️ <b>Atenção ao mês de referência:</b> no Fundos.NET, a referência do '+t+' é o mês da publicação, mas os dados são do mês anterior. Na linha "Mês de referência" da análise, vale o mês dos dados. Exemplo: referência 30/12/2026 com dados de novembro = 11/2026.</div>';
  if(r)h+='<div class="m" style="margin:6px 0;font-size:.86rem">'+esc(r.m)+'</div>';
  if(dn)h+='<div class="mu" style="margin:6px 0;font-size:.82rem">✔ Avisos já conferidos em '+fd(dn.d)+' (conclusão '+esc(dn.c)+'): '+esc(dn.m.join("; "))+'. Voltam para a lista se a análise passar de '+ANDIAS+' dias.</div>';
  return h+cardAt(c||anCard(x),1)+'</div>'}
