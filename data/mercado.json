@@ -233,6 +233,9 @@
   },
   "trim_compl_escala": 100,
   "trim_cnpjs": 1419,
+  "p12_erros": [
+   "A2026: ('Connection broken: IncompleteRead(21184390 bytes read, 941"
+  ],
   "dy_escala": 100,
   "dy_mes_mediana": 0.007921,
   "diag": {
