@@ -712,21 +712,26 @@ def doc_item(d):
         return None
     return [d.get("id"), k, nome, str(d.get("dataReferencia") or "")[:10], ent.isoformat(), m.group(4) or ""]
 
-def docs_fnet(tick):
+def docs_fnet(tick, F=None):
     """Fatos relevantes e relatorios recentes dos seus fundos. Mantem o anterior se a consulta falhar."""
     inv = {t: re.sub(r"\D", "", c) for c, t in tick.items()}
     for t, c in TICKER_CNPJ.items():
         inv[t] = re.sub(r"\D", "", c)
+    extras = prov_alvos(F)
+    for t in extras:
+        inv.setdefault(t, re.sub(r"\D", "", F[t]["cnpj"]))
+    alvos = list(MEUS) + extras
     try:
-        out = json.load(open("data/mercado.json", encoding="utf-8")).get("docs", {})
+        ant = json.load(open("data/mercado.json", encoding="utf-8")).get("docs", {})
     except Exception:
-        out = {}
-    dg = {"fundos_ok": 0, "itens": 0, "sem_cnpj": [], "erros": {}, "exemplo": None,
+        ant = {}
+    out = {t: v for t, v in ant.items() if t in alvos}
+    dg = {"meus": list(MEUS), "candidatos": len(extras), "fundos_ok": 0, "itens": 0, "sem_cnpj": [], "erros": {}, "exemplo": None,
           "em": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
     S_ = requests.Session()
     S_.headers.update({"User-Agent": "Mozilla/5.0", "Accept": "application/json, text/plain, */*",
                        "Referer": "https://fnet.bmfbovespa.com.br/fnet/publico/abrirGerenciadorDocumentosCVM"})
-    for t in MEUS:
+    for t in alvos:
         if not inv.get(t):
             dg["sem_cnpj"].append(t)
             continue
@@ -962,7 +967,7 @@ def main():
                 for k_, x_ in v_["row"].items():
                     if x_ not in vazio:
                         cov_[k_] = cov_.get(k_, 0) + 1
-            ST["robo_versao"] = "v14"
+            ST["robo_versao"] = "v15"
             ST["fiagro_cov"] = {"fundos": len(FX_DADOS), "campos_preenchidos": cov_,
                                 "com_gestor": len([1 for f_ in F.values() if f_.get("gest")]),
                                 "agro_em_F": len([1 for f_ in F.values() if f_.get("tp") == "Agro"])}
@@ -991,7 +996,7 @@ def main():
         ST["prov"] = {"erro": str(e)[:100]}
     DOCS = {}
     try:
-        DOCS, dgd = docs_fnet(tick)
+        DOCS, dgd = docs_fnet(tick, F)
         ST["docs"] = dgd
     except Exception as e:
         ST["docs"] = {"erro": str(e)[:100]}
