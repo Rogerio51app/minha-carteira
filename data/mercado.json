@@ -2512,29 +2512,14 @@
   "fundos": 291,
   "com_dy": 195,
   "prov": {
-   "fundos_ok": 15,
-   "eventos": 205,
+   "fundos_ok": 87,
+   "eventos": 0,
    "sem_cnpj": [],
-   "erros": {
-    "VPPR11": "0 documento(s), nenhum evento lido"
-   },
-   "exemplo": {
-    "altaPrioridade": "False",
-    "analisado": "N",
-    "arquivoEstruturado": " ",
-    "assuntos": "None",
-    "categoriaDocumento": "Aviso aos Cotistas - Estruturado",
-    "cnpjAdministrador": "None",
-    "cnpjFundo": "None",
-    "codSegNegociacao": "None",
-    "dataEntrega": "07/12/2026 16:32",
-    "dataReferencia": "07/12/2026",
-    "dda": "None",
-    "descricaoFundo": "CERES RENDA AGRO FUNDO DE INVESTIMENTO N"
-   },
+   "erros": {},
+   "exemplo": null,
    "extras": 62,
    "em": "2027-01-02",
-   "buscados": 16,
+   "buscados": 0,
    "pendentes": 0,
    "tentados": {
     "AAZQ11": "2027-01-02",
@@ -2626,7 +2611,8 @@
     "HGRE11": "2026-12-29",
     "AVUR11": "2026-12-30",
     "PMIS11": "2026-12-30"
-   }
+   },
+   "cache": "todos atualizados nos ultimos 7 dias"
   },
   "docs": {
    "meus": [
@@ -2668,7 +2654,7 @@
     "descricaoModalidade": "Apresentação",
     "descricaoStatus": "Ativo com visualização"
    },
-   "em": "2027-01-02T04:06Z"
+   "em": "2027-01-02T04:27Z"
   },
   "bench": "ok: CDI 12m 13.97% (2026-01 a 2026-12), CDI atual 13.65% a.a."
  },
